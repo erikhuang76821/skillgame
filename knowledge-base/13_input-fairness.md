@@ -93,3 +93,17 @@ rec.meta.lateTaps = taps.late;                                // 結束時，給
 - ~~校正畫面 UI~~ ✅ 2026-10-21：實作範例在 [TwinStrike/game/src/ui/calibration.js](../TwinStrike/game/src/ui/calibration.js)（聽拍 + 看閃光兩輪，觸控 offset 與音訊延遲分開量；說明見 [TwinStrike gdd/06 §8.1](../TwinStrike/gdd/06_combo_feel.md)）。
 - 鍵盤 / 手把輸入同樣適用（`KeyboardEvent.timeStamp`），範本只接了 pointer。
 - 多點觸控同一 tick 多個點擊：目前順延一 tick；真正的多軌節奏遊戲要把同 tick 的多個點擊編進同一 byte（範例 `examples/rhythm` 用 bit0 / bit1 表示兩軌）。
+
+## 7. 方向指令（點）要逐軸判定
+<!-- card: KB-input-fairness.direction-tap; genre=melee-duel; topic=input; kind=lesson -->
+
+適用：用「點方向＋攻擊」出分岔招、而且「一直按著方向走路」不算指令的遊戲。來源：BladeOath v7 的對抗審查（2026-11-30）。
+
+**問題。** 判斷「點」的計時器跟著 8 方向的值走，方向值一變就重新計時。玩家一路按著右走，只是加上上或下對齊深度，方向值從右變右下，計時器歸零，下一下攻擊就被當成「點前」，出了分岔招。規格寫的是「按著方向走路再按攻擊，還是普通連段」。
+
+**做法。**
+
+- X 軸與 Y 軸各用一個計時器。某一軸從 0 變成非 0 時，才重新計時那一軸。
+- 指令只看它用到的那一軸：地面的點前、點後看 X 軸；空中的點下看 Y 軸。
+- 斜方向要不要算點下，規格要寫明。BladeOath 的規格只寫「下＝S」，斜下＋前也會觸發墜星，因為 S 確實有按。
+- 驗收要有這三種情況的測試：按住前方再加深度方向、放開再點、斜方向。

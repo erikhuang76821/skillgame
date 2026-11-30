@@ -56,7 +56,7 @@ input 佇列 ─▶ sim.step()（固定 1/60 s，可一幀多步）─▶ sim.ev
 | Audio | `src/audio/` | Web Audio 合成 |
 | Net | `src/net/` | 上傳 `{seed, inputLog, claimedScore}`（**SwarmDuel 未實作**） |
 
-- 輸入進佇列，慢幀不可吞點擊；hit-stop 只停 render，sim 照跑。
+- 輸入進佇列，慢幀不可吞點擊；hit-stop 預設只停 render，sim 照跑。規格要求整個世界一起停時由 sim 處理，見 [05 §6](05_juice-and-feel.md)。
 - 動畫格以 **sim tick** 推進（暫停 / 選卡時凍結）。
 
 ## 4. 確定性規則（跨引擎重播一致）

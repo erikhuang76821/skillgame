@@ -21,7 +21,7 @@ reviewedAt: 2026-10-21
 | 受傷泛紅 / 暗角 / 閃白 | CSS overlay（`radial-gradient` + opacity 補間） | 0 |
 | 衝擊波 / 扭曲 / 色差 | GLSL Filter，只在播放期間掛在一個頂層 container | +1～2 pass |
 | 粒子 | Pixi 8 `ParticleContainer` + 固定容量物件池（例 512），共用一個白點貼圖 + tint | 1 |
-| Hit-stop | render 凍結 2～4 幀（停插值、`spine.autoUpdate = false`），sim 照跑 | 0 |
+| Hit-stop | render 凍結 2～4 幀（停插值、`spine.autoUpdate = false`），sim 照跑（例外 §6） | 0 |
 | 受擊閃白 | Sprite `tint` / Spine `skeleton.color` | 0 |
 | 擠壓伸展 | 補 `scale.x/y`：0.08 s 進、0.15 s `elastic.out` 回 | 0 |
 | 跳字 | `BitmapText` 物件池或 DOM | 0～1 |
@@ -89,3 +89,17 @@ gsap.ticker.lagSmoothing(500, 33);
 1. 所有數值放 `fx/feel.js` 的 `FEEL`，dev 掛 `window.FEEL` 即時改。
 2. 長演出用 GSDevTools（只 dev 動態載入）。
 3. 定案值寫回 `FEEL`，不寫死在效果函式。
+
+## 6. sim 內的頓幀
+<!-- card: KB-juice-feel.sim-hitstop; genre=melee-duel; topic=juice,tech; kind=lesson -->
+
+預設的頓幀只停畫面（§1），sim 照跑，不影響結果。近戰對打有時要「整個世界一起停」：攻擊者、被打的人、其他敵人都停住，停住時按的鍵照樣進緩衝。這會改變結果，所以要寫進規格、由 sim 處理，`GAME.version` 跟著規則走。來源：BladeOath v7 的對抗審查（2026-11-30）。
+
+| 要注意的事 | BladeOath 的狀況 | 做法 |
+|---|---|---|
+| 命中當下那一 tick 就要停 | 頓幀在玩家這步設下，同一 tick 敵人那步照跑，被打的敵人先被擊退 960 子像素才停 | 命中後，這一 tick 剩下的步驟也要檢查頓幀；或把擊退延到頓幀結束後才套用 |
+| 列齊要觸發頓幀的接觸 | 調參表寫「打在格擋上」用輕頓幀，實際上打在敵人格擋上沒有停 | 規格列一張「接觸種類 → 頓幀長度」表：命中、打在格擋上、卸勁、破防、絕殺、被打中。每一列都寫要不要停 |
+| 停住時的輸入 | 按鍵照樣進緩衝 | 測試：頓幀中按的攻擊，頓幀結束後要接得上 |
+| 不能讓暫存欄位留下來 | 卸勁頓幀中按脫，反擊旗標留下（[12 §5](12_genre-recipes.md)） | 頓幀中允許的動作（脫、緩衝）也是離開狀態的出口 |
+
+驗收：用規格的接觸表逐列寫測試，在接觸事件之後讀 `sim.stop`，確認長度相符。

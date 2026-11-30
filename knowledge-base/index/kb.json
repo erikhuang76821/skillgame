@@ -4,11 +4,11 @@
  "about": "產生物，禁止手改。來源：knowledge-base/ 各頁的 front-matter 與 <!-- card: … --> 標記，詞彙 shared/index/facets.json；重建：node shared/tools/index-build.mjs。",
  "counts": {
   "pages": 21,
-  "cards": 138,
+  "cards": 141,
   "unindexed": 27,
   "byKind": {
    "gap": 4,
-   "lesson": 6,
+   "lesson": 9,
    "method": 68,
    "principle": 14,
    "recipe": 9,
@@ -18,18 +18,18 @@
    "art": 32,
    "audio": 11,
    "budget": 9,
-   "design": 24,
+   "design": 25,
    "difficulty": 9,
    "fairness": 18,
-   "input": 6,
-   "juice": 15,
+   "input": 7,
+   "juice": 16,
    "legal": 10,
    "liveops": 2,
    "market": 18,
    "monetization": 1,
    "process": 11,
    "scoring": 4,
-   "tech": 19,
+   "tech": 21,
    "theme": 4,
    "ux": 8
   }
@@ -126,7 +126,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "cards": 5,
+   "cards": 6,
    "skipped": 0
   },
   {
@@ -234,7 +234,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "cards": 4,
+   "cards": 5,
    "skipped": 0
   },
   {
@@ -253,7 +253,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-11-24",
-   "cards": 6,
+   "cards": 7,
    "skipped": 0
   },
   {
@@ -977,8 +977,8 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "tokens": 228,
-   "hash": "sha256:8e09d995e15fe893"
+   "tokens": 257,
+   "hash": "sha256:c9e510e1e7d4a4a8"
   },
   {
    "id": "KB-tech-stack.determinism",
@@ -1166,8 +1166,8 @@
     "RULE-FX-FILTER"
    ],
    "reviewedAt": "2026-10-21",
-   "tokens": 318,
-   "hash": "sha256:6f81f4db60da9fed"
+   "tokens": 322,
+   "hash": "sha256:bc1568e1bf68f4eb"
   },
   {
    "id": "KB-juice-feel.gsap",
@@ -1262,6 +1262,30 @@
    "reviewedAt": "2026-10-21",
    "tokens": 58,
    "hash": "sha256:8b7b5c7619c5d738"
+  },
+  {
+   "id": "KB-juice-feel.sim-hitstop",
+   "page": "KB-juice-feel",
+   "path": "knowledge-base/05_juice-and-feel.md",
+   "line": 93,
+   "end": 105,
+   "heading": [
+    "6. sim 內的頓幀"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "juice",
+     "tech"
+    ],
+    "genre": [
+     "melee-duel"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-21",
+   "tokens": 437,
+   "hash": "sha256:15f84c2638077f56"
   },
   {
    "id": "KB-art-pipeline.sprite-contract",
@@ -1929,6 +1953,30 @@
    "hash": "sha256:12872c5bd14b400b"
   },
   {
+   "id": "KB-genre-recipes.move-state-lifetime",
+   "page": "KB-genre-recipes",
+   "path": "knowledge-base/12_genre-recipes.md",
+   "line": 83,
+   "end": 101,
+   "heading": [
+    "5. 招式狀態機的暫存欄位（近戰對打）"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "tech",
+     "design"
+    ],
+    "genre": [
+     "melee-duel"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-21",
+   "tokens": 578,
+   "hash": "sha256:75fc59532e1bf085"
+  },
+  {
    "id": "KB-input-fairness.problems",
    "page": "KB-input-fairness",
    "path": "knowledge-base/13_input-fairness.md",
@@ -2077,6 +2125,29 @@
    "reviewedAt": "2026-11-24",
    "tokens": 170,
    "hash": "sha256:2f32f5b6ce95a217"
+  },
+  {
+   "id": "KB-input-fairness.direction-tap",
+   "page": "KB-input-fairness",
+   "path": "knowledge-base/13_input-fairness.md",
+   "line": 97,
+   "end": 109,
+   "heading": [
+    "7. 方向指令（點）要逐軸判定"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "input"
+    ],
+    "genre": [
+     "melee-duel"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-11-24",
+   "tokens": 321,
+   "hash": "sha256:c544e1acf548357c"
   },
   {
    "id": "KB-audio.architecture",

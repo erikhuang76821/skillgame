@@ -52,7 +52,7 @@
         "kb": [
           { "source": ["$profile.source"] },
           { "topic": ["design", "market"], "kind": ["principle", "research"], "genre": ["$profile.genre"] },
-          { "topic": ["design", "scoring", "fairness"], "kind": ["recipe", "method", "principle"], "genre": ["$profile.genre"] },
+          { "topic": ["design", "scoring", "fairness"], "kind": ["recipe", "method", "principle", "lesson"], "genre": ["$profile.genre"] },
           { "topic": ["input"], "kind": ["method"] }
         ],
         "rules": { "id": ["RULE-GAME-DOCS", "RULE-SPEC-*"] }
@@ -81,7 +81,8 @@
       "pull": {
         "kb": [
           { "topic": ["tech"], "kind": ["recipe", "method", "principle"] },
-          { "topic": ["fairness", "input"], "kind": ["method"], "genre": ["$profile.genre"] }
+          { "topic": ["fairness", "input"], "kind": ["method"], "genre": ["$profile.genre"] },
+          { "topic": ["tech", "input"], "kind": ["lesson"], "genre": ["$profile.genre"] }
         ]
       },
       "budget": { "kbTokens": 6000 },

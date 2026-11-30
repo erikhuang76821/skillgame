@@ -37,13 +37,15 @@ GDD 說「為什麼」，本規格說「sim 怎麼算」。每一節都對應到
 
 ## §1 狀態（sim 物件）
 
-| 欄位 | 型別 | 初值 | 說明 | 進 stateHash？ |
-|---|---|---|---|---|
-| `tick` | int | 0 | 回合制改記步數（例如 `moves`） | ✓ |
-| `score` | int | 0 | | ✓ |
-| … | | | | |
+| 欄位 | 型別 | 初值 | 說明 | 擁有者／何時清除 | 進 stateHash？ |
+|---|---|---|---|---|---|
+| `tick` | int | 0 | 回合制改記步數（例如 `moves`） | 整局 | ✓ |
+| `score` | int | 0 | | 整局 | ✓ |
+| … | | | | | |
 
 規則：全部是整數或整數陣列；實體陣列依 `id` 遞增；不得存 `Date`、DOM、Pixi 物件、函式。只給 render 用的欄位（`events`、`recordEvents`）不進 hash。
+
+「擁有者／何時清除」：整局都有效的欄位填「整局」。只在某個狀態、某一招、某一串或某段時間內有效的暫存欄位，寫明擁有者，並列出所有離開的出口（正常結束、取消、受擊、死亡、重開…）。每個出口都要清掉，或讀取前先確認擁有者還在。漏掉一個出口，欄位就會留到下次被讀到（例子見 [knowledge-base/12 §5](../../../../knowledge-base/12_genre-recipes.md)）。
 
 ## §2 輸入編碼（每 tick 1 byte）
 
@@ -153,6 +155,7 @@ GDD 說「為什麼」，本規格說「sim 怎麼算」。每一節都對應到
 | golden match（固定種子 + expert bot 的 result） | 每個目標引擎相同 |
 | 上傳後 `verify` 通過；竄改分數 / 版本不通過 | — |
 | 挑戰內容只依種子（換玩家行為，§3 序列不變） | 相同 |
+| 隨機輸入的不變式：固定種子產生隨機輸入，跑多局、每局到結束或數千 tick，逐 tick 檢查本作宣告的不變式（例如 §1 的暫存欄位不為 0 時擁有者一定在、編號都對得到資料、數值都是有限整數），並比對 `recordEvents` 開與關的 `stateHash` | 不變式全成立；hash 相同 |
 | `npm run evidence:confirm` | 強策略在確認用題目上勝過隨機策略與每一條簡單策略（`RULE-SKILL-EVIDENCE`、`RULE-SKILL-NOT-LUCK`、`RULE-SKILL-BEATS-SIMPLE`，數值見 rules.json）；策略寫在 `tools/strategies.mjs`，各寫明能看到什麼與能力限制。接近程度由人判定（`RULE-SKILL-CLOSENESS`） |
 | 滿局重播耗時 | < 500 ms（伺服器預算） |
 | `npm run playtest`（`game.profile.json` 的 `scriptedProgression` 為 false 的遊戲不適用） | 難度曲線 D1–D8 全過（RULE-CURVE-*） |
