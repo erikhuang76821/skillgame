@@ -1,0 +1,3734 @@
+{
+ "sim": {
+  "AEGIS": 3,
+  "AEGIS_TICKS": 180,
+  "ARC": 3,
+  "ARC_BEND": 6,
+  "ARC_VX": 4,
+  "BARRIER": 6,
+  "BARRIER_CHARGES": [
+   1,
+   1,
+   2
+  ],
+  "BARRIER_INVULN": 60,
+  "BARRIER_REBUILD": [
+   300,
+   210,
+   210
+  ],
+  "BEAMER": 14,
+  "BEAMER_HOVER_TICKS": 420,
+  "BEAMER_STEP": 24,
+  "BEAMER_Y": 170,
+  "BEAM_TELEGRAPH": 45,
+  "BEAM_TICKS": 40,
+  "BEAM_W": 26,
+  "BOOST": 2,
+  "BOOST_AFTER_PICK": 30,
+  "BOOST_SPEED": 2,
+  "BOOST_TICKS": 120,
+  "BOSS": 4,
+  "BOSS2": 11,
+  "BOSS2_SPIRAL_STEP": 11,
+  "BOSS3": 12,
+  "BOSS3_PAIR_SHIFT": 4,
+  "BOSS3_RING": 20,
+  "BOSS4": 15,
+  "BOSS4_BEAM_OFFSET": 150,
+  "BOSS4_VAULT_OFFSET": 260,
+  "BOSS_AIM_SPEED": 5,
+  "BOSS_AIM_SPREAD": 10,
+  "BOSS_AMP": 130,
+  "BOSS_ARMOUR": {
+   "4": [
+    80,
+    165,
+    -60,
+    290
+   ],
+   "11": [
+    85,
+    174,
+    -100,
+    240
+   ],
+   "12": [
+    90,
+    183,
+    -110,
+    150
+   ],
+   "15": [
+    125,
+    192,
+    -60,
+    150
+   ]
+  },
+  "BOSS_RAGE_PCT": 25,
+  "BOSS_RING": 16,
+  "BOSS_SLOTS": [
+   {
+    "end": 17,
+    "from": 14,
+    "type": 16
+   },
+   {
+    "end": 26,
+    "from": 21,
+    "type": 4
+   },
+   {
+    "end": 40,
+    "from": 37,
+    "type": 17
+   },
+   {
+    "end": 49,
+    "from": 44,
+    "type": 11
+   },
+   {
+    "end": 63,
+    "from": 60,
+    "type": 18
+   },
+   {
+    "end": 73,
+    "from": 67,
+    "type": 12
+   },
+   {
+    "end": 87,
+    "from": 84,
+    "type": 19
+   },
+   {
+    "end": 97,
+    "from": 91,
+    "type": 15
+   }
+  ],
+  "BOSS_TICK": 3360,
+  "BOSS_TIDE_PULSES": 4,
+  "BOSS_TIDE_STEP": 6,
+  "BOSS_TIME_DIV": 4,
+  "BOSS_Y": 220,
+  "BREAK_PTS": [
+   200,
+   300
+  ],
+  "BREAK_STUN": 60,
+  "BUFF_TICKS": 480,
+  "BULLET_R": 7,
+  "BULLET_SPEED": 4,
+  "BULWARK": 8,
+  "BULWARK_HOVER_TICKS": 400,
+  "BULWARK_Y": 200,
+  "CARRIER": 20,
+  "CARRIERS": 3,
+  "CARRIER_VX": 3,
+  "CHAIN_CAP": 20,
+  "CHAIN_STEP": 2,
+  "CHAPTERS": 4,
+  "CHAPTER_FROM": [
+   0,
+   27,
+   50,
+   74
+  ],
+  "CHARGE_BACK": 5,
+  "CHARGE_BOSSES": [
+   4,
+   12
+  ],
+  "CHARGE_DEPTH": 360,
+  "CHARGE_HALF_W": 110,
+  "CHARGE_HOLD": 18,
+  "CHARGE_REACH": 290,
+  "CHARGE_SPEED": 16,
+  "CHARGE_WARN": 60,
+  "COLUMN": 0,
+  "CORE_R_PCT": 60,
+  "CROSS_X": 40,
+  "DIVER": 3,
+  "DIVER_HOLD_TICKS": 60,
+  "DIVER_HOLD_Y": 110,
+  "DIVER_VX_MAX": 5,
+  "DIVER_VY": 11,
+  "DRONE": 0,
+  "DRONE_VY": 3,
+  "DROPS": [
+   "repair",
+   "haste",
+   "boost",
+   "aegis",
+   "overhaul",
+   "upgrade"
+  ],
+  "DROP_CHANCE": 4,
+  "DROP_FADE_FROM": 900,
+  "DROP_LIFE": 1200,
+  "DROP_MIN_X": 40,
+  "DROP_MIN_Y": 60,
+  "DROP_R": 44,
+  "DROP_SPEED": [
+   3,
+   2
+  ],
+  "DROP_VY": 2,
+  "DROP_WEIGHTS": [
+   36,
+   24,
+   20,
+   10,
+   0,
+   10
+  ],
+  "ELITE_AT": [
+   10,
+   19,
+   34,
+   42,
+   57,
+   65,
+   81,
+   89
+  ],
+  "ELITE_PTS": 3,
+  "ELITE_R": [
+   3,
+   2
+  ],
+  "END_UNIT": 97,
+  "ENGINE": {},
+  "FORM_AT": [
+   -1,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   0,
+   -1,
+   1,
+   2,
+   3,
+   0,
+   1,
+   2,
+   -1,
+   -1,
+   -1,
+   -1,
+   3,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   3,
+   0,
+   1,
+   2,
+   -1,
+   -1,
+   -1,
+   -1,
+   3,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   3,
+   0,
+   1,
+   2,
+   -1,
+   -1,
+   -1,
+   -1,
+   3,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   3,
+   0,
+   1,
+   2,
+   -1,
+   -1,
+   -1,
+   -1,
+   3,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "FORM_MIN": 3,
+  "FORM_VX": 3,
+  "GEAR": [
+   {
+    "id": "rapid",
+    "name": "連射"
+   },
+   {
+    "id": "spread",
+    "name": "散射"
+   },
+   {
+    "id": "pierce",
+    "name": "穿透"
+   },
+   {
+    "id": "heavy",
+    "name": "重彈"
+   },
+   {
+    "id": "laser",
+    "name": "電漿砲"
+   },
+   {
+    "id": "wingman",
+    "name": "僚機"
+   },
+   {
+    "id": "barrier",
+    "name": "護盾"
+   },
+   {
+    "id": "thrusters",
+    "name": "推進器"
+   }
+  ],
+  "GEAR_MAX_LV": 3,
+  "GORGE_HALF": 110,
+  "GORGE_ROWS": 6,
+  "GORGE_SWAY": 130,
+  "GRAZE_PTS": 2,
+  "GRAZE_R": 38,
+  "GUNNER": 1,
+  "GUNNER_HOVER_STEP": 28,
+  "GUNNER_HOVER_TICKS": 240,
+  "GUNNER_HOVER_Y": 240,
+  "GUNNER_VY": 4,
+  "HASTE": 1,
+  "HEAVY": 3,
+  "HEAVY_DELAY": [
+   2,
+   1,
+   1
+  ],
+  "HEAVY_DMG": [
+   2,
+   2,
+   3
+  ],
+  "INVULN_TICKS": 90,
+  "IN_DIR_MASK": 15,
+  "LANCER": 5,
+  "LANCER_HOVER_TICKS": 330,
+  "LANCER_SPEED": 10,
+  "LANCER_STEP": 20,
+  "LANCER_TELEGRAPH": 40,
+  "LANCER_Y": 180,
+  "LANES": 6,
+  "LANE_STEP": 108,
+  "LANE_X0": 90,
+  "LASER": 4,
+  "LASER_DMG": 2,
+  "LASER_RANGE": 700,
+  "LASER_TARGETS": [
+   1,
+   2,
+   3
+  ],
+  "LIFE_CAP": 6,
+  "MATCH_TICKS": 23280,
+  "METEOR": 1,
+  "METEOR_CHANCE": 30,
+  "METEOR_R": 24,
+  "METEOR_VY": 5,
+  "MID1": 16,
+  "MID1_RING": 8,
+  "MID2": 17,
+  "MID3": 18,
+  "MID4": 19,
+  "MID_SHIELD_PCT": 25,
+  "MID_SHIELD_REFILLS": 2,
+  "MID_SHIELD_REGEN": 180,
+  "MINE": 7,
+  "MINER": 6,
+  "MINER_STEP": 30,
+  "MINER_VX": 3,
+  "MINER_Y": 150,
+  "MINE_FUSE": 150,
+  "MINE_RING": 8,
+  "MINE_VY": 2,
+  "OBST_R": [
+   46,
+   24
+  ],
+  "OBST_WARN": 45,
+  "OVERHAUL": 4,
+  "PEAK": 0,
+  "PEAK_CHANCE": 25,
+  "PEAK_R": 46,
+  "PEAK_VY": 3,
+  "PICK_CLEAR_R": 200,
+  "PICK_INVULN": 45,
+  "PIERCE": 2,
+  "PIERCE_COUNT": [
+   1,
+   2,
+   3
+  ],
+  "PINCER": 2,
+  "PLAYER_MARGIN_X": 30,
+  "PLAYER_MAX_Y": 1230,
+  "PLAYER_MIN_Y": 230,
+  "PLAYER_R": 9,
+  "PLAYER_SPEED": 7,
+  "PLAYER_START_Y": 1040,
+  "RAPID": 0,
+  "RAY_H": 10,
+  "RAY_OFF": 45,
+  "RAY_ON": 50,
+  "REPAIR": 0,
+  "SCRIPT": [
+   {
+    "chapter": 0,
+    "from": 0,
+    "name": "暖身",
+    "safe": true
+   },
+   {
+    "chapter": 0,
+    "from": 2,
+    "name": "上升"
+   },
+   {
+    "chapter": 0,
+    "event": "convoy",
+    "from": 7,
+    "name": "運輸機隊",
+    "safe": true
+   },
+   {
+    "chapter": 0,
+    "from": 8,
+    "name": "加速"
+   },
+   {
+    "boss": true,
+    "chapter": 0,
+    "from": 14,
+    "name": "小王一",
+    "slot": 0
+   },
+   {
+    "boost": true,
+    "chapter": 0,
+    "from": 17,
+    "name": "過場"
+   },
+   {
+    "chapter": 0,
+    "from": 18,
+    "name": "高潮"
+   },
+   {
+    "boss": true,
+    "chapter": 0,
+    "from": 21,
+    "name": "頭目一",
+    "slot": 1
+   },
+   {
+    "boost": true,
+    "chapter": 0,
+    "from": 26,
+    "name": "過場"
+   },
+   {
+    "chapter": 1,
+    "from": 27,
+    "name": "二起",
+    "safe": true
+   },
+   {
+    "chapter": 1,
+    "event": "storm",
+    "from": 31,
+    "name": "雷雲",
+    "safe": true
+   },
+   {
+    "chapter": 1,
+    "from": 32,
+    "name": "二承"
+   },
+   {
+    "boss": true,
+    "chapter": 1,
+    "from": 37,
+    "name": "小王二",
+    "slot": 2
+   },
+   {
+    "boost": true,
+    "chapter": 1,
+    "from": 40,
+    "name": "過場"
+   },
+   {
+    "chapter": 1,
+    "from": 41,
+    "name": "二合"
+   },
+   {
+    "boss": true,
+    "chapter": 1,
+    "from": 44,
+    "name": "頭目二",
+    "slot": 3
+   },
+   {
+    "boost": true,
+    "chapter": 1,
+    "from": 49,
+    "name": "過場"
+   },
+   {
+    "chapter": 2,
+    "from": 50,
+    "name": "三起",
+    "safe": true
+   },
+   {
+    "chapter": 2,
+    "event": "gorge",
+    "from": 54,
+    "name": "窄谷",
+    "safe": true
+   },
+   {
+    "chapter": 2,
+    "from": 55,
+    "name": "三承"
+   },
+   {
+    "boss": true,
+    "chapter": 2,
+    "from": 60,
+    "name": "小王三",
+    "slot": 4
+   },
+   {
+    "boost": true,
+    "chapter": 2,
+    "from": 63,
+    "name": "過場"
+   },
+   {
+    "chapter": 2,
+    "from": 64,
+    "name": "三合"
+   },
+   {
+    "boss": true,
+    "chapter": 2,
+    "from": 67,
+    "name": "頭目三",
+    "slot": 5
+   },
+   {
+    "boost": true,
+    "chapter": 2,
+    "from": 73,
+    "name": "過場"
+   },
+   {
+    "chapter": 3,
+    "from": 74,
+    "name": "四起",
+    "safe": true,
+    "shell": 1
+   },
+   {
+    "chapter": 3,
+    "event": "shower",
+    "from": 78,
+    "name": "隕石雨",
+    "safe": true
+   },
+   {
+    "chapter": 3,
+    "from": 79,
+    "name": "四承",
+    "shell": 1
+   },
+   {
+    "boss": true,
+    "chapter": 3,
+    "from": 84,
+    "name": "小王四",
+    "slot": 6
+   },
+   {
+    "boost": true,
+    "chapter": 3,
+    "from": 87,
+    "name": "過場"
+   },
+   {
+    "chapter": 3,
+    "from": 88,
+    "name": "四合",
+    "shell": 1
+   },
+   {
+    "boss": true,
+    "chapter": 3,
+    "from": 91,
+    "name": "頭目四",
+    "slot": 7
+   }
+  ],
+  "SECTION_SHELL": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
+  "SEEKER": 13,
+  "SEEKER_LIFE": 420,
+  "SEEKER_SPEED": 3,
+  "SEEKER_TURN": 2,
+  "SHARD": 10,
+  "SHARD_VX": 3,
+  "SHARD_VY": 4,
+  "SHIELDS": 3,
+  "SHIELD_PTS": 150,
+  "SHOT_OFFSET": 14,
+  "SHOT_R": 8,
+  "SHOT_SLOW_PCT": 20,
+  "SHOT_SPEED": 22,
+  "SHOT_V": 4505,
+  "SHOWER": 12,
+  "SPAWN_Y": -40,
+  "SPLITTER": 9,
+  "SPLITTER_VY": 2,
+  "SPREAD": 1,
+  "SPREAD_ANGLE": 10,
+  "SPREAD_SHOTS": [
+   2,
+   2,
+   4
+  ],
+  "SPREAD_SPEED": 3,
+  "SPREAD_WING_X": 24,
+  "STAGE_FLOOR_PCT": [
+   60,
+   25
+  ],
+  "STRIKES": 3,
+  "SUPPLIES": 8,
+  "SUPPLY_UNIT": 2,
+  "THRUSTERS": 7,
+  "THRUST_R": [
+   8,
+   7,
+   6
+  ],
+  "THRUST_SPEED": [
+   8,
+   9,
+   9
+  ],
+  "TICK_MS": 16.666666666666668,
+  "UNIT_TICKS": 240,
+  "UPGRADE": 5,
+  "VEE": 1,
+  "WALL_GAP": 5,
+  "WALL_SHOTS": 24,
+  "WALL_SPEED": 3,
+  "WALL_TELEGRAPH": 30,
+  "WAVES": [
+   [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    7,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    1,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   [
+    5,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    3,
+    0
+   ],
+   [
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    2
+   ],
+   [
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    2
+   ],
+   [
+    5,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    2
+   ],
+   [
+    4,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    3,
+    2
+   ],
+   [
+    4,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    3,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "WAVE_TYPES": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   8,
+   9,
+   13,
+   14
+  ],
+  "WEAVER": 2,
+  "WEAVER_AMP": 110,
+  "WEAVER_SPREAD": 14,
+  "WEAVER_VY": 2,
+  "WINGMAN": 5,
+  "WING_OFFSET": 70,
+  "WORLD_H": 1280,
+  "WORLD_W": 720
+ },
+ "leg2": {
+  "ARGUS": 26,
+  "ENDYMION": 25,
+  "ERIS": 28,
+  "EROS": 27,
+  "GOLD": 11,
+  "L2_APPLE_PULL": 5,
+  "L2_APPLE_TICKS": 150,
+  "L2_APPLE_WARN": 45,
+  "L2_BLAST_DMG": 3,
+  "L2_BLAST_LINKS": 3,
+  "L2_BLAST_R": 90,
+  "L2_BOSSES": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "L2_CONE_HALF": 8,
+  "L2_CONE_LIVE": 12,
+  "L2_CONE_REACH": 1500,
+  "L2_CONE_WARN": 60,
+  "L2_DISCORD_DMG": 8,
+  "L2_DISCORD_PTS": 500,
+  "L2_DISCORD_R": 38,
+  "L2_DISCORD_REACH": 260,
+  "L2_ERIS_CALL": 240,
+  "L2_EROS_WING": 70,
+  "L2_EVENING_SPEED": 3,
+  "L2_EYES": 7,
+  "L2_EYE_FIRE": 64,
+  "L2_EYE_HALF": 20,
+  "L2_EYE_OPEN": 3,
+  "L2_EYE_STEP": 26,
+  "L2_EYE_WARN": 30,
+  "L2_GOLD_SPEED": 3,
+  "L2_GOLD_TURN": 45,
+  "L2_GUARDS": 5,
+  "L2_LEAD_SPEED": 9,
+  "L2_MIDS": [
+   25,
+   26,
+   27,
+   28
+  ],
+  "L2_MORNING_SPEED": 6,
+  "L2_NEMESIS_ARMOUR": [
+   125,
+   192,
+   -60,
+   150
+  ],
+  "L2_NEMESIS_CAP": 24,
+  "L2_NEMESIS_FAN_SPEED": 6,
+  "L2_NEMESIS_FAN_STEP": 9,
+  "L2_NEMESIS_RING": [
+   130,
+   12,
+   4
+  ],
+  "L2_NEMESIS_SPEED": 3,
+  "L2_NEMESIS_WARN": 30,
+  "L2_ORBIT_FIRE": 50,
+  "L2_ORBIT_RX": 155,
+  "L2_ORBIT_RY": 100,
+  "L2_ORBIT_SPEED": 4,
+  "L2_ORBIT_VY": 2,
+  "L2_ORBIT_WARN": 20,
+  "L2_PIPE_DELAY": 13,
+  "L2_PIPE_HALF": 17,
+  "L2_PIPE_LEN": [
+   360,
+   520,
+   680,
+   840,
+   680,
+   520,
+   360
+  ],
+  "L2_PIPE_LIVE": 45,
+  "L2_PIPE_STEP": 90,
+  "L2_PIPE_WARN": 40,
+  "L2_PIPE_X0": 90,
+  "L2_RAM_GAP": 80,
+  "L2_RAM_IN": 2,
+  "L2_RAM_SPEED": 5,
+  "L2_RAM_WARN": 30,
+  "L2_RAM_Y": -20,
+  "L2_RINGS_GAP": 200,
+  "L2_RINGS_LATER": 30,
+  "L2_RINGS_LIVE": 8,
+  "L2_RINGS_R": 60,
+  "L2_RINGS_ROWS": [
+   [
+    500,
+    [
+     160,
+     360,
+     560
+    ]
+   ],
+   [
+    690,
+    [
+     260,
+     460
+    ]
+   ],
+   [
+    880,
+    [
+     160,
+     360,
+     560
+    ]
+   ],
+   [
+    1070,
+    [
+     60,
+     260,
+     460,
+     660
+    ]
+   ]
+  ],
+  "L2_RINGS_SLIDE": 30,
+  "L2_RINGS_WARN": 54,
+  "L2_ROSTER": [
+   [
+    21,
+    0,
+    1,
+    3
+   ],
+   [
+    22,
+    2,
+    5,
+    6
+   ],
+   [
+    23,
+    9,
+    8,
+    1
+   ],
+   [
+    24,
+    14,
+    5,
+    2
+   ]
+  ],
+  "L2_SELENE_GAPS": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   3,
+   2,
+   1
+  ],
+  "L2_SELENE_SLOTS": 10,
+  "L2_SELENE_SPEED": 3,
+  "L2_SELENE_STEP": 72,
+  "L2_SELENE_WARN": 30,
+  "L2_SHUT_CLOSED": 70,
+  "L2_SHUT_CYCLES": 4,
+  "L2_SHUT_FAN": [
+   -18,
+   -9,
+   0,
+   9,
+   18
+  ],
+  "L2_SHUT_OPEN": 100,
+  "L2_SHUT_SPEED": 4,
+  "L2_SHUT_WARN": 20,
+  "L2_STRIPE_HALF": 45,
+  "L2_STRIPE_LIVE": 12,
+  "L2_STRIPE_WARN": 48,
+  "L2_STRIPE_Y": [
+   600,
+   780,
+   960
+  ],
+  "L2_TWIN_MOVE": 8,
+  "L2_TWIN_SWAP": 360,
+  "L2_TWIN_SWAP_WARN": 45,
+  "L2_TWIN_VOLLEYS": 4,
+  "L2_TWIN_WARN": 24,
+  "L2_TWIN_X": [
+   200,
+   520
+  ],
+  "L2_TWIN_Y": 240,
+  "L2_WAKE_ARMS": 5,
+  "L2_WAKE_TICKS": 120,
+  "L2_WAKE_TURN": 7,
+  "L2_WAKE_WARN": 45,
+  "LEAD": 12,
+  "LEG2": {},
+  "MOON": 13,
+  "NEMESIS": 32,
+  "ORBITER": 21,
+  "PAN": 30,
+  "RAMMER": 24,
+  "SELENE": 29,
+  "SHUTTER": 22,
+  "TWINS": 31,
+  "TWINVEC": 23
+ },
+ "leg3": {
+  "AEGIS": 34,
+  "AMALTHEA": 45,
+  "ANCHOR": 38,
+  "BALL": 25,
+  "CRYSTAL": 35,
+  "DEIMOS": 37,
+  "EAGLE": 39,
+  "ECHO": 36,
+  "ECHOSHOT": 24,
+  "EMBER": 21,
+  "ENYO": 44,
+  "EPIMETHEUS": 43,
+  "GANYMEDE": 41,
+  "JANUS": 47,
+  "L3_AEGIS_FIRE": 70,
+  "L3_AEGIS_HALF": 18,
+  "L3_AIM_SPEED": 5,
+  "L3_ANCHOR_X": [
+   140,
+   580
+  ],
+  "L3_ANCHOR_Y": 300,
+  "L3_BALLS": 4,
+  "L3_BALL_SPEED": 4,
+  "L3_BOSSES": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "L3_BOULDER_R": 70,
+  "L3_BOULDER_RING": 12,
+  "L3_BOULDER_WARN": 66,
+  "L3_BOX_WARN": 45,
+  "L3_CONE_HALF": 8,
+  "L3_CONE_LIVE": 12,
+  "L3_CONE_REACH": 1500,
+  "L3_CONE_SPLIT": 18,
+  "L3_CONE_WARN": 60,
+  "L3_COVER_X": [
+   150,
+   290,
+   430,
+   570
+  ],
+  "L3_COVER_Y": 900,
+  "L3_CRYSTAL_SPEED": 3,
+  "L3_CRYSTAL_VY": 3,
+  "L3_EAGLE_FIRE": 80,
+  "L3_EAGLE_Y": 150,
+  "L3_ECHO_HOLD": 300,
+  "L3_ECHO_LAG": 48,
+  "L3_ECHO_SPEED": 5,
+  "L3_EPI_LAG": 60,
+  "L3_FACE_X": 60,
+  "L3_GIFT": 720,
+  "L3_HIST": 64,
+  "L3_HORN_MAX": 5,
+  "L3_HORN_NEED": 3,
+  "L3_JANUS_AHEAD": 42,
+  "L3_JANUS_BASE": 10,
+  "L3_JANUS_LAG": 48,
+  "L3_MIDS": [
+   40,
+   41,
+   42,
+   43
+  ],
+  "L3_MORTAR_HOLD": 360,
+  "L3_MORTAR_LIVE": 8,
+  "L3_MORTAR_MAX": 2,
+  "L3_MORTAR_R": 56,
+  "L3_MORTAR_WARN": 54,
+  "L3_POLE_HALF": 14,
+  "L3_RAGE_WARN": 60,
+  "L3_RAIN_LATER": 30,
+  "L3_RAIN_LIVE": 8,
+  "L3_RAIN_R": 60,
+  "L3_RAIN_ROWS": [
+   [
+    500,
+    [
+     160,
+     360,
+     560
+    ]
+   ],
+   [
+    690,
+    [
+     60,
+     260,
+     460,
+     660
+    ]
+   ],
+   [
+    880,
+    [
+     160,
+     360,
+     560
+    ]
+   ],
+   [
+    1070,
+    [
+     60,
+     260,
+     460,
+     660
+    ]
+   ]
+  ],
+  "L3_RAIN_SLIDE": 30,
+  "L3_RAIN_WARN": 54,
+  "L3_RIVER_SPEED": 4,
+  "L3_RIVER_SWAY": 160,
+  "L3_RIVER_TICKS": 120,
+  "L3_ROSTER": [
+   [
+    33,
+    1,
+    2,
+    0
+   ],
+   [
+    34,
+    5,
+    3,
+    6
+   ],
+   [
+    35,
+    8,
+    13,
+    2
+   ],
+   [
+    36,
+    14,
+    9,
+    5
+   ]
+  ],
+  "L3_SHIELD_DOWN": 276,
+  "L3_SHIELD_HALF": 60,
+  "L3_TWIN_FAN": 60,
+  "L3_TWIN_GAP": 220,
+  "LEG3": {},
+  "MORTAR": 33,
+  "NECTAR": 22,
+  "PANDORA": 42,
+  "PHOBOS": 40,
+  "PROMETHEUS": 46,
+  "SHARD3": 23
+ },
+ "leg4": {
+  "ARM": 78,
+  "BEAST": 74,
+  "BRIAREUS": 85,
+  "BRONTES": 81,
+  "BUOY": 75,
+  "CHARON": 84,
+  "CIRCE": 82,
+  "FERRY": 79,
+  "FROST": 26,
+  "HEEL": 80,
+  "HUSK": 77,
+  "L4_ARM_DX": [
+   -250,
+   -160,
+   160,
+   250
+  ],
+  "L4_ARM_DY": 60,
+  "L4_ARM_FIRE": 150,
+  "L4_ARM_PASS": 45,
+  "L4_BEAST_FIRE": 70,
+  "L4_BEAT": 20,
+  "L4_BEAT_HOLD": 360,
+  "L4_BEAT_SPEED": 5,
+  "L4_BOLT_FAN": 7,
+  "L4_BOLT_LIVE": 8,
+  "L4_BOLT_STEP": 9,
+  "L4_BOLT_W": 60,
+  "L4_BOSSES": [
+   85,
+   86,
+   87,
+   88
+  ],
+  "L4_BUOY_HOLD": 300,
+  "L4_BUOY_N": 12,
+  "L4_BUOY_PULSE": 24,
+  "L4_CIRCE_CALL": 180,
+  "L4_CIRCE_CHARM": 140,
+  "L4_DEMO_WARN": 60,
+  "L4_FERRY_DROP": 3,
+  "L4_FERRY_RUN": 150,
+  "L4_FERRY_WARN": 60,
+  "L4_FERRY_Y": 340,
+  "L4_FIRST_WARN": 90,
+  "L4_HEEL_PASS": 150,
+  "L4_HEEL_R": 140,
+  "L4_HEEL_TURN": 240,
+  "L4_HUSK_TICKS": 120,
+  "L4_HUSK_WARN": 45,
+  "L4_LANE_W": 180,
+  "L4_MIDS": [
+   81,
+   82,
+   83,
+   84
+  ],
+  "L4_MNEMO_FROM": 30,
+  "L4_MNEMO_PAUSE": 60,
+  "L4_MORPH_WARN": 60,
+  "L4_RAIN_LATER": 30,
+  "L4_RAIN_LIVE": 8,
+  "L4_RAIN_R": 60,
+  "L4_RAIN_ROWS": [
+   [
+    620,
+    [
+     160,
+     360,
+     560
+    ]
+   ],
+   [
+    810,
+    [
+     60,
+     260,
+     460,
+     660
+    ]
+   ],
+   [
+    1000,
+    [
+     160,
+     360,
+     560
+    ]
+   ]
+  ],
+  "L4_RAIN_SLIDE": 30,
+  "L4_RAIN_WARN": 54,
+  "L4_READ_EARLY": 30,
+  "L4_REPLAY_WARN": 36,
+  "L4_REV_FIRE": 80,
+  "L4_REV_VY": 3,
+  "L4_RIVER_AMP": 90,
+  "L4_RIVER_W": 44,
+  "L4_RIVER_Y": 776,
+  "L4_ROSTER": [
+   [
+    72,
+    1,
+    3,
+    2
+   ],
+   [
+    73,
+    5,
+    0,
+    6
+   ],
+   [
+    75,
+    8,
+    14,
+    13
+   ],
+   [
+    76,
+    9,
+    5,
+    2
+   ]
+  ],
+  "L4_ROWS_Y": [
+   760,
+   900,
+   1040
+  ],
+  "L4_ROW_H": 140,
+  "L4_SCOUT_RIPEN": 300,
+  "L4_SCOUT_VY": 2,
+  "L4_SCOUT_WARN": 45,
+  "L4_STRIPE_LIVE": 10,
+  "L4_TRITON_GAP": 4,
+  "L4_TRITON_N": 24,
+  "L4_TRITON_WARN": 40,
+  "L4_TRUE_TURN": 180,
+  "L4_WAND": 45,
+  "LEG4": {},
+  "METRONOME": 72,
+  "MNEMOSYNE": 86,
+  "PROTEUS": 87,
+  "REVENANT": 76,
+  "SCOUT": 73,
+  "SONAR": 27,
+  "STYGIAN": 28,
+  "STYX": 88,
+  "THUNDER": 29,
+  "TRITON": 83
+ },
+ "leg5": {
+  "FLARESKIFF": 90,
+  "HELIADES": 94,
+  "HELIOS": 97,
+  "HUNDUN": 99,
+  "HYPERION": 98,
+  "L5_BOSSES": [
+   97,
+   98,
+   99,
+   100
+  ],
+  "L5_CONE_FROM": 21,
+  "L5_CONE_HALF": 21,
+  "L5_CONE_REACH": 480,
+  "L5_CONE_TO": 107,
+  "L5_CONE_WARN": 60,
+  "L5_DAY_ARC": 110,
+  "L5_EYES": 8,
+  "L5_EYE_CY": 640,
+  "L5_EYE_RX": 330,
+  "L5_EYE_RY": 600,
+  "L5_EYE_SHOTS": 3,
+  "L5_EYE_STEP": 7,
+  "L5_EYE_TURN": 1200,
+  "L5_FLARE_HOLD": 300,
+  "L5_FLARE_LIVE": 1,
+  "L5_FLARE_WARN": 120,
+  "L5_GATE_X": [
+   135,
+   285,
+   435,
+   585
+  ],
+  "L5_GATE_Y": 120,
+  "L5_HELIADES_FAN": 60,
+  "L5_HELIADES_FLARE": 420,
+  "L5_HELIOS_PROM": 360,
+  "L5_MIDS": [
+   93,
+   94,
+   95,
+   96
+  ],
+  "L5_NIGHT_WARN": 45,
+  "L5_PETAL_SPEED": 2,
+  "L5_PHAETHON_AMP": 200,
+  "L5_PHAETHON_DROP": 12,
+  "L5_PHAETHON_PROM": 300,
+  "L5_PROM_HOLD": 360,
+  "L5_PROM_LIVE": 81,
+  "L5_PROM_OUT": 120,
+  "L5_PROM_R": 320,
+  "L5_PROM_W": 36,
+  "L5_PROM_WARN": 87,
+  "L5_RAIN_LATER": 30,
+  "L5_RAIN_LIVE": 8,
+  "L5_RAIN_R": 60,
+  "L5_RAIN_ROWS": [
+   [
+    620,
+    [
+     160,
+     360,
+     560
+    ]
+   ],
+   [
+    810,
+    [
+     60,
+     260,
+     460,
+     660
+    ]
+   ],
+   [
+    1000,
+    [
+     160,
+     360,
+     560
+    ]
+   ]
+  ],
+  "L5_RAIN_SLIDE": 30,
+  "L5_RAIN_WARN": 54,
+  "L5_READ_EARLY": 30,
+  "L5_ROSTER": [
+   [
+    89,
+    1,
+    2,
+    3
+   ],
+   [
+    90,
+    5,
+    0,
+    6
+   ],
+   [
+    91,
+    8,
+    13,
+    2
+   ],
+   [
+    92,
+    14,
+    9,
+    5
+   ]
+  ],
+  "L5_SHADE_W": 110,
+  "L5_SHADE_X": [
+   150,
+   360,
+   570
+  ],
+  "L5_SLOW_HALF": 3,
+  "L5_SLOW_N": 16,
+  "L5_SMALL_R": 4,
+  "L5_STOP": 45,
+  "L5_STRIPE_LIVE": 10,
+  "L5_STRIPE_W": 120,
+  "L5_STRIPE_WARN": 36,
+  "L5_TALIS_SPEED": 2,
+  "L5_TALIS_X": [
+   40,
+   680
+  ],
+  "L5_THREAD_DROP": 400,
+  "L5_THREAD_LIVE": 30,
+  "L5_THREAD_W": 16,
+  "L5_THREAD_WARN": 66,
+  "LEG5": {},
+  "PETAL": 33,
+  "PHAETHON": 93,
+  "PROMSKIFF": 89,
+  "SLOWB": 31,
+  "SLOWSHIP": 91,
+  "SOLAR": 30,
+  "TALIS": 32,
+  "TALISMAN": 92,
+  "TORII": 100,
+  "YATA": 96,
+  "ZHUYIN": 95
+ },
+ "leg6": {
+  "ANKY": 55,
+  "ARCHELON": 68,
+  "COELO": 49,
+  "DILOPHO": 66,
+  "DROMAEO": 70,
+  "ELASMO": 53,
+  "EUDI": 48,
+  "FIRE": 1,
+  "HERRERA": 64,
+  "ICHTHY": 69,
+  "L6_ANKY_GAP": 3,
+  "L6_ANKY_IN": 1,
+  "L6_ANKY_RING": 24,
+  "L6_ANKY_SPEED": 4,
+  "L6_ANKY_WARN": 42,
+  "L6_ARCHELON_SPEED": 3,
+  "L6_ARCHELON_STEP": 13,
+  "L6_B1_OPEN": 210,
+  "L6_B1_SHOT_SPEED": 4,
+  "L6_B2_RING": 14,
+  "L6_B3_OPEN": 190,
+  "L6_B3_RING": 16,
+  "L6_B3_RING_GAP": 22,
+  "L6_B3_RING_SPEED": 3,
+  "L6_B4_RING": 12,
+  "L6_BOLTS": 5,
+  "L6_BOLT_STEP": 110,
+  "L6_BOMB_APART": 260,
+  "L6_BOMB_LIVE": 6,
+  "L6_BOMB_R": 70,
+  "L6_BOMB_WARN": 66,
+  "L6_BOSSES": [
+   60,
+   61,
+   62,
+   63
+  ],
+  "L6_CLAW_HALF": 11,
+  "L6_CLAW_LEN": 300,
+  "L6_CLAW_STAYS": 60,
+  "L6_CLAW_WARN": 36,
+  "L6_CLOSED_PCT": 15,
+  "L6_DILOPHO_FAN": [
+   -20,
+   -10,
+   0,
+   10,
+   20
+  ],
+  "L6_DILOPHO_SPEED": 4,
+  "L6_DILOPHO_WARN": 24,
+  "L6_DIVE_HOLD": 30,
+  "L6_DIVE_IN": 4,
+  "L6_DIVE_SPEED": 14,
+  "L6_DIVE_Y": 256,
+  "L6_DROMAEO_SPEED": 5,
+  "L6_DROMAEO_VX": 3,
+  "L6_EUDI_FIRE_ONE_IN": 2,
+  "L6_EUDI_FIRE_SPEED": 5,
+  "L6_GROUND_VY": 3,
+  "L6_HERRERA_FAN": [
+   -9,
+   0,
+   9
+  ],
+  "L6_HERRERA_SPEED": 5,
+  "L6_ICE": 6,
+  "L6_ICE_SPEED": 4,
+  "L6_ICHTHY_SPEED": 4,
+  "L6_ICHTHY_VX": 3,
+  "L6_METEOR_TIER_UNITS": 3,
+  "L6_MIDS": [
+   56,
+   57,
+   58,
+   59
+  ],
+  "L6_NECK_HALF": 14,
+  "L6_NECK_LEN": 260,
+  "L6_NECK_OUT": 60,
+  "L6_NECK_SHOT": 4,
+  "L6_NECK_WARN": 45,
+  "L6_OPEN_TAIL": 30,
+  "L6_ORNI_SPEED": 11,
+  "L6_ORNI_VENOM_SPEED": 5,
+  "L6_ORNI_WARN": 30,
+  "L6_PACHY_BURST_Y": 760,
+  "L6_PACHY_RING": 14,
+  "L6_PACHY_RING_SPEED": 4,
+  "L6_PACHY_SPEED": 11,
+  "L6_PACHY_WARN": 33,
+  "L6_PACK_BONUS": 300,
+  "L6_PACK_GAP": 46,
+  "L6_PACK_VX": 3,
+  "L6_PACK_Y0": 300,
+  "L6_PETEINO_SPEED": 4,
+  "L6_PETEINO_SWAY": 3,
+  "L6_PETEINO_VY": 3,
+  "L6_PTERA_FIRE_SPEED": 4,
+  "L6_PTERA_SPEED": 26,
+  "L6_PTERA_WARN": 50,
+  "L6_PTERA_Y": 100,
+  "L6_RHAM_SPEED": 6,
+  "L6_RHAM_SWAY": 2,
+  "L6_RHAM_VY": 3,
+  "L6_RIFT_SPEED": 4,
+  "L6_RIFT_TICKS": 150,
+  "L6_RIFT_WARN": 45,
+  "L6_RIFT_X": 230,
+  "L6_ROW_GAP": 130,
+  "L6_ROW_SHIFT": 200,
+  "L6_ROW_SPEED": 3,
+  "L6_ROW_STEP": 44,
+  "L6_SHIELD_HALF": 20,
+  "L6_SLOW_H": 260,
+  "L6_SLOW_KEEP": 5,
+  "L6_SLOW_TICKS": 150,
+  "L6_SLOW_TOP": 420,
+  "L6_SLOW_WARN": 30,
+  "L6_SPIKE_SPEED": 6,
+  "L6_STEGO_IN": 3,
+  "L6_STEGO_SPIKES": [
+   -13,
+   -4,
+   4,
+   13
+  ],
+  "L6_STEGO_VOLLEYS": 4,
+  "L6_STEGO_WARN": 30,
+  "L6_STEGO_Y": 300,
+  "L6_SWEEP_HALF": 13,
+  "L6_SWEEP_LEN": 400,
+  "L6_SWEEP_WARN": 48,
+  "L6_SWEEP_X": 360,
+  "L6_SWEEP_Y": 520,
+  "L6_TRIKE_FIRE_SPEED": 7,
+  "L6_TRIKE_SPEED": 9,
+  "L6_TRIKE_WARN": 39,
+  "L6_TURRET_FROM": 80,
+  "L6_TURRET_TO": 1000,
+  "L6_WELL_PULL_SHIFT": 1,
+  "L6_WELL_R": 150,
+  "L6_WELL_TICKS": 300,
+  "L6_WELL_WARN": 45,
+  "L6_WIND_BLOW": 210,
+  "L6_WIND_PUSH": 3,
+  "L6_WIND_WARN": 60,
+  "ORNI": 51,
+  "PACHY": 71,
+  "PETEINO": 65,
+  "PTERA": 52,
+  "RHAM": 67,
+  "ROSTER": [
+   [
+    48,
+    65,
+    64,
+    49
+   ],
+   [
+    50,
+    51,
+    66,
+    67
+   ],
+   [
+    52,
+    53,
+    68,
+    69
+   ],
+   [
+    54,
+    55,
+    70,
+    71
+   ]
+  ],
+  "STEGO": 50,
+  "TRIKE": 54,
+  "VENOM": 2
+ },
+ "kinds": [
+  {
+   "name": "drone",
+   "pts": 10,
+   "r": 22
+  },
+  {
+   "name": "gunner",
+   "pts": 30,
+   "r": 26
+  },
+  {
+   "name": "weaver",
+   "pts": 25,
+   "r": 24
+  },
+  {
+   "name": "diver",
+   "pts": 20,
+   "r": 20
+  },
+  {
+   "name": "boss",
+   "pts": 1000,
+   "r": 92
+  },
+  {
+   "name": "lancer",
+   "pts": 35,
+   "r": 22
+  },
+  {
+   "name": "miner",
+   "pts": 30,
+   "r": 24
+  },
+  {
+   "name": "mine",
+   "pts": 5,
+   "r": 16
+  },
+  {
+   "name": "bulwark",
+   "pts": 60,
+   "r": 34
+  },
+  {
+   "name": "splitter",
+   "pts": 20,
+   "r": 26
+  },
+  {
+   "name": "shard",
+   "pts": 10,
+   "r": 14
+  },
+  {
+   "name": "boss2",
+   "pts": 1500,
+   "r": 100
+  },
+  {
+   "name": "boss3",
+   "pts": 2500,
+   "r": 108
+  },
+  {
+   "name": "seeker",
+   "pts": 25,
+   "r": 18
+  },
+  {
+   "name": "beamer",
+   "pts": 50,
+   "r": 28
+  },
+  {
+   "name": "boss4",
+   "pts": 4000,
+   "r": 116
+  },
+  {
+   "name": "mid1",
+   "pts": 500,
+   "r": 60
+  },
+  {
+   "name": "mid2",
+   "pts": 750,
+   "r": 65
+  },
+  {
+   "name": "mid3",
+   "pts": 1250,
+   "r": 70
+  },
+  {
+   "name": "mid4",
+   "pts": 2000,
+   "r": 74
+  },
+  {
+   "name": "carrier",
+   "pts": 40,
+   "r": 36
+  },
+  {
+   "leg": 1,
+   "name": "orbiter",
+   "pts": 15,
+   "r": 22
+  },
+  {
+   "leg": 1,
+   "name": "shutter",
+   "pts": 45,
+   "r": 30
+  },
+  {
+   "leg": 1,
+   "name": "twinvec",
+   "pts": 50,
+   "r": 34
+  },
+  {
+   "leg": 1,
+   "name": "rammer",
+   "pts": 25,
+   "r": 26
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "endymion",
+   "pts": 500,
+   "r": 60
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "argus",
+   "pts": 750,
+   "r": 65
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "eros",
+   "pts": 1250,
+   "r": 70
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "eris",
+   "pts": 2000,
+   "r": 74
+  },
+  {
+   "armour": [
+    80,
+    165,
+    -60,
+    290
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "selene",
+   "pts": 1000,
+   "r": 92
+  },
+  {
+   "armour": [
+    85,
+    174,
+    -100,
+    240
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "pan",
+   "pts": 1500,
+   "r": 100
+  },
+  {
+   "armour": [
+    90,
+    183,
+    -110,
+    150
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "twins",
+   "pts": 2500,
+   "r": 108
+  },
+  {
+   "boss": 1,
+   "leg": 1,
+   "name": "nemesis",
+   "pts": 4000,
+   "r": 116
+  },
+  {
+   "leg": 1,
+   "name": "mortar",
+   "pts": 40,
+   "r": 26
+  },
+  {
+   "leg": 1,
+   "name": "aegis",
+   "pts": 45,
+   "r": 30
+  },
+  {
+   "leg": 1,
+   "name": "crystal",
+   "pts": 30,
+   "r": 22
+  },
+  {
+   "leg": 1,
+   "name": "echo",
+   "pts": 35,
+   "r": 22
+  },
+  {
+   "leg": 1,
+   "name": "deimos",
+   "pts": 300,
+   "r": 44
+  },
+  {
+   "leg": 1,
+   "name": "anchor",
+   "pts": 200,
+   "r": 34
+  },
+  {
+   "leg": 1,
+   "name": "eagle",
+   "pts": 250,
+   "r": 30
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "phobos",
+   "pts": 500,
+   "r": 58
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "ganymede",
+   "pts": 750,
+   "r": 62
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "pandora",
+   "pts": 1250,
+   "r": 66
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "epimetheus",
+   "pts": 2000,
+   "r": 70
+  },
+  {
+   "armour": [
+    82,
+    168,
+    -60,
+    280
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "enyo",
+   "pts": 1000,
+   "r": 96
+  },
+  {
+   "armour": [
+    86,
+    176,
+    -90,
+    230
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "amalthea",
+   "pts": 1500,
+   "r": 102
+  },
+  {
+   "armour": [
+    90,
+    182,
+    -100,
+    160
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "prometheus",
+   "pts": 2500,
+   "r": 106
+  },
+  {
+   "armour": [
+    120,
+    190,
+    -60,
+    150
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "janus",
+   "pts": 4000,
+   "r": 114
+  },
+  {
+   "leg": 1,
+   "name": "eudimorphodon",
+   "pts": 15,
+   "r": 16
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "coelophysis",
+   "pts": 20,
+   "r": 14
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "stegosaurus",
+   "pts": 40,
+   "r": 30
+  },
+  {
+   "leg": 1,
+   "name": "ornitholestes",
+   "pts": 25,
+   "r": 16
+  },
+  {
+   "leg": 1,
+   "name": "pteranodon",
+   "pts": 30,
+   "r": 18
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "elasmosaurus",
+   "pts": 45,
+   "r": 22
+  },
+  {
+   "leg": 1,
+   "name": "triceratops",
+   "pts": 60,
+   "r": 34
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "ankylosaurus",
+   "pts": 70,
+   "r": 36
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "postosuchus",
+   "pts": 500,
+   "r": 60
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "allosaurus",
+   "pts": 750,
+   "r": 65
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "quetzalcoatlus",
+   "pts": 1250,
+   "r": 70
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "spinosaurus",
+   "pts": 2000,
+   "r": 74
+  },
+  {
+   "boss": 1,
+   "leg": 1,
+   "name": "plateosaurus",
+   "pts": 1000,
+   "r": 70
+  },
+  {
+   "boss": 1,
+   "leg": 1,
+   "name": "diplodocus",
+   "pts": 1500,
+   "r": 70
+  },
+  {
+   "boss": 1,
+   "leg": 1,
+   "name": "mosasaurus",
+   "pts": 2500,
+   "r": 80
+  },
+  {
+   "boss": 1,
+   "leg": 1,
+   "name": "tyrannosaurus",
+   "pts": 4000,
+   "r": 90
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "herrerasaurus",
+   "pts": 35,
+   "r": 24
+  },
+  {
+   "leg": 1,
+   "name": "peteinosaurus",
+   "pts": 25,
+   "r": 16
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "dilophosaurus",
+   "pts": 45,
+   "r": 26
+  },
+  {
+   "leg": 1,
+   "name": "rhamphorhynchus",
+   "pts": 30,
+   "r": 16
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "archelon",
+   "pts": 55,
+   "r": 30
+  },
+  {
+   "leg": 1,
+   "name": "ichthyornis",
+   "pts": 20,
+   "r": 17
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "dromaeosaurus",
+   "pts": 30,
+   "r": 20
+  },
+  {
+   "leg": 1,
+   "name": "pachycephalosaurus",
+   "pts": 50,
+   "r": 24
+  },
+  {
+   "leg": 1,
+   "name": "metronome",
+   "pts": 40,
+   "r": 26
+  },
+  {
+   "leg": 1,
+   "name": "scout",
+   "pts": 20,
+   "r": 18
+  },
+  {
+   "leg": 1,
+   "name": "beast",
+   "pts": 120,
+   "r": 30
+  },
+  {
+   "leg": 1,
+   "name": "buoy",
+   "pts": 45,
+   "r": 26
+  },
+  {
+   "leg": 1,
+   "name": "revenant",
+   "pts": 35,
+   "r": 24
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "husk",
+   "pts": 10,
+   "r": 20
+  },
+  {
+   "leg": 1,
+   "name": "arm",
+   "pts": 200,
+   "r": 30
+  },
+  {
+   "leg": 1,
+   "name": "ferry",
+   "pts": 150,
+   "r": 34
+  },
+  {
+   "ground": 1,
+   "leg": 1,
+   "name": "heel",
+   "pts": 0,
+   "r": 26
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "brontes",
+   "pts": 500,
+   "r": 58
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "circe",
+   "pts": 750,
+   "r": 62
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "triton",
+   "pts": 1250,
+   "r": 66
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "charon",
+   "pts": 2000,
+   "r": 70
+  },
+  {
+   "armour": [
+    84,
+    120,
+    -60,
+    150
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "briareus",
+   "pts": 1000,
+   "r": 96
+  },
+  {
+   "armour": [
+    86,
+    176,
+    -90,
+    230
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "mnemosyne",
+   "pts": 1500,
+   "r": 102
+  },
+  {
+   "armour": [
+    90,
+    182,
+    -100,
+    160
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "proteus",
+   "pts": 2500,
+   "r": 106
+  },
+  {
+   "boss": 1,
+   "leg": 1,
+   "name": "styx",
+   "pts": 4000,
+   "r": 104
+  },
+  {
+   "leg": 1,
+   "name": "promskiff",
+   "pts": 45,
+   "r": 28
+  },
+  {
+   "leg": 1,
+   "name": "flareskiff",
+   "pts": 50,
+   "r": 28
+  },
+  {
+   "leg": 1,
+   "name": "slowship",
+   "pts": 60,
+   "r": 34
+  },
+  {
+   "leg": 1,
+   "name": "talisman",
+   "pts": 40,
+   "r": 26
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "phaethon",
+   "pts": 500,
+   "r": 58
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "heliades",
+   "pts": 750,
+   "r": 62
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "zhuyin",
+   "pts": 1250,
+   "r": 66
+  },
+  {
+   "leg": 1,
+   "mid": 1,
+   "name": "yata",
+   "pts": 2000,
+   "r": 70
+  },
+  {
+   "armour": [
+    84,
+    168,
+    -60,
+    200
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "helios",
+   "pts": 1000,
+   "r": 96
+  },
+  {
+   "armour": [
+    86,
+    176,
+    -90,
+    230
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "hyperion",
+   "pts": 1500,
+   "r": 102
+  },
+  {
+   "armour": [
+    90,
+    182,
+    -100,
+    160
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "hundun",
+   "pts": 2500,
+   "r": 106
+  },
+  {
+   "armour": [
+    96,
+    186,
+    -80,
+    150
+   ],
+   "boss": 1,
+   "leg": 1,
+   "name": "torii",
+   "pts": 4000,
+   "r": 110
+  }
+ ],
+ "L2_PATTERNS": {
+  "argus": {
+   "ring": [
+    8,
+    11
+   ]
+  },
+  "endymion": {
+   "ring": [
+    10,
+    9
+   ]
+  },
+  "eris": {
+   "ring": [
+    12,
+    13
+   ]
+  },
+  "eros": {
+   "ring": [
+    12,
+    9
+   ]
+  },
+  "nemesis": {
+   "ring": [
+    14,
+    13
+   ]
+  },
+  "pan": {
+   "ring": [
+    12,
+    11
+   ]
+  },
+  "selene": {
+   "ring": [
+    12,
+    9
+   ]
+  },
+  "twins": {
+   "ring": [
+    14,
+    9
+   ]
+  }
+ },
+ "L3_PATTERNS": {
+  "amalthea": {
+   "ring": [
+    14,
+    11
+   ],
+   "spiral": 2
+  },
+  "enyo": {
+   "ring": [
+    14,
+    9
+   ]
+  },
+  "epimetheus": {
+   "ring": [
+    12,
+    9
+   ]
+  },
+  "ganymede": {
+   "ring": [
+    12,
+    9
+   ]
+  },
+  "janus": {
+   "ring": [
+    16,
+    11
+   ],
+   "spiral": 2
+  },
+  "pandora": {
+   "ring": [
+    12,
+    13
+   ]
+  },
+  "phobos": {
+   "ring": [
+    10,
+    11
+   ]
+  },
+  "prometheus": {
+   "ring": [
+    14,
+    13
+   ],
+   "spiral": 2
+  }
+ },
+ "L4_PATTERNS": {
+  "briareus": {
+   "ring": [
+    14,
+    9
+   ]
+  },
+  "brontes": {
+   "ring": [
+    12,
+    11
+   ]
+  },
+  "charon": {
+   "ring": [
+    14,
+    9
+   ]
+  },
+  "circe": {
+   "ring": [
+    12,
+    9
+   ]
+  },
+  "mnemosyne": {
+   "ring": [
+    16,
+    11
+   ]
+  },
+  "proteus": {
+   "ring": [
+    16,
+    13
+   ]
+  },
+  "styx": {
+   "ring": [
+    16,
+    11
+   ]
+  },
+  "triton": {
+   "ring": [
+    14,
+    13
+   ]
+  }
+ },
+ "L5_PATTERNS": {
+  "heliades": {
+   "ring": [
+    12,
+    9
+   ]
+  },
+  "helios": {
+   "ring": [
+    14,
+    9
+   ]
+  },
+  "hundun": {},
+  "hyperion": {
+   "ring": [
+    16,
+    11
+   ]
+  },
+  "phaethon": {
+   "ring": [
+    12,
+    11
+   ]
+  },
+  "torii": {},
+  "yata": {
+   "ring": [
+    14,
+    9
+   ]
+  },
+  "zhuyin": {
+   "ring": [
+    12,
+    13
+   ]
+  }
+ },
+ "L6_PATTERNS": {
+  "allosaurus": {
+   "ring": [
+    12,
+    11
+   ]
+  },
+  "diplodocus": {
+   "ring": [
+    14,
+    11
+   ],
+   "spiral": 2
+  },
+  "mosasaurus": {
+   "ring": [
+    16,
+    9
+   ],
+   "spiral": 2
+  },
+  "plateosaurus": {
+   "ring": [
+    12,
+    9
+   ],
+   "spiral": 2
+  },
+  "postosuchus": {
+   "ring": [
+    10,
+    9
+   ]
+  },
+  "quetzalcoatlus": {
+   "ring": [
+    14,
+    9
+   ]
+  },
+  "spinosaurus": {
+   "ring": [
+    14,
+    13
+   ]
+  },
+  "tyrannosaurus": {
+   "ring": [
+    16,
+    13
+   ],
+   "spiral": 2
+  }
+ }
+}

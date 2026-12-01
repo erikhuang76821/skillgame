@@ -36,14 +36,14 @@ const FIRST = registerKinds([
   { name: 'arm', hp: 50, r: 30, pts: 200 },                    // Briareus's arms
   { name: 'ferry', hp: 24, r: 34, pts: 150 },                  // Charon's boats
   { name: 'heel', hp: 9999, r: 26, pts: 0, ground: 1 },        // Styx's one weak point (takes nothing itself)
-  { name: 'brontes', hp: 140, r: 58, pts: 500, mid: 1 },
-  { name: 'circe', hp: 200, r: 62, pts: 750, mid: 1 },
-  { name: 'triton', hp: 240, r: 66, pts: 1250, mid: 1 },
-  { name: 'charon', hp: 340, r: 70, pts: 2000, mid: 1 },
-  { name: 'briareus', hp: 340, r: 96, pts: 1000, boss: 1, armour: [84, 120, -60, 150] },
-  { name: 'mnemosyne', hp: 360, r: 102, pts: 1500, boss: 1, armour: [86, 176, -90, 230] },
-  { name: 'proteus', hp: 560, r: 106, pts: 2500, boss: 1, armour: [90, 182, -100, 160] },
-  { name: 'styx', hp: 560, r: 104, pts: 4000, boss: 1 },
+  { name: 'brontes', hp: 198, r: 58, pts: 500, mid: 1 },
+  { name: 'circe', hp: 282, r: 62, pts: 750, mid: 1 },
+  { name: 'triton', hp: 339, r: 66, pts: 1250, mid: 1 },
+  { name: 'charon', hp: 480, r: 70, pts: 2000, mid: 1 },
+  { name: 'briareus', hp: 480, r: 96, pts: 1000, boss: 1, armour: [84, 120, -60, 150] },
+  { name: 'mnemosyne', hp: 508, r: 102, pts: 1500, boss: 1, armour: [86, 176, -90, 230] },
+  { name: 'proteus', hp: 790, r: 106, pts: 2500, boss: 1, armour: [90, 182, -100, 160] },
+  { name: 'styx', hp: 790, r: 104, pts: 4000, boss: 1 },
 ]);
 export const METRONOME = FIRST, SCOUT = FIRST + 1, BEAST = FIRST + 2, BUOY = FIRST + 3, REVENANT = FIRST + 4, HUSK = FIRST + 5;
 export const ARM = FIRST + 6, FERRY = FIRST + 7, HEEL = FIRST + 8;
@@ -54,32 +54,34 @@ export const [BRIAREUS, MNEMOSYNE, PROTEUS, STYX] = L4_BOSSES;
 const bossType = slot => (slot % 2 === 0 ? L4_MIDS : L4_BOSSES)[slot >> 1];
 
 // ---------- numbers (gdd/05 v14 §3, §4; all starting values) ----------
-export const L4_HP_ADD = Object.freeze([1, 1, 1, 4]);   // v2: chapter four 5 -> 4 (the ship fires 10% slower from v12)
+export const L4_HP_ADD = Object.freeze([2, 2, 6, 12]);   // v5: [2, 2, 5, 12] -> [2, 2, 6, 12], keeps 三合 under the flow ceiling after the v5 boss retune. v4: [1, 1, 1, 4] -> [2, 2, 5, 12], no time limit (sim v14) fills the gear and the waves got too easy
+// v2: chapter four 5 -> 4 (the ship fires 10% slower from v12)
 export const L4_ROSTER = Object.freeze([[METRONOME, GUNNER, DIVER, WEAVER], [SCOUT, LANCER, DRONE, MINER], [BUOY, BULWARK, BEAMER, SEEKER], [REVENANT, SPLITTER, LANCER, WEAVER]]);
 const HEAVY = new Set([BULWARK, BEAMER]);
 const SWARM = new Set([DRONE, DIVER, SEEKER, SCOUT]);
-const MORE = Object.freeze([4, 3, 2, 8]);   // v2: chapter four 9 -> 8 (slower fire from v12)
+const MORE = Object.freeze([4, 3, 3, 9]);   // v4: [4, 3, 2, 8] -> [4, 3, 3, 9] (sim v14)
+// v2: chapter four 9 -> 8 (slower fire from v12)
 
 export const L4_BEAT = 20, L4_BEAT_HOLD = 360, L4_BEAT_SPEED = 5;
 export const L4_SCOUT_VY = 2, L4_SCOUT_RIPEN = 300, L4_SCOUT_WARN = 45, L4_BEAST_HP = 12, L4_BEAST_FIRE = 70;
-export const L4_BUOY_PERIOD = 100, L4_BUOY_HOLD = 300, L4_BUOY_PULSE = 24, L4_BUOY_N = 12;
+export const L4_BUOY_PERIOD = 135, L4_BUOY_HOLD = 300, L4_BUOY_PULSE = 24, L4_BUOY_N = 12;
 export const L4_REV_VY = 3, L4_REV_FIRE = 80, L4_HUSK_TICKS = 120, L4_HUSK_WARN = 45, L4_REV_RISEN_HP = 2;
 export const L4_PATTERNS = Object.freeze({
-  brontes: { fan: 0, ring: [160, 12, 11] }, circe: { fan: 70, ring: [120, 12, 9] }, triton: { fan: 70, ring: [110, 14, 13] }, charon: { fan: 65, ring: [105, 14, 9] },
-  briareus: { fan: 65, ring: [130, 14, 9] }, mnemosyne: { fan: 60, ring: [100, 16, 11] }, proteus: { fan: 60, ring: [95, 16, 13] }, styx: { fan: 55, ring: [120, 16, 11] },
+  brontes: { fan: 0, ring: [216, 12, 11] }, circe: { fan: 94, ring: [162, 12, 9] }, triton: { fan: 94, ring: [148, 14, 13] }, charon: { fan: 88, ring: [142, 14, 9] },
+  briareus: { fan: 88, ring: [175, 14, 9] }, mnemosyne: { fan: 81, ring: [135, 16, 11] }, proteus: { fan: 81, ring: [128, 16, 13] }, styx: { fan: 74, ring: [162, 16, 11] },
 });
-export const L4_SPIRAL_EVERY = 8;
+export const L4_SPIRAL_EVERY = 11;
 export const L4_BOLT_W = 60, L4_BOLT_LIVE = 8, L4_BOLT_FAN = 7, L4_BOLT_STEP = 9;
 export const L4_ARM_HP = 50, L4_ARM_DX = Object.freeze([-250, -160, 160, 250]), L4_ARM_DY = 60, L4_ARM_FIRE = 150, L4_ARM_PASS = 45;
 export const L4_CIRCE_CALL = 180, L4_CIRCE_CHARM = 140, L4_WAND = 45;
-export const L4_LANE_W = 180, L4_FIRST_WARN = 90, L4_DEMO_WARN = 60, L4_REPLAY_WARN = 36, L4_STRIPE_LIVE = 10, L4_MNEMO_PAUSE = 60, L4_MNEMO_PERIOD = 720, L4_MNEMO_FROM = 30;
+export const L4_LANE_W = 180, L4_FIRST_WARN = 90, L4_DEMO_WARN = 60, L4_REPLAY_WARN = 36, L4_STRIPE_LIVE = 10, L4_MNEMO_PAUSE = 60, L4_MNEMO_PERIOD = 897, L4_MNEMO_FROM = 30;
 export const L4_ROW_H = 140, L4_ROWS_Y = Object.freeze([760, 900, 1040]);
-export const L4_TRITON_PERIOD = 120, L4_TRITON_N = 24, L4_TRITON_GAP = 4, L4_TRITON_WARN = 40;
+export const L4_TRITON_PERIOD = 162, L4_TRITON_N = 24, L4_TRITON_GAP = 4, L4_TRITON_WARN = 40;
 export const L4_MORPH_WARN = 60, L4_TRUE_TURN = 180;
-export const L4_FERRY_PERIOD = 240, L4_FERRY_WARN = 60, L4_FERRY_Y = 340, L4_FERRY_RUN = 150, L4_FERRY_DROP = 3;
+export const L4_FERRY_PERIOD = 299, L4_FERRY_WARN = 60, L4_FERRY_Y = 340, L4_FERRY_RUN = 150, L4_FERRY_DROP = 3;
 export const L4_HEEL_R = 140, L4_HEEL_TURN = 240, L4_HEEL_PASS = 150;
 export const L4_RIVER_Y = 776, L4_RIVER_AMP = 90, L4_RIVER_W = 44;
-export const L4_RAIN_PERIOD = 300, L4_RAIN_R = 60, L4_RAIN_WARN = 54, L4_RAIN_LIVE = 8, L4_RAIN_LATER = 30, L4_RAIN_SLIDE = 30;
+export const L4_RAIN_PERIOD = 374, L4_RAIN_R = 60, L4_RAIN_WARN = 54, L4_RAIN_LIVE = 8, L4_RAIN_LATER = 30, L4_RAIN_SLIDE = 30;
 export const L4_RAIN_ROWS = Object.freeze([[620, [160, 360, 560]], [810, [60, 260, 460, 660]], [1000, [160, 360, 560]]]);
 const V = 1, H = 2, C = 3;                                   // zone kinds: a vertical stripe, a horizontal one, a circle
 const LANE_X = x => L4_LANE_W / 2 + x * L4_LANE_W;
@@ -418,6 +420,6 @@ export const LEG4 = Object.freeze({
 });
 
 export const GAME4 = Object.freeze({
-  id: 'sky-talon-leg4', version: 3, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
+  id: 'sky-talon-leg4', version: 5, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
   createSim: seed => createSim(seed, LEG4), step, phase, choose, score, stateHash, scoreBreakdown,
 });

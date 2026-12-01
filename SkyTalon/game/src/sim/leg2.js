@@ -33,14 +33,14 @@ const FIRST = registerKinds([
   { name: 'shutter', hp: 6, r: 30, pts: 45 },
   { name: 'twinvec', hp: 7, r: 34, pts: 50 },
   { name: 'rammer', hp: 2, r: 26, pts: 25 },
-  { name: 'endymion', hp: 90, r: 60, pts: 500, mid: 1 },
-  { name: 'argus', hp: 110, r: 65, pts: 750, mid: 1 },
-  { name: 'eros', hp: 210, r: 70, pts: 1250, mid: 1 },
-  { name: 'eris', hp: 260, r: 74, pts: 2000, mid: 1 },
-  { name: 'selene', hp: 280, r: 92, pts: 1000, boss: 1, armour: [80, 165, -60, 290] },
-  { name: 'pan', hp: 360, r: 100, pts: 1500, boss: 1, armour: [85, 174, -100, 240] },
-  { name: 'twins', hp: 620, r: 108, pts: 2500, boss: 1, armour: [90, 183, -110, 150] },
-  { name: 'nemesis', hp: 1300, r: 116, pts: 4000, boss: 1 },   // its plates are this leg's (blocks()): what they stop is counted
+  { name: 'endymion', hp: 76, r: 60, pts: 500, mid: 1 },
+  { name: 'argus', hp: 93, r: 65, pts: 750, mid: 1 },
+  { name: 'eros', hp: 178, r: 70, pts: 1250, mid: 1 },
+  { name: 'eris', hp: 220, r: 74, pts: 2000, mid: 1 },
+  { name: 'selene', hp: 237, r: 92, pts: 1000, boss: 1, armour: [80, 165, -60, 290] },
+  { name: 'pan', hp: 305, r: 100, pts: 1500, boss: 1, armour: [85, 174, -100, 240] },
+  { name: 'twins', hp: 525, r: 108, pts: 2500, boss: 1, armour: [90, 183, -110, 150] },
+  { name: 'nemesis', hp: 1102, r: 116, pts: 4000, boss: 1 },   // its plates are this leg's (blocks()): what they stop is counted
 ]);
 export const ORBITER = FIRST, SHUTTER = FIRST + 1, TWINVEC = FIRST + 2, RAMMER = FIRST + 3;
 export const L2_MIDS = Object.freeze([FIRST + 4, FIRST + 5, FIRST + 6, FIRST + 7]);
@@ -50,7 +50,7 @@ export const [SELENE, PAN, TWINS, NEMESIS] = L2_BOSSES;
 const bossType = slot => (slot % 2 === 0 ? L2_MIDS : L2_BOSSES)[slot >> 1];
 
 // ---------- numbers (gdd/05 v12 §3, §4, §10; all starting values) ----------
-export const L2_HP_ADD = Object.freeze([2, 1, 2, 4]);   // v4: chapter one +2, two and three +1, four +4 (the opening supply gives the wingman)
+export const L2_HP_ADD = Object.freeze([2, 2, 2, 5]);   // v6: [2, 1, 2, 4] -> [2, 2, 2, 5], keeps 二承 and 四合 under the flow ceiling after the v6 boss retune. v4: chapter one +2, two and three +1, four +4 (the opening supply gives the wingman)
 export const L2_ROSTER = Object.freeze([[ORBITER, DRONE, GUNNER, DIVER], [SHUTTER, WEAVER, LANCER, MINER], [TWINVEC, SPLITTER, BULWARK, GUNNER], [RAMMER, BEAMER, LANCER, WEAVER]]);
 const HEAVY = new Set([SHUTTER, TWINVEC, BULWARK, BEAMER]);                 // come one (or one pair) at a time
 const SWARM = new Set([ORBITER, DRONE, DIVER, SEEKER, RAMMER]);             // come in numbers: no chapter health for them
@@ -58,30 +58,30 @@ const MORE = Object.freeze([2, 1, 5, 4]);   // v4: chapter four 3 -> 4 (the open
 
 export const L2_ORBIT_VY = 2, L2_ORBIT_FIRE = 50, L2_ORBIT_WARN = 20, L2_ORBIT_SPEED = 4, L2_ORBIT_RX = 155, L2_ORBIT_RY = 100, L2_GUARDS = 5, L2_GUARDS_MORE = 4;
 export const L2_SHUT_CLOSED = 70, L2_SHUT_OPEN = 100, L2_SHUT_WARN = 20, L2_SHUT_CYCLES = 4, L2_SHUT_FAN = Object.freeze([-18, -9, 0, 9, 18]), L2_SHUT_SPEED = 4;
-export const L2_TWIN_Y = 240, L2_TWIN_PERIOD = 80, L2_TWIN_WARN = 24, L2_TWIN_VOLLEYS = 4, L2_GOLD_SPEED = 3, L2_GOLD_TURN = 45, L2_LEAD_SPEED = 9;
+export const L2_TWIN_Y = 240, L2_TWIN_PERIOD = 146, L2_TWIN_WARN = 24, L2_TWIN_VOLLEYS = 4, L2_GOLD_SPEED = 3, L2_GOLD_TURN = 45, L2_LEAD_SPEED = 9;
 export const L2_RAM_Y = -20, L2_RAM_IN = 2, L2_RAM_GAP = 80, L2_RAM_WARN = 30, L2_RAM_SPEED = 5, L2_BLAST_R = 90, L2_BLAST_DMG = 3, L2_BLAST_LINKS = 3;
 // mid-bosses and bosses: what each keeps up besides its own move. fan of three every `fan`; ring [period, bullets, twist]
 export const L2_PATTERNS = Object.freeze({
-  endymion: { fan: 90, ring: [140, 10, 9] }, argus: { fan: 90, ring: [150, 8, 11] }, eros: { fan: 75, ring: [125, 12, 9] }, eris: { fan: 70, ring: [120, 12, 13] },
-  selene: { fan: 80, ring: [125, 12, 9] }, pan: { fan: 75, ring: [115, 12, 11] }, twins: { fan: 70, ring: [110, 14, 9] }, nemesis: { fan: 65, ring: [105, 14, 13] },
+  endymion: { fan: 164, ring: [255, 10, 9] }, argus: { fan: 164, ring: [273, 8, 11] }, eros: { fan: 137, ring: [228, 12, 9] }, eris: { fan: 128, ring: [219, 12, 13] },
+  selene: { fan: 146, ring: [228, 12, 9] }, pan: { fan: 137, ring: [210, 12, 11] }, twins: { fan: 128, ring: [200, 14, 9] }, nemesis: { fan: 118, ring: [191, 14, 13] },
 });
-export const L2_WAKE_WARN = 45, L2_WAKE_TICKS = 120, L2_WAKE_EVERY = 12, L2_WAKE_ARMS = 5, L2_WAKE_TURN = 7;
-export const L2_SELENE_PERIOD = 110, L2_SELENE_WARN = 30, L2_SELENE_SLOTS = 10, L2_SELENE_STEP = 72, L2_SELENE_SPEED = 3, L2_SELENE_GAPS = Object.freeze([0, 1, 2, 3, 4, 3, 2, 1]);
-export const L2_EYES = 7, L2_EYE_STEP = 26, L2_EYE_HALF = 20, L2_EYE_OPEN = 3, L2_EYE_PERIOD = 156, L2_EYE_WARN = 30, L2_EYE_FIRE = 64;
-export const L2_PIPE_PERIOD = 300, L2_PIPE_LEN = Object.freeze([360, 520, 680, 840, 680, 520, 360]), L2_PIPE_X0 = 90, L2_PIPE_STEP = 90, L2_PIPE_HALF = 17, L2_PIPE_DELAY = 13, L2_PIPE_WARN = 40, L2_PIPE_LIVE = 45;
-export const L2_EROS_PERIOD = 70, L2_EROS_WING = 70;
+export const L2_WAKE_WARN = 45, L2_WAKE_TICKS = 120, L2_WAKE_EVERY = 22, L2_WAKE_ARMS = 5, L2_WAKE_TURN = 7;
+export const L2_SELENE_PERIOD = 200, L2_SELENE_WARN = 30, L2_SELENE_SLOTS = 10, L2_SELENE_STEP = 72, L2_SELENE_SPEED = 3, L2_SELENE_GAPS = Object.freeze([0, 1, 2, 3, 4, 3, 2, 1]);
+export const L2_EYES = 7, L2_EYE_STEP = 26, L2_EYE_HALF = 20, L2_EYE_OPEN = 3, L2_EYE_PERIOD = 284, L2_EYE_WARN = 30, L2_EYE_FIRE = 64;
+export const L2_PIPE_PERIOD = 450, L2_PIPE_LEN = Object.freeze([360, 520, 680, 840, 680, 520, 360]), L2_PIPE_X0 = 90, L2_PIPE_STEP = 90, L2_PIPE_HALF = 17, L2_PIPE_DELAY = 13, L2_PIPE_WARN = 40, L2_PIPE_LIVE = 45;
+export const L2_EROS_PERIOD = 128, L2_EROS_WING = 70;
 export const L2_TWIN_SWAP = 360, L2_TWIN_SWAP_WARN = 45, L2_TWIN_X = Object.freeze([200, 520]), L2_TWIN_MOVE = 8;
-export const L2_MORNING_PERIOD = 50, L2_MORNING_SPEED = 6, L2_EVENING_PERIOD = 70, L2_EVENING_SPEED = 3;
-export const L2_ERIS_CALL = 240, L2_APPLE_PERIOD = 300, L2_APPLE_WARN = 45, L2_APPLE_TICKS = 150, L2_APPLE_PULL = 5, L2_DISCORD_R = 38, L2_DISCORD_PTS = 500, L2_DISCORD_REACH = 260, L2_DISCORD_DMG = 8;
-export const L2_NEMESIS_ARMOUR = Object.freeze([125, 192, -60, 150]), L2_NEMESIS_PERIOD = 240, L2_NEMESIS_WARN = 30, L2_NEMESIS_CAP = 24, L2_NEMESIS_SPEED = 3;
+export const L2_MORNING_PERIOD = 91, L2_MORNING_SPEED = 6, L2_EVENING_PERIOD = 128, L2_EVENING_SPEED = 3;
+export const L2_ERIS_CALL = 240, L2_APPLE_PERIOD = 248, L2_APPLE_WARN = 45, L2_APPLE_TICKS = 150, L2_APPLE_PULL = 5, L2_DISCORD_R = 38, L2_DISCORD_PTS = 500, L2_DISCORD_REACH = 260, L2_DISCORD_DMG = 8;
+export const L2_NEMESIS_ARMOUR = Object.freeze([125, 192, -60, 150]), L2_NEMESIS_PERIOD = 437, L2_NEMESIS_WARN = 30, L2_NEMESIS_CAP = 24, L2_NEMESIS_SPEED = 3;
 // v2 (user, 2026-11-22: "raise the density, the rate and the bullet speed of the chapter-four boss once its armour breaks"):
 // from the frame stage on, besides her common patterns: a spiral (2 arms, 3 as a core, every 11 ticks), a fan of five at speed 6, a
 // second ring of 12 at speed 4 (ring: [period, bullets, speed])
-export const L2_NEMESIS_SPIRAL_EVERY = 11, L2_NEMESIS_FAN_PERIOD = 70, L2_NEMESIS_FAN_STEP = 9, L2_NEMESIS_FAN_SPEED = 6, L2_NEMESIS_RING = Object.freeze([130, 12, 4]);
+export const L2_NEMESIS_SPIRAL_EVERY = 20, L2_NEMESIS_FAN_PERIOD = 128, L2_NEMESIS_FAN_STEP = 9, L2_NEMESIS_FAN_SPEED = 6, L2_NEMESIS_RING = Object.freeze([130, 12, 4]);
 // ground attacks (§10), first grade
 export const L2_STRIPE_HALF = 45, L2_STRIPE_WARN = 48, L2_STRIPE_LIVE = 12, L2_STRIPE_Y = Object.freeze([600, 780, 960]);
 export const L2_CONE_HALF = 8, L2_CONE_WARN = 60, L2_CONE_LIVE = 12, L2_CONE_REACH = 1500;   // 8 of 256 a side = about 11 degrees
-export const L2_RINGS_R = 60, L2_RINGS_WARN = 54, L2_RINGS_LIVE = 8, L2_RINGS_GAP = 200, L2_RINGS_LATER = 30, L2_RINGS_PERIOD = 300;
+export const L2_RINGS_R = 60, L2_RINGS_WARN = 54, L2_RINGS_LIVE = 8, L2_RINGS_GAP = 200, L2_RINGS_LATER = 30, L2_RINGS_PERIOD = 248;
 const PIPE = 0, STRIPE = 1, CONE = 2, CIRCLE = 3;
 
 // ---------- schedule ----------
@@ -502,6 +502,6 @@ export const LEG2 = Object.freeze({
 });
 
 export const GAME2 = Object.freeze({
-  id: 'sky-talon-leg2', version: 4, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
+  id: 'sky-talon-leg2', version: 7, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
   createSim: seed => createSim(seed, LEG2), step, phase, choose, score, stateHash, scoreBreakdown,
 });

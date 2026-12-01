@@ -38,15 +38,16 @@ const FIRST = registerKinds([
   { name: 'elasmosaurus', hp: 5, r: 22, pts: 45, ground: 1 },
   { name: 'triceratops', hp: 6, r: 34, pts: 60 },
   { name: 'ankylosaurus', hp: 8, r: 36, pts: 70, ground: 1 },
+  // v6: mid-bosses and bosses 5% down (no time limit, sim v14).
   // v4: mid-bosses and bosses up (150/170/260/340 -> 170/210/340/430, 120/150/270/620 -> 170/210/450/800): leg six above leg five
-  { name: 'postosuchus', hp: 170, r: 60, pts: 500, mid: 1 },
-  { name: 'allosaurus', hp: 210, r: 65, pts: 750, mid: 1 },
-  { name: 'quetzalcoatlus', hp: 340, r: 70, pts: 1250, mid: 1 },
-  { name: 'spinosaurus', hp: 430, r: 74, pts: 2000, mid: 1 },
-  { name: 'plateosaurus', hp: 170, r: 70, pts: 1000, boss: 1 },
-  { name: 'diplodocus', hp: 210, r: 70, pts: 1500, boss: 1 },
-  { name: 'mosasaurus', hp: 450, r: 80, pts: 2500, boss: 1 },
-  { name: 'tyrannosaurus', hp: 800, r: 90, pts: 4000, boss: 1 },
+  { name: 'postosuchus', hp: 162, r: 60, pts: 500, mid: 1 },
+  { name: 'allosaurus', hp: 200, r: 65, pts: 750, mid: 1 },
+  { name: 'quetzalcoatlus', hp: 323, r: 70, pts: 1250, mid: 1 },
+  { name: 'spinosaurus', hp: 408, r: 74, pts: 2000, mid: 1 },
+  { name: 'plateosaurus', hp: 162, r: 70, pts: 1000, boss: 1 },
+  { name: 'diplodocus', hp: 200, r: 70, pts: 1500, boss: 1 },
+  { name: 'mosasaurus', hp: 428, r: 80, pts: 2500, boss: 1 },
+  { name: 'tyrannosaurus', hp: 760, r: 90, pts: 4000, boss: 1 },
   // second pass: two more of its own for every chapter, most of them shooters
   { name: 'herrerasaurus', hp: 3, r: 24, pts: 35, ground: 1 },      // on the ground, breathes a fan of fire as it goes by
   { name: 'peteinosaurus', hp: 2, r: 16, pts: 25 },                 // weaves down, dropping fire
@@ -628,6 +629,6 @@ function settlePacks(sim) {
 }
 
 export const GAME6 = Object.freeze({
-  id: 'sky-talon-leg6', version: 5, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
+  id: 'sky-talon-leg6', version: 6, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
   createSim: seed => createSim(seed, LEG6), step, phase, choose, score, stateHash, scoreBreakdown,
 });

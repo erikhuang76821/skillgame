@@ -1,0 +1,46 @@
+## leg 1 v13 (100 seeds)
+### casual
+| slot | reached | kill | leave | died | kill/reached | avg fight s | avg kill s | hits/fight | avg bullets |
+| C1 mid | 97 | 90 | 4 | 3 | 93% | 16.0 | 15.9 | 0.33 | 21 |
+| C1 boss | 92 | 74 | 0 | 18 | 80% | 22.8 | 25.0 | 1.27 | 52 |
+| C2 mid | 71 | 62 | 5 | 4 | 87% | 15.0 | 14.7 | 0.27 | 5 |
+| C2 boss | 67 | 52 | 6 | 9 | 78% | 26.7 | 26.8 | 1.13 | 55 |
+| C3 mid | 51 | 40 | 6 | 5 | 78% | 14.1 | 13.4 | 1.16 | 12 |
+| C3 boss | 44 | 28 | 5 | 11 | 64% | 27.3 | 26.7 | 3.36 | 33 |
+| C4 mid | 31 | 27 | 4 | 0 | 87% | 15.0 | 13.6 | 0.58 | 6 |
+| C4 boss | 31 | 20 | 7 | 4 | 65% | 41.0 | 40.4 | 2.71 | 41 |
+| chapter | reached | gear lv at start | wave hits/run | boss hits/run | died in waves | died in boss |
+| C1 | 100 | 0.0 | 0.92 | 1.49 | 5 | 21 |
+| C2 | 74 | 3.9 | 0.65 | 1.28 | 3 | 13 |
+| C3 | 58 | 6.6 | 1.26 | 3.57 | 9 | 16 |
+| C4 | 33 | 9.9 | 1.45 | 3.09 | 2 | 4 |
+### regular
+| slot | reached | kill | leave | died | kill/reached | avg fight s | avg kill s | hits/fight | avg bullets |
+| C1 mid | 100 | 99 | 0 | 1 | 99% | 15.6 | 15.7 | 0.12 | 20 |
+| C1 boss | 99 | 96 | 1 | 2 | 97% | 22.6 | 22.5 | 0.47 | 52 |
+| C2 mid | 97 | 91 | 6 | 0 | 94% | 12.9 | 12.2 | 0.18 | 5 |
+| C2 boss | 97 | 88 | 8 | 1 | 91% | 24.0 | 22.6 | 0.43 | 52 |
+| C3 mid | 96 | 88 | 8 | 0 | 92% | 11.1 | 9.9 | 0.38 | 11 |
+| C3 boss | 96 | 90 | 4 | 2 | 94% | 23.5 | 21.9 | 2.10 | 33 |
+| C4 mid | 94 | 87 | 7 | 0 | 93% | 10.7 | 9.7 | 0.23 | 7 |
+| C4 boss | 94 | 85 | 9 | 0 | 90% | 36.9 | 34.5 | 1.06 | 44 |
+| chapter | reached | gear lv at start | wave hits/run | boss hits/run | died in waves | died in boss |
+| C1 | 100 | 0.0 | 0.29 | 0.59 | 0 | 3 |
+| C2 | 97 | 4.1 | 0.23 | 0.61 | 0 | 1 |
+| C3 | 96 | 6.8 | 0.39 | 2.48 | 0 | 2 |
+| C4 | 94 | 9.7 | 0.48 | 1.30 | 0 | 0 |
+### skilled
+| slot | reached | kill | leave | died | kill/reached | avg fight s | avg kill s | hits/fight | avg bullets |
+| C1 mid | 100 | 100 | 0 | 0 | 100% | 14.5 | 14.5 | 0.10 | 21 |
+| C1 boss | 100 | 96 | 1 | 3 | 96% | 22.4 | 22.2 | 0.42 | 52 |
+| C2 mid | 96 | 93 | 2 | 1 | 97% | 12.2 | 11.9 | 0.22 | 7 |
+| C2 boss | 95 | 87 | 6 | 2 | 92% | 23.0 | 22.0 | 0.29 | 52 |
+| C3 mid | 93 | 88 | 5 | 0 | 95% | 11.3 | 10.6 | 0.77 | 12 |
+| C3 boss | 93 | 85 | 2 | 6 | 91% | 22.2 | 21.4 | 2.19 | 33 |
+| C4 mid | 85 | 83 | 2 | 0 | 98% | 9.9 | 9.6 | 0.29 | 7 |
+| C4 boss | 85 | 81 | 4 | 0 | 95% | 37.1 | 35.9 | 1.00 | 46 |
+| chapter | reached | gear lv at start | wave hits/run | boss hits/run | died in waves | died in boss |
+| C1 | 100 | 0.0 | 0.22 | 0.52 | 0 | 3 |
+| C2 | 97 | 4.0 | 0.36 | 0.51 | 1 | 3 |
+| C3 | 93 | 6.7 | 0.33 | 2.97 | 0 | 6 |
+| C4 | 87 | 9.8 | 0.47 | 1.26 | 2 | 0 |

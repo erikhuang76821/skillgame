@@ -105,22 +105,22 @@ export const KIND = [
   { name: 'gunner', hp: 6, r: 26, pts: 30 },
   { name: 'weaver', hp: 4, r: 24, pts: 25 },
   { name: 'diver', hp: 2, r: 20, pts: 20 },
-  { name: 'boss', hp: 255, r: 92, pts: 1000 },
+  { name: 'boss', hp: 293, r: 92, pts: 1000 },
   { name: 'lancer', hp: 5, r: 22, pts: 35 },
   { name: 'miner', hp: 3, r: 24, pts: 30 },
   { name: 'mine', hp: 2, r: 16, pts: 5 },
   { name: 'bulwark', hp: 14, r: 34, pts: 60 },
   { name: 'splitter', hp: 6, r: 26, pts: 20 },
   { name: 'shard', hp: 1, r: 14, pts: 10 },
-  { name: 'boss2', hp: 440, r: 100, pts: 1500 },
-  { name: 'boss3', hp: 650, r: 108, pts: 2500 },
+  { name: 'boss2', hp: 505, r: 100, pts: 1500 },
+  { name: 'boss3', hp: 728, r: 108, pts: 2500 },
   { name: 'seeker', hp: 3, r: 18, pts: 25 },
   { name: 'beamer', hp: 10, r: 28, pts: 50 },
-  { name: 'boss4', hp: 1700, r: 116, pts: 4000 },
-  { name: 'mid1', hp: 98, r: 60, pts: 500 },
-  { name: 'mid2', hp: 140, r: 65, pts: 750 },
-  { name: 'mid3', hp: 190, r: 70, pts: 1250 },
-  { name: 'mid4', hp: 280, r: 74, pts: 2000 },
+  { name: 'boss4', hp: 1904, r: 116, pts: 4000 },
+  { name: 'mid1', hp: 113, r: 60, pts: 500 },
+  { name: 'mid2', hp: 161, r: 65, pts: 750 },
+  { name: 'mid3', hp: 213, r: 70, pts: 1250 },
+  { name: 'mid4', hp: 314, r: 74, pts: 2000 },
   { name: 'carrier', hp: 18, r: 36, pts: 40 },
 ];
 /** Add a leg's kinds to the table; returns the type number of the first one. Call once, when the leg's module loads. */
@@ -157,8 +157,10 @@ export const BOSS_RAGE_PCT = 25;
 export const BOSS_DENSITY_PCT = 120;
 // v10: bosses have more health than their windows were cut for, so a window that runs out is held open this much
 // longer (a percentage of its own length: mid-boss, boss) before the boss leaves. The script clock stands still meanwhile.
-export const OVERTIME_PCT = Object.freeze([100, 100]);
-export const LAST_OVERTIME_PCT = 150;                       // the last boss is the long fight of the match: its window is held open far longer
+// v14: no time limit. A boss stays until it is shot down or the ship falls; the overtime is only a safety cap on the
+// length of a match (and the size of its input log), 20 windows long, far past anything a real fight takes.
+export const OVERTIME_PCT = Object.freeze([2000, 2000]);
+export const LAST_OVERTIME_PCT = 2000;
 export const overtime = slot => { const sl = BOSS_SLOTS[slot]; return Math.trunc(((sl.end - sl.from) * UNIT_TICKS * (slot === BOSS_SLOTS.length - 1 ? LAST_OVERTIME_PCT : OVERTIME_PCT[slot % 2])) / 100); };
 export const MAX_TICKS = MATCH_TICKS + BOSS_SLOTS.reduce((n, _, i) => n + overtime(i), 0);   // the longest a match can last
 // v10 armour, per boss, in px from the core: [inner, outer, top, bottom]. A shot whose |dx| is between inner and outer
@@ -170,13 +172,15 @@ export const BOSS_ARMOUR = Object.freeze({ 4: [80, 165, -60, 290], 11: [85, 174,
 export const CHARGE_BOSSES = Object.freeze([4, 12]);
 export const CHARGE_PERIOD = 480, CHARGE_WARN = 60, CHARGE_SPEED = 16, CHARGE_DEPTH = 360, CHARGE_HOLD = 18, CHARGE_BACK = 5;
 export const CHARGE_HALF_W = 110, CHARGE_REACH = 290;
-export const BOSS_TIDE_PERIOD = 160;   // Oceanus: four small rings in a row, turning one way, then the other
+// v14: leg one's mid-bosses and bosses attack 2.5 times less often (Antaeus's and Eos's rays 5 times, Atlas's beams
+// 3.75 times): with no time limit a fight runs to the end, and leg one is the leg everyone starts on.
+export const BOSS_TIDE_PERIOD = 439;   // Oceanus: four small rings in a row, turning one way, then the other
 export const BOSS_TIDE_PULSES = 4;
 export const BOSS_TIDE_STEP = 6;
-export const BOSS2_CROSS_PERIOD = 120; // Nyx: two fast shots from the screen edges that cross on the ship
+export const BOSS2_CROSS_PERIOD = 329; // Nyx: two fast shots from the screen edges that cross on the ship
 export const CROSS_X = 40;
 export const BOSS3_PAIR_SHIFT = 4;     // Eos: a second wall whose gap has moved this many slots
-export const BOSS4_VAULT_PERIOD = 170; // Atlas: a wide pair of beams, then the usual pair inside it
+export const BOSS4_VAULT_PERIOD = 1478; // Atlas: a wide pair of beams, then the usual pair inside it
 export const BOSS4_VAULT_OFFSET = 260;
 export const LANES = 6;
 export const LANE_X0 = 90;
@@ -202,9 +206,9 @@ export const SPREAD_SPEED = 3;
 export const BOSS_Y = 220;
 export const BOSS_AMP = 130;
 export const BOSS_RING = 16;
-export const BOSS_RING_PERIOD = 96;
-export const BOSS_RING_PERIOD_LOW = 64;   // once below half health
-export const BOSS_AIM_PERIOD = 48;
+export const BOSS_RING_PERIOD = 264;
+export const BOSS_RING_PERIOD_LOW = 176;   // once below half health
+export const BOSS_AIM_PERIOD = 132;
 export const BOSS_AIM_SPREAD = 10;
 export const BOSS_AIM_SPEED = 5;
 // v4 enemies
@@ -237,15 +241,15 @@ export const rayLive = r => r.t % (RAY_ON + RAY_OFF) < RAY_ON;
 export const SPLITTER_VY = 2;
 export const SHARD_VX = 3;
 export const SHARD_VY = 4;
-export const BOSS2_SPIRAL_PERIOD = 6;
+export const BOSS2_SPIRAL_PERIOD = 17;
 export const BOSS2_SPIRAL_STEP = 11;
-export const BOSS2_LANCE_PERIOD = 90;
-export const BOSS3_WALL_PERIOD = 100;
-export const BOSS3_WALL_PERIOD_LOW = 140;
-export const BOSS3_AIM_PERIOD = 60;
+export const BOSS2_LANCE_PERIOD = 247;
+export const BOSS3_WALL_PERIOD = 1158;
+export const BOSS3_WALL_PERIOD_LOW = 1622;
+export const BOSS3_AIM_PERIOD = 165;
 export const BOSS3_RING = 20;
-export const BOSS3_RING_PERIOD = 72;
-export const BOSS3_MINE_PERIOD = 120;
+export const BOSS3_RING_PERIOD = 197;
+export const BOSS3_MINE_PERIOD = 694;
 // v5 chapter 4
 export const SEEKER_SPEED = 3;
 export const SEEKER_TURN = 2;          // angle steps (of 256) per tick
@@ -257,20 +261,20 @@ export const BEAMER_HOVER_TICKS = 420;
 export const BEAM_TELEGRAPH = 45;
 export const BEAM_TICKS = 40;
 export const BEAM_W = 26;              // half width, px
-export const BOSS4_BEAM_PERIOD = 110;
-export const BOSS4_BEAM_PERIOD_LOW = 130;
+export const BOSS4_BEAM_PERIOD = 954;
+export const BOSS4_BEAM_PERIOD_LOW = 1130;
 export const BOSS4_BEAM_OFFSET = 150;
-export const BOSS4_SEEKER_PERIOD = 90;
-export const BOSS4_RING_PERIOD = 80;
+export const BOSS4_SEEKER_PERIOD = 247;
+export const BOSS4_RING_PERIOD = 220;
 // v7 mid-bosses: each rehearses its chapter's boss with attacks the player has already met
-export const MID_AIM_PERIOD = 60;
+export const MID_AIM_PERIOD = 165;
 export const MID1_RING = 8;
-export const MID1_RING_PERIOD = 120;
-export const MID2_LANCE_PERIOD = 80;
-export const MID2_MINE_PERIOD = 100;
-export const MID3_WALL_PERIOD = 120;
-export const MID4_SEEKER_PERIOD = 100;
-export const MID4_BEAM_PERIOD = 140;
+export const MID1_RING_PERIOD = 329;
+export const MID2_LANCE_PERIOD = 220;
+export const MID2_MINE_PERIOD = 579;
+export const MID3_WALL_PERIOD = 1389;
+export const MID4_SEEKER_PERIOD = 274;
+export const MID4_BEAM_PERIOD = 1216;
 
 // --- Spec §6 scoring ---
 export const CHAIN_STEP = 2;
@@ -400,7 +404,7 @@ export const SCRIPT = Object.freeze([
   { name: '四承', from: 79, chapter: 3, hp: 3, shell: 1 },
   { name: '小王四', from: 84, boss: true, slot: 6, chapter: 3 },
   { name: '過場', from: 87, boost: true, chapter: 3 },
-  { name: '四合', from: 88, chapter: 3, hp: 2, shell: 1 },
+  { name: '四合', from: 88, chapter: 3, hp: 4, shell: 1 },   // v14: 2 -> 4, with no time limit the gear is fuller here and the wave got too easy (99%)
   { name: '頭目四', from: 91, boss: true, slot: 7, chapter: 3 },
 ]);
 // WAVES[unit] = how many of each WAVE_TYPES enter during that script unit (missing columns are 0; boss, boost and event units are empty).
@@ -1228,6 +1232,6 @@ export function stateHash(sim) {
 export const ENGINE = Object.freeze({ add, spawn, fire, ring, aimed3, spiral, emit, px, near, hurt, kill, damage, dropAt, fadeAll, stun, lockOn, beamUp, chargeUp, blocked, playerR, clamp, shot, dropKind });
 
 export const GAME = Object.freeze({
-  id: 'sky-talon', version: 13, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
+  id: 'sky-talon', version: 16, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
   createSim, step, phase, choose, score, stateHash, scoreBreakdown,
 });

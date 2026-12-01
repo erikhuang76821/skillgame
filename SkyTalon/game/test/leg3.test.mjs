@@ -8,13 +8,13 @@ import { GAME6 } from '../src/sim/leg6.js';
 import { GAME2 } from '../src/sim/leg2.js';
 import {
   GAME3, LEG3, schedule, danger, pastPos, aheadPos, MORTAR, AEGIS, CRYSTAL, ECHO, DEIMOS, ANCHOR, EAGLE, L3_MIDS, L3_BOSSES, PHOBOS, ENYO, GANYMEDE, AMALTHEA, PANDORA, PROMETHEUS, JANUS, L3_ROSTER,
-  L3_MORTAR_MAX, L3_AEGIS_HALF, L3_ECHO_LAG, L3_RAGE_WARN, L3_COVER_X, L3_BOULDER_WARN, L3_HORN_NEED, L3_SHIELD_DOWN, L3_GIFT, L3_CONE_WARN, L3_JANUS_AHEAD, L3_JANUS_BASE, L3_RAIN_R,
+  L3_MORTAR_MAX, L3_AEGIS_HALF, L3_ECHO_LAG, L3_ECHO_PERIOD, L3_RAGE_WARN, L3_COVER_X, L3_BOULDER_WARN, L3_HORN_NEED, L3_SHIELD_DOWN, L3_GIFT, L3_CONE_WARN, L3_JANUS_AHEAD, L3_JANUS_BASE, L3_RAIN_R,
 } from '../src/sim/leg3.js';
 import { STRATEGIES } from '../tools/strategies.mjs';
 
 const play = role => Object.values(STRATEGIES).find(s => s.role === role).policy;
 const STRONG = play('strong'), SIMPLE = play('simple');
-const GOLDEN3 = { game: 'sky-talon-leg3', version: 3, seed: 1234, ticks: 21230, score: 49713, hash: 1066595090 };
+const GOLDEN3 = { game: 'sky-talon-leg3', version: 6, seed: 1234, ticks: 21284, score: 51194, hash: 2823474377 };
 const bare = (seed = 5) => {
   const sim = GAME3.createSim(seed);
   while (phase(sim) === 'choice') choose(sim, 0);
@@ -27,9 +27,9 @@ const shotAt = (x, y) => ({ x: x * ONE, y: y * ONE, vx: 0, vy: 0, left: 0, dmg: 
 const hold = sim => { sim.invuln = 5; step(sim, 0); };
 
 test('leg three does not touch the other legs: legs one, two and six play their golden matches', () => {
-  assert.deepEqual(playMatch(GAME, 1234, STRONG).result(), { game: 'sky-talon', version: 13, seed: 1234, ticks: 20204, score: 54425, hash: 4263489266 });
-  assert.deepEqual(playMatch(GAME6, 1234, STRONG).result(), { game: 'sky-talon-leg6', version: 5, seed: 1234, ticks: 23198, score: 57259, hash: 45493420 });
-  assert.deepEqual(playMatch(GAME2, 1234, STRONG).result(), { game: 'sky-talon-leg2', version: 4, seed: 1234, ticks: 19792, score: 54909, hash: 1116054496 });
+  assert.deepEqual(playMatch(GAME, 1234, STRONG).result(), { game: 'sky-talon', version: 16, seed: 1234, ticks: 20285, score: 53938, hash: 3440116611 });
+  assert.deepEqual(playMatch(GAME6, 1234, STRONG).result(), { game: 'sky-talon-leg6', version: 6, seed: 1234, ticks: 22742, score: 57370, hash: 1384420736 });
+  assert.deepEqual(playMatch(GAME2, 1234, STRONG).result(), { game: 'sky-talon-leg2', version: 7, seed: 1234, ticks: 18503, score: 55180, hash: 2229426476 });
 });
 
 test('leg three: same seed + same inputs => identical result; golden match; an uploaded match verifies', () => {
@@ -93,11 +93,11 @@ test('leg three: a crystal shot down sends four shards out diagonally, none stra
 });
 
 test('leg three: the ship\'s past is kept; an echo fires at where the ship was', () => {
-  const sim = bare(), e = enemy(sim, ECHO, 360, 220, { q: 1, qd: 0 });
+  const sim = bare(), e = enemy(sim, ECHO, 360, 220, { q: 1, qd: 0, hp: 9999 });
   sim.px = 100 * ONE; sim.py = 1000 * ONE;
-  for (let i = 0; i < 59; i++) { sim.px = (100 + i * 5) * ONE; hold(sim); }
+  for (let i = 0; i < L3_ECHO_PERIOD - 1; i++) { sim.px = (100 + i * 5) * ONE; hold(sim); }
   const [wx, wy] = pastPos(sim, L3_ECHO_LAG);
-  assert.equal(wx, (100 + (59 - L3_ECHO_LAG) * 5) * ONE, 'the position of 48 ticks ago');
+  assert.equal(wx, (100 + (L3_ECHO_PERIOD - 1 - L3_ECHO_LAG) * 5) * ONE, 'the position of 48 ticks ago');
   sim.bullets.length = 0; hold(sim);
   const b = sim.bullets.find(b => b.c === 24);
   assert.ok(b, 'it fired');

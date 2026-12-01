@@ -11,13 +11,13 @@ import {
   GAME4, LEG4, schedule, danger, riverY, safeLanes, laneOf, proteusForm, METRONOME, SCOUT, BEAST, BUOY, REVENANT, HUSK, ARM, FERRY, HEEL, L4_MIDS, L4_BOSSES, L4_ROSTER,
   BRONTES, BRIAREUS, CIRCE, MNEMOSYNE, TRITON, PROTEUS, CHARON, STYX,
   L4_BEAT, L4_SCOUT_RIPEN, L4_WAND, L4_HUSK_TICKS, L4_REV_RISEN_HP, L4_BOLT_W, L4_ARM_PASS, L4_HEEL_PASS, L4_FERRY_WARN, L4_FERRY_RUN, L4_FERRY_DROP, L4_FERRY_PERIOD,
-  L4_TRITON_PERIOD, L4_TRITON_WARN, L4_TRITON_N, L4_MNEMO_FROM, L4_LANE_W, L4_RIVER_Y, L4_RIVER_AMP, L4_RIVER_W, L4_RAIN_R,
+  L4_TRITON_PERIOD, L4_TRITON_WARN, L4_TRITON_N, L4_MNEMO_FROM, L4_LANE_W, L4_RIVER_Y, L4_RIVER_AMP, L4_RIVER_W, L4_RAIN_R, L4_BUOY_PERIOD,
 } from '../src/sim/leg4.js';
 import { STRATEGIES } from '../tools/strategies.mjs';
 
 const play = role => Object.values(STRATEGIES).find(s => s.role === role).policy;
 const STRONG = play('strong'), SIMPLE = play('simple');
-const GOLDEN4 = { game: 'sky-talon-leg4', version: 3, seed: 1234, ticks: 25142, score: 48505, hash: 1487769243 };
+const GOLDEN4 = { game: 'sky-talon-leg4', version: 5, seed: 1234, ticks: 26521, score: 52504, hash: 2473888682 };
 const bare = (seed = 5) => {
   const sim = GAME4.createSim(seed);
   while (phase(sim) === 'choice') choose(sim, 0);
@@ -30,10 +30,10 @@ const hold = sim => { sim.invuln = 5; step(sim, 0); };
 const shoot = (sim, e, dmg = 1) => { sim.enemies.forEach(o => { o.idle = 0; }); LEG4.scale(sim, e, dmg) > 0 && (e.hp -= dmg); };
 
 test('leg four does not touch the other legs: legs one, two, three and six play their golden matches', () => {
-  assert.deepEqual(playMatch(GAME, 1234, STRONG).result(), { game: 'sky-talon', version: 13, seed: 1234, ticks: 20204, score: 54425, hash: 4263489266 });
-  assert.deepEqual(playMatch(GAME6, 1234, STRONG).result(), { game: 'sky-talon-leg6', version: 5, seed: 1234, ticks: 23198, score: 57259, hash: 45493420 });
-  assert.deepEqual(playMatch(GAME2, 1234, STRONG).result(), { game: 'sky-talon-leg2', version: 4, seed: 1234, ticks: 19792, score: 54909, hash: 1116054496 });
-  assert.deepEqual(playMatch(GAME3, 1234, STRONG).result(), { game: 'sky-talon-leg3', version: 3, seed: 1234, ticks: 21230, score: 49713, hash: 1066595090 });
+  assert.deepEqual(playMatch(GAME, 1234, STRONG).result(), { game: 'sky-talon', version: 16, seed: 1234, ticks: 20285, score: 53938, hash: 3440116611 });
+  assert.deepEqual(playMatch(GAME6, 1234, STRONG).result(), { game: 'sky-talon-leg6', version: 6, seed: 1234, ticks: 22742, score: 57370, hash: 1384420736 });
+  assert.deepEqual(playMatch(GAME2, 1234, STRONG).result(), { game: 'sky-talon-leg2', version: 7, seed: 1234, ticks: 18503, score: 55180, hash: 2229426476 });
+  assert.deepEqual(playMatch(GAME3, 1234, STRONG).result(), { game: 'sky-talon-leg3', version: 6, seed: 1234, ticks: 21284, score: 51194, hash: 2823474377 });
 });
 
 test('leg four: same seed + same inputs => identical result; golden match; an uploaded match verifies', () => {
@@ -85,7 +85,7 @@ test('leg four: a scout left alone turns into the beast; the wand turns the near
 });
 
 test('leg four: a sonar buoy rings with its gap straight down', () => {
-  const sim = bare(), e = enemy(sim, BUOY, 360, 250, { q: 1, qd: 99 });
+  const sim = bare(), e = enemy(sim, BUOY, 360, 250, { q: 1, qd: L4_BUOY_PERIOD - 1 });
   sim.px = 100 * ONE; hold(sim);
   const ring = sim.bullets.filter(b => b.c === 27);
   assert.equal(ring.length, 10);

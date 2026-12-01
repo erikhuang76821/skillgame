@@ -34,14 +34,14 @@ const FIRST = registerKinds([
   { name: 'deimos', hp: 60, r: 44, pts: 300 },                 // Phobos's twin chariot (not a boss)
   { name: 'anchor', hp: 40, r: 34, pts: 200 },                 // Prometheus's chains
   { name: 'eagle', hp: 40, r: 30, pts: 250 },
-  { name: 'phobos', hp: 100, r: 58, pts: 500, mid: 1 },
-  { name: 'ganymede', hp: 170, r: 62, pts: 750, mid: 1 },
-  { name: 'pandora', hp: 190, r: 66, pts: 1250, mid: 1 },
-  { name: 'epimetheus', hp: 260, r: 70, pts: 2000, mid: 1 },
-  { name: 'enyo', hp: 280, r: 96, pts: 1000, boss: 1, armour: [82, 168, -60, 280] },
-  { name: 'amalthea', hp: 360, r: 102, pts: 1500, boss: 1, armour: [86, 176, -90, 230] },
-  { name: 'prometheus', hp: 400, r: 106, pts: 2500, boss: 1, armour: [90, 182, -100, 160] },
-  { name: 'janus', hp: 1150, r: 114, pts: 4000, boss: 1, armour: [120, 190, -60, 150] },
+  { name: 'phobos', hp: 90, r: 58, pts: 500, mid: 1 },
+  { name: 'ganymede', hp: 152, r: 62, pts: 750, mid: 1 },
+  { name: 'pandora', hp: 181, r: 66, pts: 1250, mid: 1 },
+  { name: 'epimetheus', hp: 247, r: 70, pts: 2000, mid: 1 },
+  { name: 'enyo', hp: 251, r: 96, pts: 1000, boss: 1, armour: [82, 168, -60, 280] },
+  { name: 'amalthea', hp: 322, r: 102, pts: 1500, boss: 1, armour: [86, 176, -90, 230] },
+  { name: 'prometheus', hp: 380, r: 106, pts: 2500, boss: 1, armour: [90, 182, -100, 160] },
+  { name: 'janus', hp: 1093, r: 114, pts: 4000, boss: 1, armour: [120, 190, -60, 150] },
 ]);
 export const MORTAR = FIRST, AEGIS = FIRST + 1, CRYSTAL = FIRST + 2, ECHO = FIRST + 3, DEIMOS = FIRST + 4, ANCHOR = FIRST + 5, EAGLE = FIRST + 6;
 export const L3_MIDS = Object.freeze([FIRST + 7, FIRST + 8, FIRST + 9, FIRST + 10]);
@@ -51,33 +51,33 @@ export const [ENYO, AMALTHEA, PROMETHEUS, JANUS] = L3_BOSSES;
 const bossType = slot => (slot % 2 === 0 ? L3_MIDS : L3_BOSSES)[slot >> 1];
 
 // ---------- numbers (gdd/05 v13 §3, §4; all starting values) ----------
-export const L3_HP_ADD = Object.freeze([1, 1, 2, 7]);   // v3: chapters three and four +1, so four still climbs above three
+export const L3_HP_ADD = Object.freeze([1, 2, 2, 9]);   // v6: chapter two 1 -> 2, keeps 二合 under the flow ceiling with denser shots. v5: chapter four 7 -> 9, so 四承 still peaks above 三合 (MORE below). v3: chapters three and four +1, so four still climbs above three
 export const L3_ROSTER = Object.freeze([[MORTAR, GUNNER, WEAVER, DRONE], [AEGIS, LANCER, DIVER, MINER], [CRYSTAL, BULWARK, SEEKER, WEAVER], [ECHO, BEAMER, SPLITTER, LANCER]]);
 const HEAVY = new Set([AEGIS, BULWARK, BEAMER]);
 const SWARM = new Set([DRONE, DIVER, SEEKER, CRYSTAL]);
-const MORE = Object.freeze([4, 3, 3, 6]);   // v3: chapters two and three +1 (the opening supply gives the wingman)
+const MORE = Object.freeze([4, 3, 4, 7]);   // v5: [4, 3, 3, 6] -> [4, 3, 4, 7], keeps 三合 and 四合 under the flow ceiling after the v5 boss retune. v3: chapters two and three +1 (the opening supply gives the wingman)
 
 export const L3_HIST = 64;                                    // ship positions kept (a ring, one a tick)
-export const L3_MORTAR_PERIOD = 120, L3_MORTAR_R = 56, L3_MORTAR_WARN = 54, L3_MORTAR_LIVE = 8, L3_MORTAR_MAX = 2, L3_MORTAR_HOLD = 360;
+export const L3_MORTAR_PERIOD = 156, L3_MORTAR_R = 56, L3_MORTAR_WARN = 54, L3_MORTAR_LIVE = 8, L3_MORTAR_MAX = 2, L3_MORTAR_HOLD = 360;
 export const L3_AEGIS_HALF = 18, L3_AEGIS_FIRE = 70;
 export const L3_CRYSTAL_VY = 3, L3_CRYSTAL_SPEED = 3;
-export const L3_ECHO_LAG = 48, L3_ECHO_PERIOD = 60, L3_ECHO_HOLD = 300, L3_ECHO_SPEED = 5;
+export const L3_ECHO_LAG = 48, L3_ECHO_PERIOD = 80, L3_ECHO_HOLD = 300, L3_ECHO_SPEED = 5;
 export const L3_PATTERNS = Object.freeze({
-  phobos: { fan: 80, ring: [130, 10, 11] }, ganymede: { fan: 75, ring: [125, 12, 9] }, pandora: { fan: 70, ring: [115, 12, 13] }, epimetheus: { fan: 70, ring: [110, 12, 9] },
-  enyo: { fan: 70, ring: [110, 14, 9] }, amalthea: { fan: 65, ring: [105, 14, 11], spiral: 2 }, prometheus: { fan: 65, ring: [100, 14, 13], spiral: 2 }, janus: { fan: 60, ring: [95, 16, 11], spiral: 2 },
+  phobos: { fan: 107, ring: [174, 10, 11] }, ganymede: { fan: 100, ring: [167, 12, 9] }, pandora: { fan: 93, ring: [154, 12, 13] }, epimetheus: { fan: 93, ring: [147, 12, 9] },
+  enyo: { fan: 93, ring: [147, 14, 9] }, amalthea: { fan: 87, ring: [140, 14, 11], spiral: 2 }, prometheus: { fan: 87, ring: [133, 14, 13], spiral: 2 }, janus: { fan: 80, ring: [127, 16, 11], spiral: 2 },
 });
-export const L3_SPIRAL_EVERY = 8;
+export const L3_SPIRAL_EVERY = 11;
 export const L3_TWIN_GAP = 220, L3_TWIN_FAN = 60, L3_RAGE_WARN = 60, L3_POLE_HALF = 14;
 export const L3_COVER_X = Object.freeze([150, 290, 430, 570]), L3_COVER_Y = 900;
-export const L3_BOULDER_PERIOD = 240, L3_BOULDER_WARN = 66, L3_BOULDER_R = 70, L3_BOULDER_RING = 12;
-export const L3_RAIN_PERIOD = 300, L3_RAIN_R = 60, L3_RAIN_WARN = 54, L3_RAIN_LIVE = 8, L3_RAIN_LATER = 30, L3_RAIN_SLIDE = 30;
+export const L3_BOULDER_PERIOD = 310, L3_BOULDER_WARN = 66, L3_BOULDER_R = 70, L3_BOULDER_RING = 12;
+export const L3_RAIN_PERIOD = 388, L3_RAIN_R = 60, L3_RAIN_WARN = 54, L3_RAIN_LIVE = 8, L3_RAIN_LATER = 30, L3_RAIN_SLIDE = 30;
 export const L3_RAIN_ROWS = Object.freeze([[500, [160, 360, 560]], [690, [60, 260, 460, 660]], [880, [160, 360, 560]], [1070, [60, 260, 460, 660]]]);
-export const L3_RIVER_TICKS = 120, L3_RIVER_EVERY = 4, L3_RIVER_SWAY = 160, L3_RIVER_SPEED = 4;
-export const L3_SHIELD_HALF = 60, L3_SHIELD_DOWN = 276, L3_HORN_PERIOD = 90, L3_HORN_MAX = 5, L3_HORN_NEED = 3;
-export const L3_BOX_WARN = 45, L3_BALL_PERIOD = 90, L3_BALLS = 4, L3_BALL_SPEED = 4;
+export const L3_RIVER_TICKS = 120, L3_RIVER_EVERY = 5, L3_RIVER_SWAY = 160, L3_RIVER_SPEED = 4;
+export const L3_SHIELD_HALF = 60, L3_SHIELD_DOWN = 276, L3_HORN_PERIOD = 120, L3_HORN_MAX = 5, L3_HORN_NEED = 3;
+export const L3_BOX_WARN = 45, L3_BALL_PERIOD = 120, L3_BALLS = 4, L3_BALL_SPEED = 4;
 export const L3_ANCHOR_X = Object.freeze([140, 580]), L3_ANCHOR_Y = 300, L3_EAGLE_Y = 150, L3_EAGLE_FIRE = 80, L3_GIFT = 720;
-export const L3_CONE_PERIOD = 300, L3_CONE_HALF = 8, L3_CONE_WARN = 60, L3_CONE_LIVE = 12, L3_CONE_SPLIT = 18, L3_CONE_REACH = 1500;
-export const L3_EPI_LAG = 60, L3_EPI_PERIOD = 50, L3_JANUS_PERIOD = 50, L3_JANUS_LAG = 48, L3_JANUS_AHEAD = 42, L3_JANUS_BASE = 10, L3_FACE_X = 60, L3_AIM_SPEED = 5;
+export const L3_CONE_PERIOD = 388, L3_CONE_HALF = 8, L3_CONE_WARN = 60, L3_CONE_LIVE = 12, L3_CONE_SPLIT = 18, L3_CONE_REACH = 1500;
+export const L3_EPI_LAG = 60, L3_EPI_PERIOD = 67, L3_JANUS_PERIOD = 67, L3_JANUS_LAG = 48, L3_JANUS_AHEAD = 42, L3_JANUS_BASE = 10, L3_FACE_X = 60, L3_AIM_SPEED = 5;
 const CONE = 2, CIRCLE = 3;
 
 // ---------- schedule ----------
@@ -384,6 +384,6 @@ export const LEG3 = Object.freeze({
 });
 
 export const GAME3 = Object.freeze({
-  id: 'sky-talon-leg3', version: 3, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
+  id: 'sky-talon-leg3', version: 6, maxTicks: MAX_TICKS, maxChoices: SUPPLIES,
   createSim: seed => createSim(seed, LEG3), step, phase, choose, score, stateHash, scoreBreakdown,
 });

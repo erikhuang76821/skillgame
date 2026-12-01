@@ -1,0 +1,13 @@
+{
+  "about": "Per-leg outcome targets set by the user in conversation (2026-11-30). Checked by `npm run targets` (test/leg-targets.check.mjs): each leg plays `seedsPerBot` seeds for each of the three human models (3 x 1000 = 3000 matches per leg). Cleared = the last boss shot down (sim.won). Hits = sim.hits per match for the regular model. A value passes when it is within `tolerance` of its target.",
+  "seedsPerBot": 1000,
+  "tolerance": { "clear": 0.03, "hits": 0.3 },
+  "legs": {
+    "1": { "regular": 0.95, "casual": 0.60, "skilled": 0.99, "regularHits": 3.0 },
+    "2": { "regular": 0.92, "casual": 0.50, "skilled": 0.98, "regularHits": 3.2 },
+    "3": { "regular": 0.90, "casual": 0.40, "skilled": 0.95, "regularHits": 3.6 },
+    "4": { "regular": 0.89, "casual": 0.28, "skilled": 0.94, "regularHits": 5.5 },
+    "5": { "regular": 0.87, "casual": 0.20, "skilled": 0.93, "regularHits": 6.0 },
+    "6": { "regular": 0.85, "casual": 0.10, "skilled": 0.90, "regularHits": 6.8 }
+  }
+}

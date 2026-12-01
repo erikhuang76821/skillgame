@@ -12,6 +12,7 @@
     "evidence": "node tools/skill-evidence.mjs",
     "evidence:confirm": "node tools/skill-evidence.mjs --confirm --out ../docs/skill_evidence_report.md",
     "playtest": "node tools/playtest.mjs 30 --out ../docs/playtest_report.md",
+    "targets": "node test/leg-targets.check.mjs",
     "audit": "node ../../shared/tools/game-audit.mjs",
     "build:zip": "vite build --mode zip && node scripts/singlefile.mjs",
     "human-report": "node tools/human-report.mjs ../playtest-data --out ../docs/human_playtest_report.md"

@@ -25,7 +25,7 @@ const enemy = (sim, type, x, y, extra = {}) => { const e = { id: sim.nextId++, t
 
 test('leg six does not touch leg one: with leg six loaded, leg one plays the same golden match', () => {
   assert.deepEqual(playMatch(GAME, 1234, STRONG).result(),
-    { game: 'sky-talon', version: 13, seed: 1234, ticks: 20204, score: 54425, hash: 4263489266 });
+    { game: 'sky-talon', version: 16, seed: 1234, ticks: 20285, score: 53938, hash: 3440116611 });
   assert.equal(KIND.slice(0, 21).every(k => !k.leg), true, "leg one's kinds are as they were");
 });
 
@@ -299,7 +299,7 @@ test('leg six: the strong player beats the simple ones on every one of a few see
   }
 });
 
-const GOLDEN6 = { game: 'sky-talon-leg6', version: 5, seed: 1234, ticks: 23198, score: 57259, hash: 45493420 };
+const GOLDEN6 = { game: 'sky-talon-leg6', version: 6, seed: 1234, ticks: 22742, score: 57370, hash: 1384420736 };
 
 // --- second pass: sixteen creatures, standing boss patterns ---
 import { ROSTER, L6_PATTERNS, L6_SPIRAL_EVERY } from '../src/sim/leg6.js';
