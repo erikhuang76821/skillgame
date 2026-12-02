@@ -1,0 +1,47 @@
+{
+  "id": "crystal-break",
+  "version": 1,
+  "template": "impact",
+  "modules": ["hit_pacing", "screen"],
+  "tags": ["碎裂", "晶塊", "連擊", "直版"],
+  "intent": "光穿過沒有鏡面的那一面時，晶塊碎成碎片並放出一個擴散環；同一發打碎越多塊，回饋越強",
+  "space": "world",
+  "anchor": "被打碎的晶塊格心（break 事件的 col、row）",
+  "target": "none",
+  "trigger": { "start": "break", "impact": "break", "end": "particles-dead" },
+  "timeline": {
+    "unit": "s",
+    "basis": "暫定",
+    "preview": [
+      { "at": 0, "action": "晶塊與它的落影消失；格心白光一閃；擴散環從格心放大；碎片向外飛" },
+      { "at": 0.18, "action": "擴散環淡出" },
+      { "at": 0.45, "action": "碎片淡出、清空" }
+    ],
+    "runtimeImpact": "break"
+  },
+  "params": {
+    "shards": { "value": 9, "unit": "count", "basis": "暫定", "range": { "min": 4, "max": 14, "step": 1 } },
+    "shardSpeed": { "value": 320, "unit": "px/s", "basis": "暫定", "range": { "min": 160, "max": 520 } },
+    "shardLife": { "value": 0.45, "unit": "s", "basis": "暫定", "range": { "min": 0.25, "max": 0.7 } },
+    "ringFrom": { "value": 40, "unit": "px", "basis": "暫定", "range": { "min": 24, "max": 60 } },
+    "ringTo": { "value": 120, "unit": "px", "basis": "暫定", "range": { "min": 90, "max": 160 } },
+    "flashSize": { "value": 130, "unit": "px", "basis": "暫定", "range": { "min": 90, "max": 170 } },
+    "flashLife": { "value": 0.1, "unit": "s", "basis": "暫定", "range": { "min": 0.05, "max": 0.18 } },
+    "ringLife": { "value": 0.18, "unit": "s", "basis": "暫定", "range": { "min": 0.1, "max": 0.3 } },
+    "color": { "value": "STAGE_TINT[stage]", "unit": "palette key", "basis": "企劃指定", "range": null, "source": "game/src/assets/palette.js" },
+    "shakeFromNth": { "value": 3, "unit": "count", "basis": "企劃指定", "range": null, "source": "gdd/05 §11：同一發第 3 塊起加輕微震動" },
+    "maxLiveShards": { "value": null, "unit": "count", "basis": "未知", "range": null, "source": "N7 量出一發最多打碎幾塊後，再定粒子池上限" }
+  },
+  "layers": ["flash-glow", "ring", "shards"],
+  "quality": { "low": { "shards": 0, "ring": false, "flash": false, "shake": false, "fadeOnly": true } },
+  "checks": [
+    "碎裂發生在光頭到達那一格的時候（跟著 light-beam 的進度），不是整發一開始就全部碎",
+    "同一發第 n 塊的音高升一階；第 3 塊起才震動，震的是 #stage-shake，HUD 不跟著晃",
+    "碎片位置由事件序號與時間決定，不累積上一幀；render 層的亂數不影響 sim",
+    "低畫質：晶塊直接淡出，沒有碎片、環與震動",
+    "連續多發後沒有殘留的碎片或環",
+    "減少動態（prefers-reduced-motion）時不震動"
+  ],
+  "sources": ["RicoShard/gdd/05_game_spec.md §11", "RicoShard/game/src/assets/atlas.js"],
+  "verification": "尚未實作（N7）。本規格的數值全為暫定，定案值寫進 fx/feel.js"
+}

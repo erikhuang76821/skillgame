@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>折光 Refract</title>
+  <style>
+    /* Colours follow src/assets/palette.js (art/art_spec.md §2): cream paper, dark indigo ink, no pure white or black. */
+    :root { --ink: #2b2f55; --paper: #f6ecd9; --peach: #e2c7a6; --wall: #7c78a8; --sun: #ffd23f; --orange: #ff9a3c; --mint: #4fd1b0; --lost: #f25c5c; }
+    html, body { margin: 0; height: 100%; background: var(--peach); overflow: hidden; touch-action: none;
+      -webkit-user-select: none; user-select: none; overscroll-behavior: none; color: var(--ink);
+      font: 700 28px/1.3 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    /* Layering: #stage (clips) > #stage-shake (shaken by GSAP) > canvas; #fx and #ui are siblings, never shaken. */
+    #stage { position: fixed; inset: 0; overflow: hidden; background: var(--peach); }
+    #stage-shake { position: absolute; inset: -12px; will-change: transform; }
+    #stage-shake canvas { position: absolute; inset: 12px; display: block; }
+    #fx { position: fixed; inset: 0; pointer-events: none; }
+    #fx-vignette, #fx-flash { position: absolute; inset: 0; opacity: 0; }
+    #fx-vignette { background: radial-gradient(ellipse at center, transparent 55%, rgba(242, 92, 92, .55) 100%); }
+    #fx-flash { background: #fff6c2; }
+
+    #ui { position: fixed; left: 0; top: 0; width: 720px; height: 1280px; transform-origin: 0 0; pointer-events: none; }
+    #ui button { pointer-events: auto; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .top { position: absolute; left: 16px; right: 16px; top: 30px; display: flex; gap: 12px; }
+    .box { flex: 1; height: 96px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--paper);
+      border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 rgba(43, 47, 85, .22); }
+    .box .label { font-size: 26px; opacity: .85; }
+    .box .num { font-size: 40px; display: inline-block; min-width: 1.2em; text-align: center; font-variant-numeric: tabular-nums; }
+    .box.stage, .box.shots { flex-direction: column; gap: 0; }
+    .box.shots .line { display: flex; align-items: center; gap: 6px; line-height: 1; } .box.shots .num { font-size: 36px; }
+    .rows { font-size: 24px; line-height: 1.1; padding: 1px 10px; border-radius: 10px; }
+    .rows.near { background: var(--orange); } .rows.last { background: var(--lost); color: var(--paper); }
+    .pips { display: flex; gap: 8px; }
+    .pips i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--ink); background: transparent; }
+    .pips i.done { background: var(--mint); } .pips i.now { background: var(--sun); }
+    .box.whiff { background: #dcd8e6; }
+    /* sound / effects switches sit in the bottom corners beside ◀ ▶: 84 world px is a 44 px touch target on a 375 px wide phone */
+    .opt { position: absolute; top: 1110px; width: 76px; height: 84px; padding: 0; font-size: 22px !important; line-height: 1.25; background: var(--paper);
+      border: 3px solid var(--ink); border-radius: 16px; opacity: .9; }
+    .opt b { display: block; font-size: 26px; } .opt.mute { left: 8px; } .opt.low { right: 8px; }
+    .hint { position: absolute; left: 0; right: 0; top: 1052px; text-align: center; font-size: 28px; opacity: .8; }
+    .nudge { position: absolute; top: 1096px; width: 112px; height: 112px; font-size: 44px !important; background: var(--paper);
+      border: 4px solid var(--ink); border-radius: 28px; box-shadow: 0 7px 0 rgba(43, 47, 85, .25); }
+    .nudge:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(43, 47, 85, .25); }
+    .nudge.left { left: 92px; } .nudge.right { right: 92px; }
+    .pops { position: absolute; inset: 0; }
+    .pop { position: absolute; margin: -20px 0 0 -40px; width: 80px; text-align: center; font-size: 32px; color: var(--ink);
+      text-shadow: 0 2px 0 var(--paper), 2px 0 0 var(--paper), -2px 0 0 var(--paper), 0 -2px 0 var(--paper); }
+    .stamp { position: absolute; left: 110px; right: 110px; top: 470px; padding: 22px 12px; text-align: center; opacity: 0; background: var(--sun);
+      border: 5px solid var(--ink); border-radius: 26px; box-shadow: 0 8px 0 rgba(43, 47, 85, .25); }
+    .stamp b { display: block; font-size: 46px; } .stamp span { font-size: 28px; }
+    .panel { position: absolute; inset: -640px 0; display: flex; align-items: center; justify-content: center; background: rgba(43, 47, 85, .35); pointer-events: auto; }
+    .panel[hidden] { display: none; }
+    .card { width: 560px; padding: 34px 36px 30px; text-align: center; background: var(--paper); border: 5px solid var(--ink); border-radius: 34px;
+      box-shadow: 0 10px 0 rgba(43, 47, 85, .3); }
+    .card h1 { margin: 0; font-size: 58px; } .card .sub { margin: 4px 0 14px; font-size: 26px; opacity: .8; }
+    .card ul { margin: 0 0 22px; padding-left: 1.2em; text-align: left; font-size: 25px; font-weight: 600; line-height: 1.5; }
+    .card li { margin-bottom: 8px; } .card li b, .rules b { color: #c2562a; }
+    /* legend: a block with a mirror plate on its top face, drawn like the ones on the board */
+    .lg { display: inline-block; position: relative; width: 44px; height: 44px; margin-right: 10px; vertical-align: middle; background: var(--mint);
+      border: 4px solid var(--ink); border-radius: 13px; }
+    .lg::after { content: ''; position: absolute; left: 1px; right: 1px; top: 1px; height: 8px; background: linear-gradient(#f1f9ff, #a9c9e3 45%, #6f97b8 55%, #f1f9ff);
+      border: 3px solid var(--ink); border-radius: 5px; }
+    .rules { margin: -8px 0 20px; text-align: left; font-size: 23px; font-weight: 600; }
+    .rules summary { cursor: pointer; padding: 8px 0; opacity: .8; } .rules p { margin: 4px 0 0; line-height: 1.5; }
+    .card .bar { height: 14px; margin: 12px 0 4px; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; background: rgba(43, 47, 85, .12); }
+    .card .bar i { display: block; height: 100%; background: var(--sun); }
+    .card .of { margin: 0; font-size: 22px; font-weight: 600; opacity: .7; }
+    .card .total { margin: 6px 0 0; font-size: 92px; line-height: 1; } .card .total small { font-size: 30px; }
+    .card .best { margin: 10px 0 18px; font-size: 26px; opacity: .8; } .card .best.new { opacity: 1; color: #c2562a; }
+    .card table { width: 100%; margin: 22px 0 18px; border-collapse: collapse; font-size: 25px; font-weight: 600; }
+    .card td { padding: 7px 4px; border-bottom: 2px dashed rgba(43, 47, 85, .25); text-align: left; } .card td:nth-child(n+2) { text-align: right; }
+    .card button { height: 84px; padding: 0 44px; font-size: 32px !important; border: 4px solid var(--ink); border-radius: 24px; background: var(--paper);
+      box-shadow: 0 7px 0 rgba(43, 47, 85, .25); }
+    .card button.primary { width: 100%; height: 100px; font-size: 40px !important; background: var(--sun); }
+    .card button:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(43, 47, 85, .25); }
+    .card .fine { margin: 16px 0 0; font-size: 20px; font-weight: 600; opacity: .65; }
+    .dc { position: absolute; left: 16px; top: 8px; font: 16px/1 ui-monospace, monospace; opacity: .6; }
+  </style>
+</head>
+<body>
+  <div id="stage"><div id="stage-shake"></div></div>
+  <div id="fx" aria-hidden="true"><div id="fx-vignette"></div><div id="fx-flash"></div></div>
+  <div id="ui"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
