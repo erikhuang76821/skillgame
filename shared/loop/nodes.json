@@ -95,8 +95,8 @@
     {
       "id": "N5-tune", "name": "技巧證據與難度曲線",
       "after": ["N4-sim"],
-      "pull": { "kb": { "topic": ["difficulty"], "genre": ["$profile.genre"], "kind": ["method", "principle", "lesson"] } },
-      "budget": { "kbTokens": 6000 },
+      "pull": { "kb": [{ "topic": ["difficulty"], "genre": ["$profile.genre"], "kind": ["method", "principle", "lesson"] }, { "topic": ["review"], "kind": ["method"] }] },
+      "budget": { "kbTokens": 11000 },
       "requires": ["game/src/sim/", "game/tools/"],
       "produces": ["docs/skill_evidence_report.md", "docs/skill_evidence_ledger.json"],
       "producesWhen": { "scriptedProgression": ["docs/playtest_report.md", "gdd/07_difficulty_curve.md"] },
@@ -129,8 +129,8 @@
     {
       "id": "N7-feel", "name": "手感、音效、UI",
       "after": ["N4-sim"],
-      "pull": { "kb": { "topic": ["juice", "audio", "ux"], "genre": ["$profile.genre"], "artStyle": ["$profile.artStyle"], "kind": ["method", "lesson", "research"] } },
-      "budget": { "kbTokens": 6000 },
+      "pull": { "kb": [{ "topic": ["juice", "audio", "ux"], "genre": ["$profile.genre"], "artStyle": ["$profile.artStyle"], "kind": ["method", "lesson", "research"] }, { "topic": ["review"], "kind": ["method"] }] },
+      "budget": { "kbTokens": 11000 },
       "produces": ["game/src/fx/feel.js", "game/src/audio/sfx.js", "game/src/ui/"],
       "gate": { "must": ["RULE-FX-FILTER", "RULE-TEMPLATE-LEFTOVER"] },
       "onFail": [],
@@ -155,8 +155,8 @@
     {
       "id": "N9-human", "name": "人工試玩（對照 bot）",
       "after": ["N5-tune", "N8-budget"],
-      "pull": { "kb": { "topic": ["difficulty", "fairness"], "kind": ["method", "lesson"] } },
-      "budget": { "kbTokens": 4000 },
+      "pull": { "kb": [{ "topic": ["difficulty", "fairness"], "kind": ["method", "lesson"] }, { "topic": ["review"], "kind": ["method"] }] },
+      "budget": { "kbTokens": 9000 },
       "produces": ["playtest-data/"],
       "gate": { "must": [], "tests": ["TEST-HUMAN-PLAYTEST"] },
       "onFail": [{ "when": "真人與 bot 不一致", "goto": "N5-tune", "hint": "先校正 humanBots，再回調校" }],

@@ -79,3 +79,30 @@ codex exec --skip-git-repo-check --sandbox read-only < art/prompts/<asset>.txt
 <!-- card: KB-production-workflow.bootstrap-prompt -->
 
 見 [bootstrap.md §4](../.claude/skills/lite-skillgame-stack/references/bootstrap.md)。
+
+## 5. AI 代玩能當什麼證據
+<!-- card: KB-production-workflow.ai-play-boundary; topic=process,review; kind=lesson -->
+
+單作教訓（折光 Refract，2026-12-02）。證據等級照 [21 §3](21_experience-review.md)。
+
+- **適用**：由 AI 在瀏覽器或模擬器裡操作遊戲來找問題的任何時候。
+- **觀察**：折光的介面問題是 AI 操作找出來並修掉的，其中事件時序類（晚到的點擊用掉一發）可以用同一串輸入重現；手感類（觸控偏移、拖曳放手）AI 沒辦法判斷。
+- **能當證據的**：狀態與時序的事實、資訊有沒有顯示、版面有沒有擋到、觸控目標大小。等級最多到 E3。
+- **不能當證據的**：手感、看不看得懂、誤觸頻率、難不難、好不好玩。AI 沒有手指，也不是第一次看到這個畫面的人。
+- **做法**：AI 操作的紀錄要寫明操作者是 AI，不算 N9 的真人資料；由此得出的教訓不得升成規則或門檻，只能當單作教訓，並把「還沒驗的」列出來。
+- 來源：`RicoShard/playtest-data/2026-12-02-operation-experience-gdos.md`。
+
+## 6. 略過真人試玩時，紀錄要寫什麼
+<!-- card: KB-production-workflow.waived-playtest-record; topic=process,review; kind=lesson -->
+
+單作教訓（折光 Refract，2026-12-02）。
+
+- **適用**：N9 被核准略過，或任何人工檢查點被略過而繼續往下走的時候。
+- **觀察**：折光的 N9 是略過後進 N10 的。上線紀錄如果只寫「通過」，之後的人會以為手感與理解度驗過了。
+- **做法**：略過紀錄與上線紀錄各寫四件事，不知道的寫「未說明」，不要代填理由：
+  1. 略過了什麼、誰決定的（引用原話）。
+  2. 理由。沒給就寫沒給。
+  3. 因此沒驗到的項目，逐條列。
+  4. 補驗的安排；沒有就寫沒有。
+- **範例**：「真人試玩略過（決定者原話：…；未說明理由）。AI 瀏覽器操作找到的介面問題已修正。未驗：真人理解度、實機觸控手感、手機幀率與記憶體。補驗：未安排。」
+- 來源：[N9-human-2](../RicoShard/docs/loop/2026-12-02-N9-human-2.md)、[N10-release-4](../RicoShard/docs/loop/2026-12-02-N10-release-4.md)。
