@@ -4,12 +4,12 @@
 // last entry is a teaser for what comes after, never entered. DOM only.
 export const LEGS = [
   { name: '守住地球', path: '海岸黃昏 → 雲海夜航 → 峽谷黎明 → 軌道深空', open: true },
-  // legs two to six exist in the dev build only while they are being built; what ships them is not decided yet
-  { name: '反攻內圈', path: '月球 → 水星 → 金星 → 地球廢墟', open: !!import.meta.env?.DEV, leg: 2 },
-  { name: '外圈巨神', path: '火星 → 木星 → 土衛泰坦 → 土星', open: !!import.meta.env?.DEV, leg: 3 },
-  { name: '冥界邊境', path: '天王星 → 天衛三 → 海王星 → 冥王星', open: !!import.meta.env?.DEV, leg: 4 },
-  { name: '太陽與黑洞', open: !!import.meta.env?.DEV, leg: 5, path: '日冕 → 日面深處 → 黑洞（一） → 黑洞（二）' },
-  { name: '失落的中生代', path: '三疊紀裂谷 → 侏羅紀巨木林 → 白堊紀內海 → 白堊紀末日', open: !!import.meta.env?.DEV, leg: 6 },
+  // legs two to six ship in the release build (opened 2026-12-02)
+  { name: '反攻內圈', path: '月球 → 水星 → 金星 → 地球廢墟', open: true, leg: 2 },
+  { name: '外圈巨神', path: '火星 → 木星 → 土衛泰坦 → 土星', open: true, leg: 3 },
+  { name: '冥界邊境', path: '天王星 → 天衛三 → 海王星 → 冥王星', open: true, leg: 4 },
+  { name: '太陽與黑洞', open: true, leg: 5, path: '日冕 → 日面深處 → 黑洞（一） → 黑洞（二）' },
+  { name: '失落的中生代', path: '三疊紀裂谷 → 侏羅紀巨木林 → 白堊紀內海 → 白堊紀末日', open: true, leg: 6 },
   { name: '敬請期待', teaser: true },
 ];
 
