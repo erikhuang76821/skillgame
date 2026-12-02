@@ -42,35 +42,36 @@
 | `RULE-KB-CARDS` | must | 程式 | `TEST-INDEX` | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) |
 | `RULE-KB-CARD-SIZE` | should | 程式 | `TEST-INDEX` | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) |
 
-## 知識卡（141 張，21 頁；未分卡 27 頁）
+## 知識卡（157 張，22 頁；未分卡 27 頁）
 
 | 頁 | id | kind | topic | 卡片 | 略過 |
 |---|---|---|---|---|---|
-| [01_skill-integrity.md](../../knowledge-base/01_skill-integrity.md) | `KB-skill-integrity` | principle | fairness | 6 | 0 |
+| [01_skill-integrity.md](../../knowledge-base/01_skill-integrity.md) | `KB-skill-integrity` | principle | fairness | 7 | 0 |
 | [02_market-and-legal.md](../../knowledge-base/02_market-and-legal.md) | `KB-market-legal` | research | market, legal | 7 | 0 |
 | [03_design-patterns.md](../../knowledge-base/03_design-patterns.md) | `KB-design-patterns` | method | design | 6 | 0 |
 | [04_tech-stack.md](../../knowledge-base/04_tech-stack.md) | `KB-tech-stack` | principle | tech | 9 | 0 |
 | [05_juice-and-feel.md](../../knowledge-base/05_juice-and-feel.md) | `KB-juice-feel` | method | juice | 6 | 0 |
-| [06_art-pipeline.md](../../knowledge-base/06_art-pipeline.md) | `KB-art-pipeline` | method | art | 6 | 0 |
+| [06_art-pipeline.md](../../knowledge-base/06_art-pipeline.md) | `KB-art-pipeline` | method | art | 7 | 0 |
 | [07_themes-and-liveops.md](../../knowledge-base/07_themes-and-liveops.md) | `KB-themes-liveops` | research | theme | 4 | 0 |
-| [08_production-workflow.md](../../knowledge-base/08_production-workflow.md) | `KB-production-workflow` | method | process | 4 | 0 |
+| [08_production-workflow.md](../../knowledge-base/08_production-workflow.md) | `KB-production-workflow` | method | process | 6 | 0 |
 | [10_asset-library.md](../../knowledge-base/10_asset-library.md) | `KB-asset-library` | method | art | 2 | 4 |
 | [11_terrain-style-kit.md](../../knowledge-base/11_terrain-style-kit.md) | `KB-terrain-style-kit` | recipe | art | 8 | 0 |
-| [12_genre-recipes.md](../../knowledge-base/12_genre-recipes.md) | `KB-genre-recipes` | recipe | design, tech | 5 | 0 |
-| [13_input-fairness.md](../../knowledge-base/13_input-fairness.md) | `KB-input-fairness` | method | input, fairness | 7 | 0 |
+| [12_genre-recipes.md](../../knowledge-base/12_genre-recipes.md) | `KB-genre-recipes` | recipe | design, tech | 7 | 0 |
+| [13_input-fairness.md](../../knowledge-base/13_input-fairness.md) | `KB-input-fairness` | method | input, fairness | 8 | 0 |
 | [14_audio.md](../../knowledge-base/14_audio.md) | `KB-audio` | method | audio | 8 | 0 |
 | [15_reference-games.md](../../knowledge-base/15_reference-games.md) | `KB-reference-games` | research | market, tech, art | 10 | 0 |
 | [16_ad-funnel-games.md](../../knowledge-base/16_ad-funnel-games.md) | `KB-ad-funnel-games` | research | market, design | 6 | 0 |
 | [16_difficulty-curve.md](../../knowledge-base/16_difficulty-curve.md) | `KB-difficulty-curve` | method | difficulty | 7 | 0 |
-| [17_design-principles.md](../../knowledge-base/17_design-principles.md) | `KB-design-principles` | principle | design | 9 | 1 |
+| [17_design-principles.md](../../knowledge-base/17_design-principles.md) | `KB-design-principles` | principle | design | 10 | 1 |
 | [18_pixel-vfx-codex.md](../../knowledge-base/18_pixel-vfx-codex.md) | `KB-pixel-vfx-codex` | research | juice, art | 10 | 0 |
 | [19_vfx-spec-templates.md](../../knowledge-base/19_vfx-spec-templates.md) | `KB-vfx-spec` | method | art | 6 | 0 |
 | [20_pixel-composer-gallery.md](../../knowledge-base/20_pixel-composer-gallery.md) | `KB-pixel-composer-gallery` | research | juice, art | 4 | 0 |
+| [21_experience-review.md](../../knowledge-base/21_experience-review.md) | `KB-experience-review` | method | process, review | 8 | 1 |
 | [af-gate-lane-shooter.md](../../knowledge-base/ad-funnel/af-gate-lane-shooter.md) | `KB-af-gate-lane-shooter` | research | design, market | 11 | 0 |
 
-## 資產（176 筆）
+## 資產（188 筆）
 
-依遊戲：BladeOath 24、LanternHold 41、SkyTalon 26、SwarmDuel 63、TwinStrike 17、shared 5　依狀態：placeholder 6、procedural 37、raw-only 15、rejected-take 9、shipped 103、template 6
+依遊戲：BladeOath 24、LanternHold 41、RicoShard 12、SkyTalon 26、SwarmDuel 63、TwinStrike 17、shared 5　依狀態：placeholder 6、procedural 49、raw-only 15、rejected-take 9、shipped 103、template 6
 
 ### BladeOath
 
@@ -146,6 +147,23 @@
 | `lanternhold.keyart.cover` | key-art | shipped | 首頁封面：燈塔主城被暗影群圍城（像素，270×200） | [cover.png](../../LanternHold/game/src/assets/pixel/cover.png) | reusable |
 | `lanternhold.ref.cover.t1a` | reference | rejected-take | 封面 t1a（Boss 較清楚，但天空較雜，未採用） | [key_cover_t1a.png](../../LanternHold/art/raw/key_cover_t1a.png) | game-only |
 | `lanternhold.ref.palette` | reference | shipped | 像素組共用 48 色調色盤 | [palette.json](../../LanternHold/game/src/assets/pixel/palette.json) | reusable |
+
+### RicoShard
+
+| id | 類型 | 狀態 | 名稱 | 檔案 | 重用 |
+|---|---|---|---|---|---|
+| `ricoshard.prc.atlas` | procedural | procedural | 開機 atlas（Canvas 2D 畫出，256 × 256，15 個圖塊） | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | reusable |
+| `ricoshard.prc.block` | procedural | procedural | 晶塊（圓角軟糖，有表情） | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | game-only |
+| `ricoshard.prc.mirror` | procedural | procedural | 鏡面（晶塊邊上的銀色板） | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | game-only |
+| `ricoshard.prc.beam` | procedural | procedural | 光束與預覽線（橘色外帶、淺黃核心、圓點） | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | reusable |
+| `ricoshard.prc.particles` | procedural | procedural | 碎片、柔邊圓點、擴散環 | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | reusable |
+| `ricoshard.prc.lighting` | procedural | procedural | 光影圖塊（落影、光束柔光、圓光、星芒）與背景光 | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | reusable |
+| `ricoshard.prc.emitter` | procedural | procedural | 發射器（有表情的小太陽） | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | game-only |
+| `ricoshard.prc.background` | procedural | procedural | 背景（奶油色紙底、格點、三面牆） | [atlas.js](../../RicoShard/game/src/assets/atlas.js) | game-only |
+| `ricoshard.prc.palette` | procedural | procedural | 色票 | [palette.js](../../RicoShard/game/src/assets/palette.js) | game-only |
+| `ricoshard.vfx.light-beam` | procedural | procedural | 特效規格：光束（beam） | [light-beam.json](../../RicoShard/art/vfx/light-beam.json) | reusable |
+| `ricoshard.vfx.crystal-break` | procedural | procedural | 特效規格：晶塊碎裂（impact） | [crystal-break.json](../../RicoShard/art/vfx/crystal-break.json) | reusable |
+| `ricoshard.vfx.stage-clear` | procedural | procedural | 特效規格：過段（screen） | [stage-clear.json](../../RicoShard/art/vfx/stage-clear.json) | game-only |
 
 ### SkyTalon
 

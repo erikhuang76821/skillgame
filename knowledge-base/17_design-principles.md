@@ -8,7 +8,7 @@ reviewedAt: 2026-11-19
 # 17 遊戲設計原則（手感、節奏、回饋）
 
 > 補本庫缺的「為什麼好玩、怎樣才有手感」這一層。來源：[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)（非官方，AI 依 YouTube「桜井政博のゲーム作るには」257 集自動字幕整理），本頁以自己的話改寫、只取適合 skill game 的部分，`#數字` 是影片通し番號，可回原影片查證。
-> 與其他頁的關係：效果的實作做法與數值在 [05](05_juice-and-feel.md)、[juice.md](../.claude/skills/lite-skillgame-stack/references/juice.md)（`FEEL`）；音效配方在 [14](14_audio.md)；難度曲線與驗收門檻在 [16](16_difficulty-curve.md)；公平性在 [01](01_skill-integrity.md)。本頁只講原則與檢查順序，**不定門檻**：文中出現的數字是來源的經驗值（未證實），不得寫進 `rules.json` 或拿來當驗收條件。
+> 與其他頁的關係：效果的實作做法與數值在 [05](05_juice-and-feel.md)、[juice.md](../.claude/skills/lite-skillgame-stack/references/juice.md)（`FEEL`）；音效配方在 [14](14_audio.md)；難度曲線與驗收門檻在 [16](16_difficulty-curve.md)；公平性在 [01](01_skill-integrity.md)；評測與修改的完整流程（證據、問題卡、對照與決策規則）在 [21](21_experience-review.md)。本頁只講原則與檢查順序，**不定門檻**：文中出現的數字是來源的經驗值（未證實），不得寫進 `rules.json` 或拿來當驗收條件。
 
 ## 0. 來源與使用限制
 <!-- card: skip; reason=來源說明，內容已併入頁首 -->
@@ -118,3 +118,17 @@ reviewedAt: 2026-11-19
 
 - **手感弱**：頓幀與受擊震動（§6）→ 擊中標記醒目度與停留時間（§7）→ 命中音起音與殘響（§8）→ 重擊的震動與閃光（§7）→ 出手第一幀與受傷格（§6）
 - **拖沓**：實際操作時間佔比（§5）→ 轉場與結算能否縮短或跳過（§5）→ 失敗到再操作的時間（§3）→ 輸入第一幀反應、補間是否溫吞（§6）
+
+## 10. 逼近式失敗：預警要早於最後一次能補救的決定
+<!-- card: KB-design-principles.approach-warning; genre=physics,block-puzzle; topic=ux,design; kind=lesson -->
+
+單作教訓（折光 Refract，2026-12-02）。證據等級照 [21 §3](21_experience-review.md)。
+
+- **適用**：失敗是一步步靠近的（壓線、堆高、倒數、血條），而且玩家在失敗前還有行動可以挽回。**不適用**：一擊即敗；或失敗前沒有補救手段。
+- **觀察**（E1、E3：截圖與事件流；操作者是 AI）：折光原本只有底線變色，看不出「還剩幾步」，也看不出是哪幾塊造成危險；結束時才知道。
+- **推論**：玩家要在還能補救的那一回合之前，看得到三件事：離失敗還有多遠、是誰造成的、現在算不算緊急。只在結束畫面告知，等於沒有給決策資訊。
+- **做法**（原則）：警示開始的時間點，對照「最後一次能補救的決定」來檢查，要更早。距離用數字或刻度表示，造成危險的物件本身要有變化。低特效模式保留顏色與數字，只拿掉動態。
+- **折光的表示法**（案例）：HUD 顯示「離底線 N 列」，最低兩列晶塊脈動，底線變色加粗。
+- **還沒驗的**：真人看不看得懂、會不會因此改變決定。
+- **失效條件**：真人試玩顯示玩家沒有注意到警示，或注意到了但不影響選擇。
+- 來源：`RicoShard/playtest-data/2026-12-02-operation-experience-gdos.md`、[N7-feel-8](../RicoShard/docs/loop/2026-12-02-N7-feel-8.md)。

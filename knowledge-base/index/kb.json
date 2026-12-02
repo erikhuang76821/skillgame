@@ -3,35 +3,36 @@
  "schemaVersion": 1,
  "about": "產生物，禁止手改。來源：knowledge-base/ 各頁的 front-matter 與 <!-- card: … --> 標記，詞彙 shared/index/facets.json；重建：node shared/tools/index-build.mjs。",
  "counts": {
-  "pages": 21,
-  "cards": 141,
+  "pages": 22,
+  "cards": 157,
   "unindexed": 27,
   "byKind": {
    "gap": 4,
-   "lesson": 9,
-   "method": 68,
+   "lesson": 16,
+   "method": 77,
    "principle": 14,
    "recipe": 9,
    "research": 37
   },
   "byTopic": {
-   "art": 32,
+   "art": 33,
    "audio": 11,
-   "budget": 9,
-   "design": 25,
-   "difficulty": 9,
-   "fairness": 18,
-   "input": 7,
+   "budget": 10,
+   "design": 27,
+   "difficulty": 11,
+   "fairness": 20,
+   "input": 8,
    "juice": 16,
    "legal": 10,
    "liveops": 2,
    "market": 18,
    "monetization": 1,
-   "process": 11,
+   "process": 21,
+   "review": 10,
    "scoring": 4,
    "tech": 21,
    "theme": 4,
-   "ux": 8
+   "ux": 10
   }
  },
  "pages": [
@@ -50,7 +51,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "cards": 6,
+   "cards": 7,
    "skipped": 0
   },
   {
@@ -144,7 +145,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "cards": 6,
+   "cards": 7,
    "skipped": 0
   },
   {
@@ -180,7 +181,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-22",
-   "cards": 4,
+   "cards": 6,
    "skipped": 0
   },
   {
@@ -234,7 +235,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "cards": 5,
+   "cards": 7,
    "skipped": 0
   },
   {
@@ -253,7 +254,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-11-24",
-   "cards": 7,
+   "cards": 8,
    "skipped": 0
   },
   {
@@ -346,7 +347,7 @@
    },
    "rules": [],
    "reviewedAt": "2026-11-19",
-   "cards": 9,
+   "cards": 10,
    "skipped": 1
   },
   {
@@ -404,6 +405,25 @@
    "reviewedAt": "2026-11-27",
    "cards": 4,
    "skipped": 0
+  },
+  {
+   "id": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "title": "21 體驗評測與修改（證據 → 問題卡 → 單旋鈕對照 → 決策）",
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "cards": 8,
+   "skipped": 1
   },
   {
    "id": "KB-af-gate-lane-shooter",
@@ -580,6 +600,30 @@
    "reviewedAt": "2026-10-21",
    "tokens": 96,
    "hash": "sha256:5bfb831edb03add4"
+  },
+  {
+   "id": "KB-skill-integrity.intuitive-baseline",
+   "page": "KB-skill-integrity",
+   "path": "knowledge-base/01_skill-integrity.md",
+   "line": 94,
+   "end": 105,
+   "heading": [
+    "7. 對照策略與玩家模型要有「最直覺的那一種打法」"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "fairness",
+     "difficulty"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-21",
+   "tokens": 504,
+   "hash": "sha256:5576d35729a46568"
   },
   {
    "id": "KB-market-legal.markets",
@@ -1431,6 +1475,36 @@
    "hash": "sha256:322d0575b29ab50f"
   },
   {
+   "id": "KB-art-pipeline.procedural-bake",
+   "page": "KB-art-pipeline",
+   "path": "knowledge-base/06_art-pipeline.md",
+   "line": 105,
+   "end": 119,
+   "heading": [
+    "7. 全程式繪製：開機時畫進貼圖（0 張圖檔）"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "art",
+     "budget"
+    ],
+    "genre": [
+     "*"
+    ],
+    "renderer": [
+     "2d"
+    ],
+    "artStyle": [
+     "procedural"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-21",
+   "tokens": 408,
+   "hash": "sha256:d5042d7223f56398"
+  },
+  {
    "id": "KB-themes-liveops.skin-selection",
    "page": "KB-themes-liveops",
    "path": "knowledge-base/07_themes-and-liveops.md",
@@ -1614,6 +1688,54 @@
    "reviewedAt": "2026-10-22",
    "tokens": 23,
    "hash": "sha256:0330d1a351484d8d"
+  },
+  {
+   "id": "KB-production-workflow.ai-play-boundary",
+   "page": "KB-production-workflow",
+   "path": "knowledge-base/08_production-workflow.md",
+   "line": 83,
+   "end": 93,
+   "heading": [
+    "5. AI 代玩能當什麼證據"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-22",
+   "tokens": 318,
+   "hash": "sha256:64151754d69786fd"
+  },
+  {
+   "id": "KB-production-workflow.waived-playtest-record",
+   "page": "KB-production-workflow",
+   "path": "knowledge-base/08_production-workflow.md",
+   "line": 95,
+   "end": 108,
+   "heading": [
+    "6. 略過真人試玩時，紀錄要寫什麼"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-22",
+   "tokens": 306,
+   "hash": "sha256:25f4704b67c02e4e"
   },
   {
    "id": "KB-asset-library.how-to",
@@ -1977,6 +2099,62 @@
    "hash": "sha256:75fc59532e1bf085"
   },
   {
+   "id": "KB-genre-recipes.coverage-cap",
+   "page": "KB-genre-recipes",
+   "path": "knowledge-base/12_genre-recipes.md",
+   "line": 104,
+   "end": 115,
+   "heading": [
+    "6. 一次行動能掃到多少目標，要設上限（彈射、多次碰撞）"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "design",
+     "fairness"
+    ],
+    "genre": [
+     "physics"
+    ],
+    "skillAxis": [
+     "aim"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-21",
+   "tokens": 504,
+   "hash": "sha256:56a7320526038b3c"
+  },
+  {
+   "id": "KB-genre-recipes.turn-based-difficulty",
+   "page": "KB-genre-recipes",
+   "path": "knowledge-base/12_genre-recipes.md",
+   "line": 117,
+   "end": 131,
+   "heading": [
+    "7. 回合制、有步數預算的解題：難度的單位與失誤怎麼定"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "difficulty"
+    ],
+    "genre": [
+     "physics",
+     "sort-puzzle",
+     "block-puzzle"
+    ],
+    "skillAxis": [
+     "planning",
+     "aim"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-10-21",
+   "tokens": 470,
+   "hash": "sha256:9dbc318b289521dd"
+  },
+  {
    "id": "KB-input-fairness.problems",
    "page": "KB-input-fairness",
    "path": "knowledge-base/13_input-fairness.md",
@@ -2148,6 +2326,32 @@
    "reviewedAt": "2026-11-24",
    "tokens": 321,
    "hash": "sha256:c544e1acf548357c"
+  },
+  {
+   "id": "KB-input-fairness.skip-vs-spend",
+   "page": "KB-input-fairness",
+   "path": "knowledge-base/13_input-fairness.md",
+   "line": 112,
+   "end": 124,
+   "heading": [
+    "8. 「跳過動畫」與「消耗資源」不能是同一個輸入"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "input",
+     "ux"
+    ],
+    "genre": [
+     "physics",
+     "sort-puzzle",
+     "block-puzzle"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-11-24",
+   "tokens": 491,
+   "hash": "sha256:81dfb06e5944a04a"
   },
   {
    "id": "KB-audio.architecture",
@@ -2831,7 +3035,7 @@
    "page": "KB-difficulty-curve",
    "path": "knowledge-base/16_difficulty-curve.md",
    "line": 113,
-   "end": 136,
+   "end": 137,
    "heading": [
     "5. 調校流程"
    ],
@@ -2846,15 +3050,15 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "tokens": 470,
-   "hash": "sha256:2ce5124027d873ca"
+   "tokens": 518,
+   "hash": "sha256:510c8eedec70aac6"
   },
   {
    "id": "KB-difficulty-curve.other-genres",
    "page": "KB-difficulty-curve",
    "path": "knowledge-base/16_difficulty-curve.md",
-   "line": 138,
-   "end": 149,
+   "line": 139,
+   "end": 150,
    "heading": [
     "6. 套用到其他品類"
    ],
@@ -2876,8 +3080,8 @@
    "id": "KB-difficulty-curve.checklist",
    "page": "KB-difficulty-curve",
    "path": "knowledge-base/16_difficulty-curve.md",
-   "line": 151,
-   "end": 159,
+   "line": 152,
+   "end": 160,
    "heading": [
     "7. 給新遊戲的檢查清單"
    ],
@@ -3112,6 +3316,31 @@
    "reviewedAt": "2026-11-19",
    "tokens": 151,
    "hash": "sha256:9af8621d1c2ecbe1"
+  },
+  {
+   "id": "KB-design-principles.approach-warning",
+   "page": "KB-design-principles",
+   "path": "knowledge-base/17_design-principles.md",
+   "line": 122,
+   "end": 134,
+   "heading": [
+    "10. 逼近式失敗：預警要早於最後一次能補救的決定"
+   ],
+   "kind": "lesson",
+   "facets": {
+    "topic": [
+     "ux",
+     "design"
+    ],
+    "genre": [
+     "physics",
+     "block-puzzle"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-11-19",
+   "tokens": 446,
+   "hash": "sha256:b30742e6312a490e"
   },
   {
    "id": "KB-pixel-vfx-codex.overview",
@@ -3604,6 +3833,198 @@
    "reviewedAt": "2026-11-27",
    "tokens": 76,
    "hash": "sha256:1fd36359f29fad4c"
+  },
+  {
+   "id": "KB-experience-review.excluded",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 22,
+   "end": 36,
+   "heading": [
+    "1. 不採用的部分（排除清單）"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 543,
+   "hash": "sha256:79fed34b1e61e442"
+  },
+  {
+   "id": "KB-experience-review.flow",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 38,
+   "end": 51,
+   "heading": [
+    "2. 流程總覽"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 364,
+   "hash": "sha256:b42a64ad99602138"
+  },
+  {
+   "id": "KB-experience-review.evidence",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 53,
+   "end": 100,
+   "heading": [
+    "3. 樣本邊界門與證據索引"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 992,
+   "hash": "sha256:1290a7abb082b516"
+  },
+  {
+   "id": "KB-experience-review.diagnosis",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 102,
+   "end": 144,
+   "heading": [
+    "4. 診斷：四個問題、刺激窗口、五個旋鈕"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 921,
+   "hash": "sha256:333acf0de36f96ef"
+  },
+  {
+   "id": "KB-experience-review.issue-card",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 146,
+   "end": 174,
+   "heading": [
+    "5. 問題卡"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 495,
+   "hash": "sha256:84677bb26eb45823"
+  },
+  {
+   "id": "KB-experience-review.single-lever",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 176,
+   "end": 214,
+   "heading": [
+    "6. 單旋鈕對照與決策規則"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 782,
+   "hash": "sha256:9232a19471503c82"
+  },
+  {
+   "id": "KB-experience-review.voi",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 216,
+   "end": 228,
+   "heading": [
+    "7. 資訊價值門：評測或調查之前"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 345,
+   "hash": "sha256:83b47b75566bb8f3"
+  },
+  {
+   "id": "KB-experience-review.output-gate",
+   "page": "KB-experience-review",
+   "path": "knowledge-base/21_experience-review.md",
+   "line": 230,
+   "end": 253,
+   "heading": [
+    "8. 報告的輸出檢查與修改落點"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process",
+     "review"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-02",
+   "tokens": 484,
+   "hash": "sha256:8c64553fd283e41c"
   },
   {
    "id": "KB-af-gate-lane-shooter.pitch",
