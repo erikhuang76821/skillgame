@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>折光 美術預覽（N6 審查用，不進發布包）</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #3a3650; color: #ece8f5; font: 14px/1.5 system-ui, sans-serif; }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    .row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+    figure { margin: 0; }
+    figcaption { margin-top: 6px; max-width: 360px; opacity: .85; }
+    canvas { display: block; }
+    .scene { width: 360px; height: 640px; }
+    #atlas { width: 512px; height: 512px; image-rendering: pixelated; }
+    .sw { display: inline-block; width: 44px; height: 28px; margin: 0 6px 6px 0; vertical-align: middle; border: 1px solid #0006; }
+    .pal div { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <h1>折光 美術預覽：全部由 src/assets/atlas.js 在開機時畫出，0 張圖檔</h1>
+  <div class="row">
+    <figure><canvas class="scene" id="s1" width="720" height="1280"></canvas><figcaption>A 第 1 段，瞄準中：預覽線畫到第 1 次反彈之後的下一個碰撞點</figcaption></figure>
+    <figure><canvas class="scene" id="s2" width="720" height="1280"></canvas><figcaption>B 第 4 段，一發的回放：光束、反彈火花、碎裂。盤面與軌跡由 sim 算出</figcaption></figure>
+    <figure><canvas class="scene" id="s3" width="720" height="1280"></canvas><figcaption>C 第 5 段，壓線預警（示意：把盤面往下移到倒數第 2 列）</figcaption></figure>
+    <figure>
+      <canvas id="atlas" width="256" height="256"></canvas>
+      <figcaption>atlas 256 × 256（放大 2 倍，格子底是透明處）。淺色圖塊在遊戲內上色；blockFace 疊在 block 上、不上色</figcaption>
+      <div class="pal" id="pal"></div>
+    </figure>
+  </div>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

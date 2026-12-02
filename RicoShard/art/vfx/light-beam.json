@@ -1,0 +1,49 @@
+{
+  "id": "light-beam",
+  "version": 1,
+  "template": "beam",
+  "modules": ["hit_pacing"],
+  "tags": ["光", "反彈", "折線", "直版", "回合制"],
+  "intent": "光從發射點沿 sim 算出的折線畫出；每個反彈點亮一下，最後在出界或反彈用盡的地方淡掉",
+  "space": "world",
+  "anchor": "emitter (EMIT_X, EMIT_Y)",
+  "target": "sim 事件裡的折線頂點（bounce、fizzle、exit 的座標，子像素 ÷ ONE）",
+  "trigger": { "start": "fire", "impact": "bounce", "end": "fizzle | exit" },
+  "timeline": {
+    "unit": "s",
+    "basis": "暫定",
+    "preview": [
+      { "at": 0, "action": "發射器壓扁再彈回；光頭開始沿第一段前進" },
+      { "at": 0.12, "action": "到第一個頂點：火花、鏡面亮一下（之後每個頂點相同）" },
+      { "at": 0.6, "action": "走完全程（上限時間）；整條光一起淡出" },
+      { "at": 0.85, "action": "清空" }
+    ],
+    "runtimeImpact": null
+  },
+  "params": {
+    "headSpeed": { "value": 3600, "unit": "px/s", "basis": "暫定", "range": { "min": 1800, "max": 7200 } },
+    "maxDuration": { "value": 0.6, "unit": "s", "basis": "暫定", "range": { "min": 0.3, "max": 1.2 } },
+    "fadeOut": { "value": 0.25, "unit": "s", "basis": "暫定", "range": { "min": 0.1, "max": 0.5 } },
+    "bandWidth": { "value": 18, "unit": "px", "basis": "暫定", "range": { "min": 12, "max": 26 } },
+    "coreWidth": { "value": 8, "unit": "px", "basis": "暫定", "range": { "min": 4, "max": 12 } },
+    "haloWidth": { "value": 64, "unit": "px", "basis": "暫定", "range": { "min": 40, "max": 90 } },
+    "haloAlpha": { "value": 0.5, "unit": "alpha", "basis": "暫定", "range": { "min": 0.25, "max": 0.7 } },
+    "bounceGlowSize": { "value": 110, "unit": "px", "basis": "暫定", "range": { "min": 70, "max": 150 } },
+    "sparkleSize": { "value": 54, "unit": "px", "basis": "暫定", "range": { "min": 36, "max": 72 } },
+    "sparkSize": { "value": 34, "unit": "px", "basis": "暫定", "range": { "min": 24, "max": 64 } },
+    "maxSegments": { "value": 4, "unit": "count", "basis": "企劃指定", "range": null, "source": "gdd/10 實體上限：3 次反彈 = 4 段直線" },
+    "skippable": { "value": true, "unit": "bool", "basis": "企劃指定", "range": null, "source": "gdd/05 §11：演出時間有上限，可點一下跳過" }
+  },
+  "layers": ["beam-halo", "beam-band", "beam-joint", "beam-core", "bounce-glow", "bounce-spark", "bounce-sparkle", "mirror-flash", "emitter-pool", "emitter-squash"],
+  "quality": { "low": { "progressive": false, "bounceSpark": false, "halo": false, "bounceGlow": false, "sparkle": false, "mirrorFlash": true } },
+  "checks": [
+    "折線頂點直接取自 sim 事件，不在 render 層重算軌跡",
+    "演出不改變 sim：結果在 choose() 回傳時已定，跳過演出後畫面與結果一致",
+    "整發的演出時間不超過 maxDuration；4 段與 1 段的總時間都在上限內",
+    "低畫質下整條光直接出現，鏡面仍會亮，看得出光走過哪裡",
+    "不用 filter、不用加亮疊色（底色是淺色，加亮會糊掉）：橘色外帶疊淺黃核心，轉折處補一個圓點",
+    "同一發從任何時間點跳到同一時刻，畫面相同，且不觸發音效或遊戲事件"
+  ],
+  "sources": ["RicoShard/gdd/05_game_spec.md §5.2、§11", "RicoShard/game/src/assets/atlas.js"],
+  "verification": "尚未實作（N7）。本規格的數值全為暫定，定案值寫進 fx/feel.js"
+}

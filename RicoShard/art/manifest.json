@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "game": "RicoShard",
+  "pathBase": "RicoShard/",
+  "about": "折光資產的唯一來源（knowledge-base/decisions/2026-10-21-kb-asset-architecture.md §5.3）。全部程式繪製，0 張圖檔、0 個音檔；畫法在 game/src/assets/atlas.js，說明在 art/art_spec.md。範本附帶的 fx 模組與 terrain/dust.png 由 N7 決定沿用或刪除後再補登。",
+  "assets": [
+    {
+      "id": "ricoshard.prc.atlas",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "開機 atlas（Canvas 2D 畫出，256 × 256，15 個圖塊）",
+      "type": "整組",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "technical": {
+        "atlas": {
+          "w": 256,
+          "h": 256
+        },
+        "frames": [
+          "block",
+          "blockFace",
+          "mirror",
+          "beamGlow",
+          "beamCore",
+          "dash",
+          "shard",
+          "dot",
+          "ring",
+          "emitter",
+          "line",
+          "shadow",
+          "beamHalo",
+          "glow",
+          "sparkle"
+        ]
+      },
+      "recipe": "bakeAtlas()：每個圖塊一支畫圖函式，淺色圖塊在遊戲內 tint 上色，有固定色細節的另畫一張不上色的疊圖（blockFace）；不依賴 Pixi，render 層把畫布包成貼圖。預覽頁 src/assets/preview.html 用同一張畫布合成",
+      "keywords": [
+        "atlas",
+        "程式繪製",
+        "procedural",
+        "canvas",
+        "boot",
+        "開機",
+        "tint",
+        "0 圖檔"
+      ],
+      "reusePolicy": "reusable",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.block",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "晶塊（圓角軟糖，有表情）",
+      "type": "物件",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "technical": {
+        "native": {
+          "w": 90,
+          "h": 90
+        }
+      },
+      "recipe": "block 90 × 90：內縮 6 的圓角方形、左上亮右下暗的漸層、下緣與右緣暗帶、下半透光亮區與底緣反光、深靛外框，上色 = palette STAGE_TINT[段]；blockFace 疊在上面不上色：受光側內緣亮邊、右下暗角、柔邊高光加硬亮點、眼睛、微笑、腮紅",
+      "keywords": [
+        "block",
+        "晶塊",
+        "crystal",
+        "jelly",
+        "軟糖",
+        "cute",
+        "Q 版",
+        "face",
+        "表情",
+        "tile",
+        "方塊",
+        "toon",
+        "卡通"
+      ],
+      "reusePolicy": "game-only",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.mirror",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "鏡面（晶塊邊上的銀色板）",
+      "type": "物件",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "technical": {
+        "native": {
+          "w": 90,
+          "h": 16
+        }
+      },
+      "recipe": "90 × 16：圓角銀藍板、直向漸層、三道斜向反光、深靛外框（不靠顏色辨認）。沿格子上緣放，其他三面繞格心轉 90°",
+      "keywords": [
+        "mirror",
+        "鏡面",
+        "armor",
+        "護甲",
+        "reflect",
+        "反彈",
+        "bar"
+      ],
+      "reusePolicy": "game-only",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.beam",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "光束與預覽線（橘色外帶、淺黃核心、圓點）",
+      "type": "特效",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "recipe": "beamGlow 8 × 16 實心帶、beamCore 8 × 8 細帶，都橫向拉伸成一段直線，一般疊色（淺底不用加亮），轉折處補一個 dot，不用 filter；dash 12 × 12 圓點沿預覽軌跡排列",
+      "keywords": [
+        "beam",
+        "光束",
+        "laser",
+        "雷射",
+        "line",
+        "折線",
+        "preview",
+        "預覽線",
+        "sunbeam",
+        "陽光",
+        "no filter"
+      ],
+      "reusePolicy": "reusable",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.particles",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "碎片、柔邊圓點、擴散環",
+      "type": "特效",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "recipe": "shard 16 × 16 有外框的不規則四邊形、dot 24 × 24 圓點、ring 64 × 64 粗環；全部淺色，依用途上色",
+      "keywords": [
+        "shard",
+        "碎片",
+        "spark",
+        "火花",
+        "ring",
+        "擴散環",
+        "particle",
+        "粒子",
+        "dot"
+      ],
+      "reusePolicy": "reusable",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.lighting",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "光影圖塊（落影、光束柔光、圓光、星芒）與背景光",
+      "type": "特效",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "recipe": "主光固定左上。shadow 96 × 96：開機時用 Canvas 陰影模糊畫一次，遊戲內是一般 sprite，墊在每塊晶塊右下；beamHalo 8 × 64 半透明寬柔光墊在光束底下；glow 52 × 52 柔邊圓光（反彈、發射器光池、碎裂白光）；sparkle 36 × 36 四角星芒。背景另畫暖色光池、四角暗角、固定雜點紙紋、牆框投影。全部不用 filter、不用加亮疊色",
+      "keywords": [
+        "lighting",
+        "光影",
+        "shadow",
+        "落影",
+        "drop shadow",
+        "halo",
+        "柔光",
+        "glow",
+        "光暈",
+        "sparkle",
+        "星芒",
+        "vignette",
+        "暗角",
+        "no filter",
+        "質感"
+      ],
+      "reusePolicy": "reusable",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.emitter",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "發射器（有表情的小太陽）",
+      "type": "物件",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "technical": {
+        "native": {
+          "w": 84,
+          "h": 84
+        }
+      },
+      "recipe": "84 × 84：黃色圓臉、下方較深的陰影、八道短光芒、深靛外框、光澤、眼睛與微笑",
+      "keywords": [
+        "emitter",
+        "發射器",
+        "launcher",
+        "sun",
+        "太陽",
+        "cute",
+        "Q 版"
+      ],
+      "reusePolicy": "game-only",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.background",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "背景（奶油色紙底、格點、三面牆）",
+      "type": "場景",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/atlas.js"
+        ]
+      },
+      "technical": {
+        "native": {
+          "w": 720,
+          "h": 1280
+        }
+      },
+      "recipe": "bakeBackground()：世界大小的畫布；奶油色直向漸層、底線以下蜜桃色、每個格角一顆淡紫小點、上牆與左右牆（側牆到發射點高度為止）。底線會變色，不畫在背景上",
+      "keywords": [
+        "background",
+        "背景",
+        "grid",
+        "格點",
+        "wall",
+        "牆",
+        "gradient",
+        "漸層",
+        "cream",
+        "奶油色",
+        "cozy",
+        "paper"
+      ],
+      "reusePolicy": "game-only",
+      "contentHash": "sha256:efbe93c8a0efce958ffe8940994ea5b77a8447a473cdafd4671fc7396aed820f"
+    },
+    {
+      "id": "ricoshard.prc.palette",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "色票",
+      "type": "色票",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "game/src/assets/palette.js"
+        ]
+      },
+      "recipe": "INK（統一外框，深靛）、BG（奶油色）、STAGE_TINT（五段：薄荷 → 天藍 → 紫 → 粉 → 玫瑰紅，不用橘）、MIRROR、BEAM（淺黃核心、橘外帶）、LINE（平時／預警橘／壓線紅）、EMITTER。不用純白純黑、不用紅金",
+      "keywords": [
+        "palette",
+        "色票",
+        "color",
+        "顏色",
+        "warm",
+        "暖色",
+        "candy",
+        "糖果色",
+        "cozy",
+        "taboo",
+        "禁忌"
+      ],
+      "reusePolicy": "game-only",
+      "contentHash": "sha256:cdfcaa400631f63211a52ba6d71c792fb82dd4193be3244362b1defe5f1e970e"
+    },
+    {
+      "id": "ricoshard.vfx.light-beam",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "特效規格：光束（beam）",
+      "type": "特效規格",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "art/vfx/light-beam.json"
+        ]
+      },
+      "recipe": "knowledge-base/19 格式；光沿 sim 的折線畫出，反彈點火花與鏡面亮一下；數值暫定，N7 定案寫進 FEEL",
+      "keywords": [
+        "vfx spec",
+        "特效規格",
+        "beam",
+        "光束",
+        "bounce",
+        "反彈"
+      ],
+      "reusePolicy": "reusable",
+      "contentHash": "sha256:990ae33472ed912dfe50dd0bb76f8865adba6f67a035a572d5e09c4a6ac2cbc9"
+    },
+    {
+      "id": "ricoshard.vfx.crystal-break",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "特效規格：晶塊碎裂（impact）",
+      "type": "特效規格",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "art/vfx/crystal-break.json"
+        ]
+      },
+      "recipe": "knowledge-base/19 格式；碎片加擴散環，同一發第 3 塊起輕震；數值暫定",
+      "keywords": [
+        "vfx spec",
+        "特效規格",
+        "impact",
+        "碎裂",
+        "break",
+        "shatter"
+      ],
+      "reusePolicy": "reusable",
+      "contentHash": "sha256:14c1190edc2e88d493edad8ad78f2c34e8ea74a57dc0f62674f67563cb857049"
+    },
+    {
+      "id": "ricoshard.vfx.stage-clear",
+      "kind": "procedural",
+      "status": "procedural",
+      "name": "特效規格：過段（screen）",
+      "type": "特效規格",
+      "files": {
+        "raw": [],
+        "prompt": [],
+        "shipped": [
+          "art/vfx/stage-clear.json"
+        ]
+      },
+      "recipe": "knowledge-base/19 格式；全螢幕短閃、省發數跳字、段數印章、新盤面落入；數值暫定",
+      "keywords": [
+        "vfx spec",
+        "特效規格",
+        "screen",
+        "過段",
+        "stage clear",
+        "結算"
+      ],
+      "reusePolicy": "game-only",
+      "contentHash": "sha256:e17a4e8dfb8f94858e2e846d391acd2182fe8605ba2f35c41d748a1a3adc64aa"
+    }
+  ]
+}

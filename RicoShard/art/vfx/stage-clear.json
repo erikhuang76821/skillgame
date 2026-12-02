@@ -1,0 +1,44 @@
+{
+  "id": "stage-clear",
+  "version": 1,
+  "template": "screen",
+  "modules": [],
+  "tags": ["過段", "結算", "全螢幕", "直版"],
+  "intent": "清完一段時全螢幕短閃，省下的發數逐一變成加分跳字，蓋上段數印章，然後新盤面由上方落入",
+  "space": "screen",
+  "anchor": "畫面中央",
+  "target": "none",
+  "trigger": { "start": "stageClear", "impact": null, "end": "stageStart" },
+  "timeline": {
+    "unit": "s",
+    "basis": "暫定",
+    "preview": [
+      { "at": 0, "action": "全螢幕短閃（#fx-flash，淺黃，不是純白）" },
+      { "at": 0.15, "action": "省發數跳字：每省一發跳一次、加一次分" },
+      { "at": 0.75, "action": "段數印章蓋下" },
+      { "at": 1.1, "action": "新盤面由上方落入（stageStart）" },
+      { "at": 1.5, "action": "可以瞄準" }
+    ],
+    "runtimeImpact": null
+  },
+  "params": {
+    "flashAlpha": { "value": 0.35, "unit": "alpha", "basis": "暫定", "range": { "min": 0.15, "max": 0.5 } },
+    "flashTime": { "value": 0.12, "unit": "s", "basis": "暫定", "range": { "min": 0.08, "max": 0.2 } },
+    "bonusStep": { "value": 0.06, "unit": "s", "basis": "暫定", "range": { "min": 0.03, "max": 0.12 } },
+    "stampTime": { "value": 0.25, "unit": "s", "basis": "暫定", "range": { "min": 0.15, "max": 0.4 } },
+    "dropTime": { "value": 0.4, "unit": "s", "basis": "暫定", "range": { "min": 0.25, "max": 0.6 } },
+    "affectsHud": { "value": false, "unit": "bool", "basis": "企劃指定", "range": null, "source": "knowledge-base/05：鏡頭層與 HUD 分開" },
+    "skippable": { "value": true, "unit": "bool", "basis": "暫定", "range": null }
+  },
+  "layers": ["flash", "bonus-text", "stage-stamp", "board-drop"],
+  "quality": { "low": { "flash": false, "stamp": false, "boardDrop": false, "bonusText": true } },
+  "checks": [
+    "加分跳字加總後等於 sim 算出的省發數加分，不在 UI 層另算",
+    "演出期間不接受下一發的輸入；演出結束或被跳過後才開放，結果不受影響",
+    "低畫質與減少動態時只留跳字，新盤面直接出現",
+    "閃光不是純白，強度與時間在上面的範圍內",
+    "最後一段清完時接結算面板，不播新盤面落入"
+  ],
+  "sources": ["RicoShard/gdd/05_game_spec.md §6、§11"],
+  "verification": "尚未實作（N7）。本規格的數值全為暫定，定案值寫進 fx/feel.js"
+}
