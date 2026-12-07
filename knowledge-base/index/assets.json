@@ -9,7 +9,11 @@
   },
   {
    "path": "BladeOath/art/manifest.json",
-   "sha256": "sha256:4b0b82df41ff80532cdea9a7260ee52b35ca3b82ce54a8ee8b4f3790732a2324"
+   "sha256": "sha256:1651e23674d018991c6b1c553f8c2477c6d7316e8b64836a1ac1dd948168c216"
+  },
+  {
+   "path": "CubeCircuit/art/manifest.json",
+   "sha256": "sha256:f25c554cbe289c21eb215fb2134302b4f6c7fc3166b278b822d9ea29d4b6f7a8"
   },
   {
    "path": "LanternHold/art/manifest.json",
@@ -33,9 +37,10 @@
   }
  ],
  "counts": {
-  "total": 188,
+  "total": 195,
   "byGame": {
-   "BladeOath": 24,
+   "BladeOath": 25,
+   "CubeCircuit": 6,
    "LanternHold": 41,
    "RicoShard": 12,
    "SkyTalon": 26,
@@ -48,17 +53,17 @@
    "background": 13,
    "fx-sheet": 8,
    "key-art": 12,
-   "procedural": 50,
+   "procedural": 56,
    "reference": 7,
-   "sprite-sheet": 76,
+   "sprite-sheet": 77,
    "ui": 17
   },
   "byStatus": {
    "placeholder": 6,
-   "procedural": 49,
+   "procedural": 55,
    "raw-only": 15,
    "rejected-take": 9,
-   "shipped": 103,
+   "shipped": 104,
    "template": 6
   }
  },
@@ -943,7 +948,7 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1007,7 +1012,7 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1071,7 +1076,7 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1135,7 +1140,7 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1199,7 +1204,7 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1263,7 +1268,7 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1327,7 +1332,7 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1391,7 +1396,85 @@
     "pose-sheet"
    ],
    "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-   "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
+   "game": "BladeOath"
+  },
+  {
+   "id": "bladeoath.cel.player.attacks",
+   "kind": "sprite-sheet",
+   "status": "shipped",
+   "reusePolicy": "game-only",
+   "name": "玩家・劍客：v7 招式幀（三段普攻、衝刺兩段、跳斬兩段、反擊、挑雲、破岳、墜星、各招式）",
+   "files": {
+    "raw": [
+     "BladeOath/art/raw/cel_player_atk_t1.png",
+     "BladeOath/art/raw/cel_player_atk2_t1.png",
+     "BladeOath/art/raw/cel_player_atk3_t1.png"
+    ],
+    "prompt": [
+     "BladeOath/art/prompts/cel_player_atk.txt",
+     "BladeOath/art/prompts/cel_player_atk2.txt",
+     "BladeOath/art/prompts/cel_player_atk3.txt"
+    ],
+    "shipped": [
+     "BladeOath/game/src/assets/cel/actors.png",
+     "BladeOath/game/src/assets/cel/actors.json"
+    ]
+   },
+   "technical": {
+    "atlas": "cel-actors",
+    "format": "png-256-rgba",
+    "textureResolution": 2,
+    "scaleMode": "linear",
+    "frames": [
+     "player/c1w",
+     "player/c1s",
+     "player/c2w",
+     "player/c2s",
+     "player/c3w",
+     "player/c3s",
+     "player/spin",
+     "player/air1",
+     "player/dash",
+     "player/retreat",
+     "player/qi",
+     "player/dashw",
+     "player/air2w",
+     "player/air2",
+     "player/ctrw",
+     "player/ctr",
+     "player/liftw",
+     "player/lift",
+     "player/smashw",
+     "player/smash",
+     "player/dive"
+    ],
+    "heightPx": 40,
+    "anchors": "腳底中央（底部五分之一的不透明像素重心）",
+    "slicing": "每張第一格是待機參考（只用來定縮放，不存）；依連通塊切件：最大的 n 塊是身體，其他碎塊歸最近的身體（劍身會伸進隔壁欄，不能用欄切）"
+   },
+   "provenance": {
+    "generator": "picanywhere (gpt-image-2)",
+    "job": "job_20261127-113604_307；job_20261127-113741_308；job_20261127-115856_310",
+    "pipeline": "art/tools/cel_build.py（ATTACKS、blob_crops）",
+    "log": "art/raw/LOG.md"
+   },
+   "style": [
+    "cel-shaded",
+    "cartoon",
+    "ink-indigo",
+    "dark-xianxia",
+    "side-scroller",
+    "bold-outline"
+   ],
+   "tags": [
+    "player",
+    "attack",
+    "combo",
+    "pose-sheet"
+   ],
+   "reusable": "招式對應在 render/cel.js 的 BASIC_FRAMES／SKILL_FRAMES；換招式時補一張同角色的 6 格表並在 ATTACKS 加一列",
+   "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c",
    "game": "BladeOath"
   },
   {
@@ -1399,7 +1482,7 @@
    "kind": "background",
    "status": "shipped",
    "reusePolicy": "reusable",
-   "name": "山門：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+   "name": "山門：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
    "files": {
     "raw": [
      "BladeOath/art/raw/cel_far_gate_t1.png",
@@ -1411,22 +1494,26 @@
     ],
     "shipped": [
      "BladeOath/game/src/assets/cel/far_gate.png",
-     "BladeOath/game/src/assets/cel/near_gate.png"
+     "BladeOath/game/src/assets/cel/tiles_gate.png",
+     "BladeOath/game/src/assets/cel/tiles.json"
     ]
    },
    "technical": {
-    "format": "png8-128",
-    "textureResolution": 2,
-    "layers": {
-     "far": "150 px 高、視差 0.45",
-     "near": "154 px 高（牆 34＋地面 120）"
+    "format": "png8-96",
+    "textureResolution": {
+     "far": 1,
+     "near": 2
     },
-    "tiling": "mirror"
+    "layers": {
+     "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+     "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+    },
+    "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
    },
    "provenance": {
     "generator": "picanywhere (gpt-image-2) / Codex CLI",
     "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-    "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+    "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
     "log": "art/raw/LOG.md"
    },
    "style": [
@@ -1445,8 +1532,8 @@
     "background",
     "山門"
    ],
-   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-   "contentHash": "sha256:122cf035bb16bc13c24ff83f481b255b945d13a24c0efc0bde76c14c237e5c23",
+   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+   "contentHash": "sha256:ed7bcdaa11a27fdfdcfc0b7569926eee4d5e4e37a67e150aab1e157cc3acdd4f",
    "game": "BladeOath"
   },
   {
@@ -1454,7 +1541,7 @@
    "kind": "background",
    "status": "shipped",
    "reusePolicy": "reusable",
-   "name": "蠱林：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+   "name": "蠱林：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
    "files": {
     "raw": [
      "BladeOath/art/raw/cel_far_forest_t1.png",
@@ -1466,22 +1553,26 @@
     ],
     "shipped": [
      "BladeOath/game/src/assets/cel/far_forest.png",
-     "BladeOath/game/src/assets/cel/near_forest.png"
+     "BladeOath/game/src/assets/cel/tiles_forest.png",
+     "BladeOath/game/src/assets/cel/tiles.json"
     ]
    },
    "technical": {
-    "format": "png8-128",
-    "textureResolution": 2,
-    "layers": {
-     "far": "150 px 高、視差 0.45",
-     "near": "154 px 高（牆 34＋地面 120）"
+    "format": "png8-96",
+    "textureResolution": {
+     "far": 1,
+     "near": 2
     },
-    "tiling": "mirror"
+    "layers": {
+     "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+     "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+    },
+    "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
    },
    "provenance": {
     "generator": "picanywhere (gpt-image-2) / Codex CLI",
     "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-    "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+    "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
     "log": "art/raw/LOG.md"
    },
    "style": [
@@ -1500,8 +1591,8 @@
     "background",
     "蠱林"
    ],
-   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-   "contentHash": "sha256:36253fb22f61a0b54508ff6513d6b07276d1e1528ce2297a0c1e4b104d23f384",
+   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+   "contentHash": "sha256:5baaa98a5d7ea4cc122eb99bf933ff6505a8fa77d8e8f63b709bda5f895a3840",
    "game": "BladeOath"
   },
   {
@@ -1509,7 +1600,7 @@
    "kind": "background",
    "status": "shipped",
    "reusePolicy": "reusable",
-   "name": "枯井：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+   "name": "枯井：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
    "files": {
     "raw": [
      "BladeOath/art/raw/cel_far_well_t1.png",
@@ -1521,22 +1612,26 @@
     ],
     "shipped": [
      "BladeOath/game/src/assets/cel/far_well.png",
-     "BladeOath/game/src/assets/cel/near_well.png"
+     "BladeOath/game/src/assets/cel/tiles_well.png",
+     "BladeOath/game/src/assets/cel/tiles.json"
     ]
    },
    "technical": {
-    "format": "png8-128",
-    "textureResolution": 2,
-    "layers": {
-     "far": "150 px 高、視差 0.45",
-     "near": "154 px 高（牆 34＋地面 120）"
+    "format": "png8-96",
+    "textureResolution": {
+     "far": 1,
+     "near": 2
     },
-    "tiling": "mirror"
+    "layers": {
+     "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+     "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+    },
+    "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
    },
    "provenance": {
     "generator": "picanywhere (gpt-image-2) / Codex CLI",
     "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-    "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+    "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
     "log": "art/raw/LOG.md"
    },
    "style": [
@@ -1555,8 +1650,8 @@
     "background",
     "枯井"
    ],
-   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-   "contentHash": "sha256:13c44e7c3ed4670648f9f0ae616cf1b95ea4eb8da92d1ffa809b19ff7fc69a0f",
+   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+   "contentHash": "sha256:fb85d0591aef27129e169175966e5e6bfb131ac605a0d76a86a9cc8c8c77b3f3",
    "game": "BladeOath"
   },
   {
@@ -1564,7 +1659,7 @@
    "kind": "background",
    "status": "shipped",
    "reusePolicy": "reusable",
-   "name": "屍傀將殿：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+   "name": "屍傀將殿：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
    "files": {
     "raw": [
      "BladeOath/art/raw/cel_far_hall_t1.png",
@@ -1576,22 +1671,26 @@
     ],
     "shipped": [
      "BladeOath/game/src/assets/cel/far_hall.png",
-     "BladeOath/game/src/assets/cel/near_hall.png"
+     "BladeOath/game/src/assets/cel/tiles_hall.png",
+     "BladeOath/game/src/assets/cel/tiles.json"
     ]
    },
    "technical": {
-    "format": "png8-128",
-    "textureResolution": 2,
-    "layers": {
-     "far": "150 px 高、視差 0.45",
-     "near": "154 px 高（牆 34＋地面 120）"
+    "format": "png8-96",
+    "textureResolution": {
+     "far": 1,
+     "near": 2
     },
-    "tiling": "mirror"
+    "layers": {
+     "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+     "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+    },
+    "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
    },
    "provenance": {
     "generator": "picanywhere (gpt-image-2) / Codex CLI",
     "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-    "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+    "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
     "log": "art/raw/LOG.md"
    },
    "style": [
@@ -1610,8 +1709,8 @@
     "background",
     "屍傀將殿"
    ],
-   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-   "contentHash": "sha256:febec2b231d92398220a2491a2a530276ccc15dac2d0d3cd0aa7ff1ea817de8c",
+   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+   "contentHash": "sha256:32f4dffcc22bcce941faccefb0afd902b5f88e14be18bb10f89ca6c0fd68790f",
    "game": "BladeOath"
   },
   {
@@ -1619,7 +1718,7 @@
    "kind": "background",
    "status": "shipped",
    "reusePolicy": "reusable",
-   "name": "殿後迴廊：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+   "name": "殿後迴廊：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
    "files": {
     "raw": [
      "BladeOath/art/raw/cel_far_cloister_t1.png",
@@ -1631,22 +1730,26 @@
     ],
     "shipped": [
      "BladeOath/game/src/assets/cel/far_cloister.png",
-     "BladeOath/game/src/assets/cel/near_cloister.png"
+     "BladeOath/game/src/assets/cel/tiles_cloister.png",
+     "BladeOath/game/src/assets/cel/tiles.json"
     ]
    },
    "technical": {
-    "format": "png8-128",
-    "textureResolution": 2,
-    "layers": {
-     "far": "150 px 高、視差 0.45",
-     "near": "154 px 高（牆 34＋地面 120）"
+    "format": "png8-96",
+    "textureResolution": {
+     "far": 1,
+     "near": 2
     },
-    "tiling": "mirror"
+    "layers": {
+     "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+     "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+    },
+    "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
    },
    "provenance": {
     "generator": "picanywhere (gpt-image-2) / Codex CLI",
     "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-    "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+    "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
     "log": "art/raw/LOG.md"
    },
    "style": [
@@ -1665,8 +1768,8 @@
     "background",
     "殿後迴廊"
    ],
-   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-   "contentHash": "sha256:637136485610cde8039f93fe565f784893653471aaa2a881a6a4a710c6ed251a",
+   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+   "contentHash": "sha256:625a3efab12b19d009b791b6425d5b44850edcee34300ed0e9ebebbddacd3d87",
    "game": "BladeOath"
   },
   {
@@ -1674,7 +1777,7 @@
    "kind": "background",
    "status": "shipped",
    "reusePolicy": "reusable",
-   "name": "墮仙台：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+   "name": "墮仙台：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
    "files": {
     "raw": [
      "BladeOath/art/raw/cel_far_terrace_t1.png",
@@ -1686,22 +1789,26 @@
     ],
     "shipped": [
      "BladeOath/game/src/assets/cel/far_terrace.png",
-     "BladeOath/game/src/assets/cel/near_terrace.png"
+     "BladeOath/game/src/assets/cel/tiles_terrace.png",
+     "BladeOath/game/src/assets/cel/tiles.json"
     ]
    },
    "technical": {
-    "format": "png8-128",
-    "textureResolution": 2,
-    "layers": {
-     "far": "150 px 高、視差 0.45",
-     "near": "154 px 高（牆 34＋地面 120）"
+    "format": "png8-96",
+    "textureResolution": {
+     "far": 1,
+     "near": 2
     },
-    "tiling": "mirror"
+    "layers": {
+     "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+     "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+    },
+    "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
    },
    "provenance": {
     "generator": "picanywhere (gpt-image-2) / Codex CLI",
     "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-    "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+    "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
     "log": "art/raw/LOG.md"
    },
    "style": [
@@ -1720,8 +1827,8 @@
     "background",
     "墮仙台"
    ],
-   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-   "contentHash": "sha256:38cc2b293feb84dc24e27487e64bf7eca15881cc1acaba354e702eab505442c8",
+   "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+   "contentHash": "sha256:0d5a5fc25c84f51e6184f88f692428c0f11e55cb1e1555902653eebf126b19fc",
    "game": "BladeOath"
   },
   {
@@ -1790,6 +1897,256 @@
    "reusable": "沿用 cel_prompts.py 的 PROPS 描述與 cel_build.py 的切件",
    "contentHash": "sha256:dffd1f68b11ab008f5e686b09ce8d386aa6f5f36a7982ce6b7f6a1109ca3455e",
    "game": "BladeOath"
+  },
+  {
+   "id": "cubecircuit.prc.palette",
+   "kind": "procedural",
+   "status": "procedural",
+   "name": "色票：共用深色與淺色、六台卡丁車與零件、路樁警示色、三張地圖的主題色",
+   "type": "色票",
+   "files": {
+    "raw": [],
+    "prompt": [],
+    "shipped": [
+     "CubeCircuit/game/src/assets/palette.js"
+    ]
+   },
+   "recipe": "所有顏色是 0xRRGGBB 整數，直接餵 instancing 的顏色屬性。INK（深靛）取代黑、CREAM（奶油）取代白；HAZARD 橘只給路樁與地面預告；CARS[slot] 同時是小地圖點與後方預警箭頭的顏色；THEMES[地圖編號] 給天空漸層、地面兩階、路面兩階、護欄兩色與場景物件色；UI 是 HTML 層的 CSS 色。mix() 產生車身亮面與暗面",
+   "keywords": [
+    "palette",
+    "色票",
+    "voxel",
+    "賽車",
+    "racing",
+    "theme",
+    "主題",
+    "hazard",
+    "程式繪製",
+    "procedural",
+    "0 圖檔"
+   ],
+   "reusePolicy": "reusable",
+   "contentHash": "sha256:1827a955d909867f08300698b94f48a6fb1e36c74f7235740ec13bf35222d457",
+   "game": "CubeCircuit"
+  },
+  {
+   "id": "cubecircuit.prc.car",
+   "kind": "procedural",
+   "status": "procedural",
+   "name": "voxel 卡丁車（每台最多 26 塊方塊，六種塗裝，安全帽圖案區分）",
+   "type": "物件",
+   "files": {
+    "raw": [],
+    "prompt": [],
+    "shipped": [
+     "CubeCircuit/game/src/assets/voxels.js"
+    ]
+   },
+   "technical": {
+    "cubesPerCar": 26,
+    "footprintFrom": [
+     "CAR_R",
+     "CAR_SPAN"
+    ],
+    "tall": 20,
+    "decals": [
+     "beacon",
+     "stripe",
+     "band",
+     "twin",
+     "block",
+     "cross"
+    ],
+    "decalPlace": "安全帽頂（玩家為車尾安全旗）",
+    "drawCalls": "與其他方塊共用同一個 instancing 批次，Draw Call 不變；6 台 × 26 = 156 個實例（舊版 6 × 20 = 120）"
+   },
+   "recipe": "carCubes(slot, x, y, yaw, { stun, squash })：在 40 × 24 的底稿上排一台卡丁車——低平的鋼色車架、車身色的鼻錐與兩側護板、前後保險桿、四個外露的大輪胎（後輪 5.5 寬比前輪 4 寬）、轉向柱與方向盤、座椅與車身色椅背、坐在中間的駕駛（車身色偏暗的肩膀與雙臂、奶油色安全帽與深藍面罩）、車尾的灰色引擎與排氣管、兩顆尾燈、鼻錐上的奶油號碼牌；沒有車頂與車廂。再依 CAR_LEN = 2 × (CAR_SPAN + CAR_R)、CAR_WID = 2 × CAR_R 縮放：保險桿頂到全長、後輪頂到全寬，俯視外框 = sim 兩個碰撞圓的外接矩形。區分：車身色＋安全帽頂的深藍圖案（stripe、band、twin、block、cross），玩家車另有車尾青色安全旗（beacon）。安全帽一律奶油色，不戴綠色頭飾。熄火時車身與駕駛服換成 STUN。carShadow() 給落影批次一片略大的平面",
+   "keywords": [
+    "car",
+    "kart",
+    "賽車",
+    "小車",
+    "voxel",
+    "方塊",
+    "instancing",
+    "npc",
+    "誠實範圍",
+    "hitbox",
+    "程式繪製",
+    "procedural",
+    "go-kart",
+    "卡丁車",
+    "driver",
+    "駕駛",
+    "helmet",
+    "安全帽",
+    "open wheel"
+   ],
+   "reusePolicy": "reusable",
+   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
+   "game": "CubeCircuit"
+  },
+  {
+   "id": "cubecircuit.prc.bollard",
+   "kind": "procedural",
+   "status": "procedural",
+   "name": "升降路樁（四層橘與深靛、奶油頂蓋）與地面預告標記",
+   "type": "物件",
+   "files": {
+    "raw": [],
+    "prompt": [],
+    "shipped": [
+     "CubeCircuit/game/src/assets/voxels.js"
+    ]
+   },
+   "technical": {
+    "cubesPerBollard": 9,
+    "layers": 4,
+    "footprintFrom": [
+     "BOLLARD_R"
+    ],
+    "tall": 27
+   },
+   "recipe": "bollardCubes(x, y, layers)：每層是兩個邊長 BOLLARD_R × √2 的方塊，其中一個轉 45°，八角星的每個角剛好碰到碰撞圓、不超出；layers 0–4 表示升到第幾層，露出來的最上層固定是橘色（像從地面往上頂），升滿才加頂蓋。bollardMark() 是同一個八角星的平面版，放進落影批次當升起前的地面預告",
+   "keywords": [
+    "bollard",
+    "路樁",
+    "hazard",
+    "障礙",
+    "預警",
+    "telegraph",
+    "voxel",
+    "instancing",
+    "誠實範圍",
+    "程式繪製",
+    "procedural"
+   ],
+   "reusePolicy": "reusable",
+   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
+   "game": "CubeCircuit"
+  },
+  {
+   "id": "cubecircuit.prc.track",
+   "kind": "procedural",
+   "status": "procedural",
+   "name": "護欄、路面、中線虛線、起跑線、地面色塊（由 sim 的地圖資料產生）",
+   "type": "場景",
+   "files": {
+    "raw": [],
+    "prompt": [],
+    "shipped": [
+     "CubeCircuit/game/src/assets/voxels.js"
+    ]
+   },
+   "technical": {
+    "railCubes": {
+     "map1": 706,
+     "map2": 830,
+     "map3": 772
+    },
+    "rail": {
+     "h": 8,
+     "thick": 6,
+     "stripe": 32
+    }
+   },
+   "recipe": "railCubes(map)：每段護欄一個方塊，內側面貼在 sim 的護欄線段上、厚度只往外長；同色且共線的相鄰兩段合成一塊；顏色依沿賽道的距離每 RAIL.stripe 換一次，彎道裡條紋長度不變。roadQuads(map)：左右護欄點連成的四邊形（兩階深色依距離交替）、中線虛線、起跑線兩排方格。groundQuads(map)：賽道外兩階色的大方格。三者都只讀 MAPS[n]，換地圖資料不用改",
+   "keywords": [
+    "track",
+    "賽道",
+    "guardrail",
+    "護欄",
+    "road",
+    "路面",
+    "start line",
+    "起跑線",
+    "ground",
+    "地面",
+    "voxel",
+    "instancing",
+    "程式繪製",
+    "procedural"
+   ],
+   "reusePolicy": "reusable",
+   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
+   "game": "CubeCircuit"
+  },
+  {
+   "id": "cubecircuit.prc.scenery",
+   "kind": "procedural",
+   "status": "procedural",
+   "name": "三張地圖的場景物件：方糖環（方糖堆、圓樹、條紋柱、花）、雙塔彎（瞭望塔、棕櫚、木箱、小屋、旗）、階梯谷（階梯台地、石塊、柱狀植物）",
+   "type": "場景",
+   "files": {
+    "raw": [],
+    "prompt": [],
+    "shipped": [
+     "CubeCircuit/game/src/assets/voxels.js"
+    ]
+   },
+   "technical": {
+    "cubes": {
+     "map1": 558,
+     "map2": 499,
+     "map3": 551
+    },
+    "budgetDefault": 600,
+    "sightFactor": 1.5
+   },
+   "recipe": "sceneryCubes(map, budget)：先在整張圖找離護欄最遠的位置放地標（方糖堆 1、瞭望塔 2、階梯台地 2），大小縮到視線規則允許的程度；再沿賽道兩側各排兩列小物件，種類、大小、距離、朝向由位置序號的整數雜湊決定（不用 Math.random，同一張圖每次相同）。視線規則：物件邊緣離最近的護欄至少 SIGHT × 物件高度，所以不會擋到賽道",
+   "keywords": [
+    "scenery",
+    "場景",
+    "landmark",
+    "地標",
+    "tree",
+    "樹",
+    "tower",
+    "塔",
+    "mesa",
+    "台地",
+    "voxel",
+    "low poly",
+    "instancing",
+    "程式繪製",
+    "procedural",
+    "theme"
+   ],
+   "reusePolicy": "reusable",
+   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
+   "game": "CubeCircuit"
+  },
+  {
+   "id": "cubecircuit.prc.preview",
+   "kind": "procedural",
+   "status": "procedural",
+   "name": "美術預覽：把遊戲用的方塊資料畫成 SVG（斜俯視全圖、遊戲鏡頭 9:16、模型與碰撞圓、色票）",
+   "type": "工具",
+   "files": {
+    "raw": [],
+    "prompt": [],
+    "shipped": [
+     "CubeCircuit/game/src/assets/preview.js",
+     "CubeCircuit/game/src/assets/preview.html",
+     "CubeCircuit/art/tools/preview.mjs",
+     "CubeCircuit/art/tools/check.mjs"
+    ]
+   },
+   "reusePolicy": "reusable",
+   "recipe": "preview.js：畫家演算法的小型繪圖器，吃和遊戲相同的方塊資料，面的可見性用螢幕上的繞向判斷、明暗用和方塊 shader 相同的光向；chase() 用 render/cameraConfig.js 的鏡頭數字重現遊戲視角。art/tools/preview.mjs 把全部畫面寫成一個不需要伺服器的 HTML；art/tools/check.mjs 檢查車與路樁的外形等於 sim 的碰撞範圍、場景符合視線規則。不進遊戲包",
+   "keywords": [
+    "preview",
+    "預覽",
+    "svg",
+    "審查",
+    "review",
+    "voxel",
+    "painter",
+    "工具",
+    "tool"
+   ],
+   "contentHash": "sha256:67ba412a28f18b829473fb30939ea81192a4df620fee537d31011119038b44ec",
+   "game": "CubeCircuit"
   },
   {
    "id": "lanternhold.chr.worker",
