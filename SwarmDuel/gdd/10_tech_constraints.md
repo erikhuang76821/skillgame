@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 渲染 | PixiJS | 8.22.0 | WebGL/WebGPU 2D、批次繪製、大量 sprite；可按需 import 減包 |
 | UI 動畫 | GSAP | 3.15.0 | 只用於 UI / 結算演出；**不進模擬層** |
-| 建置 | Vite | 8.3.2 | ES module、tree-shaking、資產雜湊 |
+| 建置 | Vite | 8.3.3 | ES module、tree-shaking、資產雜湊 |
 | 音效 | Web Audio 程式合成 | — | 沿用 PokéSurvivor 作法，SFX 0 bytes |
 | 外殼 | PWA（manifest `orientation: portrait`）；必要時 Capacitor（鎖直向） | — | 北美手機為主 |
 

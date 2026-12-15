@@ -15,7 +15,7 @@
 |---|---|---|---|
 | 渲染 | PixiJS | 8.22.0 | `preference: 'webgl'`（不開 WebGPU）、`resolution` ≤ 2 |
 | 動畫 / 手感 | GSAP | 3.15.0 | 只在 render / UI；參數集中 `fx/feel.js` 的 `FEEL` |
-| 建置 | Vite | 8.3.2 | 資產帶 hash |
+| 建置 | Vite | 8.3.3 | 資產帶 hash |
 | 音效 / BGM | Web Audio 程式合成 | — | 0 bytes；keysound 跟 BGM 和弦、音訊時鐘排程（[14 §4](../../knowledge-base/14_audio.md)） |
 | 後端 | Node（無相依套件） | Node 24 | `server/` 直接 import 用戶端同一份 sim 驗分 |
 
