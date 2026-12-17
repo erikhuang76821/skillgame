@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 渲染 | PixiJS | 8.22.0 | WebGL；不用 WebGPU |
 | 補間 / 打擊回饋 | GSAP | 3.15.0 | 只在 render / UI 層 |
-| 建置 | Vite | 8.3.3 | `assetsInlineLimit: 0` |
+| 建置 | Vite | 8.3.7 | `assetsInlineLimit: 0` |
 | 音效 | Web Audio 程式合成 | — | 0 bytes 音檔 |
 | 美術 | 開機時用 Graphics 畫好再 `generateTexture` | — | 遊玩畫面不使用圖檔（佔位美術；`assets/terrain/dust.png` 未接上） |
 | 字型 | Pixi `BitmapFont.install`（系統字型產生） | — | 只裝數字與 `+-×xLvMA●○` |

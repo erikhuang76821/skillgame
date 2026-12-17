@@ -32,7 +32,7 @@ reviewedAt: 2026-10-21
 | 骨骼 | `@esotericsoftware/spine-pixi-v8`（版本 = 編輯器 major.minor） | 4.3.13（只對過型別） |
 | 音效 | 原生 Web Audio 合成（0 bytes）；音檔多才加 howler（≈ 28 KB） | 2.2.4 |
 | UI | HTML/CSS 疊在 canvas 上 | — |
-| 建置 | Vite，`assetsInlineLimit: 0`、資產帶 hash | 8.3.3 |
+| 建置 | Vite，`assetsInlineLimit: 0`、資產帶 hash | 8.3.7 |
 
 **禁止**：Unity / Cocos / Babylon / Phaser 等整套引擎；`gsap/all`、ScrollTrigger、PixiPlugin；為小功能引大套件。新依賴先估 gzip 大小並寫進 size budget。
 
