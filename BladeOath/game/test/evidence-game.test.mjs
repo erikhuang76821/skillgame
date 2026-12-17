@@ -115,3 +115,11 @@ test('CLI: the confirmation ledger is frozen, found by its path from any working
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('expert walks around solid props to reach food: confirmation batch 5 question 56475519 no longer stalls', async () => {
+  // A jar sat behind a stele on the expert's line; walking straight at it pinned the expert there until time ran out.
+  const { playMatch } = await import('../src/sim/core/index.js');
+  const rec = playMatch(DEMO, 56475519, DEMO_STRATEGIES.expert.policy);
+  assert.ok(rec.sim.stage > 1, `still in stage ${rec.sim.stage} at tick ${rec.sim.tick}`);
+  assert.ok(rec.ticks < DEMO.maxTicks, 'the match ended before the clock ran out');
+});

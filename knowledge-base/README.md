@@ -17,7 +17,7 @@
 
 ## 開新遊戲：必讀路徑
 
-照 [bootstrap.md §0](../.claude/skills/lite-skillgame-stack/references/bootstrap.md) 的表依階段讀（立項 01 / 02 → 改編題的 `ad-funnel/af-*.md` 改造清單 → 規格 03 / 12 / 13 → 難度曲線 16 → 手感音效 05 / 14 / 15 / 17 / 18 → 美術 06 / 07 / 10 / 11 → 技術 04），流程與驗收見 [08](08_production-workflow.md)。交付前 `npm run audit`（[shared/tools/game-audit.mjs](../shared/tools/game-audit.mjs)）檢查產出是否齊全。
+照 [bootstrap.md §0](../.claude/skills/lite-skillgame-stack/references/bootstrap.md) 的表依階段讀（立項 01 / 02 → 改編題的 `ad-funnel/af-*.md` 改造清單 → 規格 03 / 12 / 13 → 難度曲線 16 → 手感音效 05 / 14 / 15 / 17 / 18 → 美術 06 / 07 / 10 / 11 → 技術 04），流程與驗收見 [08](08_production-workflow.md)；評測與修改的方法見 [21](21_experience-review.md)。交付前 `npm run audit`（[shared/tools/game-audit.mjs](../shared/tools/game-audit.mjs)）檢查產出是否齊全。
 
 ## 目錄
 
@@ -43,6 +43,7 @@
 | [18 外部特效庫：Pixel VFX Codex](18_pixel-vfx-codex.md) | 138 個像素特效（MIT）的分類、動態規則、節拍式頓幀 / 震動 / 閃光參數、誠實範圍（畫出範圍 = 判定範圍）、大量單位 LOD、色盤規則；哪些不能直接用（軟體光柵、時間映射、全螢幕後製、包體）與取用流程 |
 | [19 特效規格：從畫面與企劃到 PixiJS 特效](19_vfx-spec-templates.md) | 任何畫風的技能特效流程：11 類主模板＋5 個模組、規格 JSON Schema、依據標記（企劃／來源程式／影片量測／暫定）、預覽與 sim 命中分開、正反向拖曳驗收、給 AI 的提示詞；檔案在 [assets/vfx-spec/](assets/vfx-spec/) |
 | [20 外部素材庫：Pixel Composer Gallery](20_pixel-composer-gallery.md) | 節點式像素特效工具的 153 個範例專案（`.pxc`）依品類整理（爆炸、火、雷、斬擊、魔法、地形）；當動態參考、用程式重做或烘焙序列幀的流程 |
+| [21 體驗評測與修改](21_experience-review.md) | 評一款做出來的遊戲、評完怎麼改：樣本邊界門與證據等級、證據索引、四個問題與刺激窗口、五個旋鈕、問題卡、同種子單旋鈕對照與事先寫死的決策規則、資訊價值門、報告輸出檢查與修改落點；**不適用於單機技巧賽的做法排除清單**（來源：GameDesignOS 改寫） |
 | [16 廣告導流玩法](16_ad-funnel-games.md) | 2025–2026 台灣 / 北美買量廣告最紅的 17 種玩法規格書（解謎排序、加乘門、割草、4X 導流小遊戲）、改成 skill game 的難易排序與做法、DC / 包體估算、假廣告法規；規格書在 [ad-funnel/](ad-funnel/) |
 
 ## 三條不可違反的原則

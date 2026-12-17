@@ -142,10 +142,11 @@ export function scoringHtml() {
   <p>倒下後重打的小兵：修為與技巧分依次遞減（100% → 50% → 25% → 0）。等級與裝備不加分，只讓你打得過。沒有暴擊、沒有隨機掉落。</p>`;
 }
 
-export function startPanel(panel, seed, onStart, prefs, onToggle) {
+export function startPanel(panel, seed, onStart, prefs, onToggle, onArena = null) {
   panel.show(c => {
     c.append(h('h1', '', '刀誓'), h('p', '', `橫向卷軸的暗黑仙俠清版。一路往右打，一章一局，最長 7 分鐘。題目 #${seed}：同一題每個人遇到一樣的敵人與出招。`));
     c.append(h('h2', '', '讀起手光色'), h('ul', '', `
+      <li>先學一招：看到白光就按「擋」。第一關山門一次只有一個敵人出手，慢慢抓時機</li>
       <li><b class="glow-w">白光・頭上「擋」</b>（細實線）：按「擋」，壓在出手前一瞬間 = <b>卸勁</b>（不受傷、削敵架勢、冷卻退還）</li>
       <li><b class="glow-g">金光＋讀條・頭上「斷」</b>（虛線）：讀條內用帶「斷」的招式（疾刺、點穴）打中 = <b>斷招</b></li>
       <li><b class="glow-r">赤光・頭上「閃」</b>（粗線）：只能<b>閃</b>，格擋會被破防；壓線閃開 = 完美閃避</li>
@@ -155,10 +156,41 @@ export function startPanel(panel, seed, onStart, prefs, onToggle) {
     c.append(h('h2', '', '操作'), h('ul', '', `
       <li>手機：左半邊拖曳＝移動；右下按鈕</li>
       <li>鍵盤：WASD／方向鍵移動（上下＝往裡、往外）；左手 WASD 移動、Space 跳、Shift 閃（往正在按的方向閃）、Q 脫離、E 互動；右手 K 攻、L 擋，上排 U I O P 招式（U、I 是能「斷」的招）；Esc 暫停（劍塚裡 Esc＝離開）</li>
+      <li>招式串：K K K 三段（停 0.3 秒就重來）；連段中「點」朝前＋K 出分岔技（第 1 段後挑雲、第 2 段後破岳破防、第 3 段後連環刺），點朝後＋K 回身斬；閃避後 K K 衝刺兩段；跳起 K K 兩段跳斬，點 S＋K 墜星破防；格擋要壓時機：敵招打到前一瞬間才按 L 是卸勁（跳「卸・反擊」，自動反擊，再按 K 接普攻）；太早按只是擋下（跳「擋・太早」）</li>
       <li>只用滑鼠：點地面走過去（按住會跟著游標），點畫面上的按鈕出招</li>`));
     c.append(h('h2', '', '計分'), h('div', '', scoringHtml()));
     c.append(h('h2', '', '設定'), settingsRow(prefs, onToggle));
-    c.append(cta(button('開始', onStart, { primary: true }), h('span', 'hint', 'Enter 開始')));
+    c.append(cta(button('開始', onStart, { primary: true }), ...(onArena ? [button('對戰模式', onArena)] : []), h('span', 'hint', 'Enter 開始')));
+  });
+}
+
+/** Arena picker (gdd/05 §14): 0–3 of each foe type, then fight. A practice mode: no score upload, no skill evidence. */
+export const ARENA_MAX = 3;
+export function arenaPanel(panel, counts, onFight, onBack) {
+  panel.show(c => {
+    c.append(h('h1', '', '對戰模式'), h('p', '', '選要對戰的敵人（每種 0–3 隻）。打光一輪就再來一輪；倒下就重打這一輪。練習用：不計分、不上傳。'));
+    const list = h('div', 'arena-list'), go = button('開始對戰', () => onFight(counts.flatMap((n, t) => new Array(n).fill(t))), { primary: true });
+    const refresh = () => { go.disabled = !counts.some(n => n > 0); };
+    FOES.forEach((f, t) => {
+      const row = h('div', 'arena-row'), n = h('span', 'n', String(counts[t]));
+      const set = d => { counts[t] = Math.max(0, Math.min(ARENA_MAX, counts[t] + d)); n.textContent = String(counts[t]); refresh(); };
+      const tag = f.kind === 2 ? '頭目' : f.kind === 1 ? '精英' : '小兵';
+      row.append(h('span', 'name', `${f.name}<small>${tag}・氣血 ${f.hp}</small>`), button('−', () => set(-1)), n, button('＋', () => set(1)));
+      list.append(row);
+    });
+    c.append(list, cta(go, button('返回', onBack)));
+    refresh();
+  });
+}
+
+/** Arena end: rounds cleared and falls; no upload. */
+export function arenaEndPanel(panel, sim, onAgain, onTitle) {
+  panel.show(c => {
+    c.append(h('h1', '', '對戰結束'), h('div', '', `<table>
+      <tr><td>打完的輪數</td><td class="n">${sim.arena.round}</td></tr>
+      <tr><td>倒下</td><td class="n">${sim.deaths}</td></tr>
+      <tr><td>卸勁／完美閃避／斷招／處決</td><td class="n">${sim.tech.parry}／${sim.tech.perfect}／${sim.tech.interrupt}／${sim.tech.exec}</td></tr></table>`));
+    c.append(cta(button('再來一次', onAgain, { primary: true }), button('回標題', onTitle)));
   });
 }
 

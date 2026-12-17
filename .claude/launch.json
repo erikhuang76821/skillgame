@@ -122,6 +122,21 @@
         "--strictPort"
       ],
       "port": 5180
+    },
+    {
+      "name": "rico-shard",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "RicoShard/game",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5181",
+        "--strictPort"
+      ],
+      "port": 5181
     }
   ]
 }

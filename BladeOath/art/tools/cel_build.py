@@ -1,7 +1,7 @@
 """Build the cel-shaded set from art/raw/cel_*_t1.png (prompts: cel_prompts.py; log: art/raw/LOG.md).
 
   characters -> game/src/assets/cel/actors.png + actors.json   9 poses per kind, feet-centre anchors
-  scenes     -> game/src/assets/cel/far_<stage>.png, near_<stage>.png
+  scenes     -> art/tools/cel_tiles.py (far_<stage>.png periodic tile, tiles_<stage>.png edge-matched near tiles)
   props      -> game/src/assets/cel/props.png + props.json
 Everything is stored at RES x the world size (texture resolution RES in Pixi, linear filtering) so the cel lines stay
 clean when the 480x270 view is scaled up. Character poses keep soft alpha edges; the chroma fringe is despilled.
@@ -19,6 +19,10 @@ ROWS = 2
 # kind -> (idle height in world px, key colour)
 KINDS = {"player": (40, "g"), "soldier": (40, "g"), "bug": (15, "m"), "caster": (40, "m"), "brute": (56, "g"),
          "mother": (56, "m"), "general": (64, "g"), "fallen": (66, "g")}
+# v7 player attack sheets (2026-11-27): one idle reference first (scale only, not stored), then the attack frames
+ATTACKS = [("cel_player_atk_t1.png", 2, ["ref", "c1w", "c1s", "c2w", "c2s", "c3w", "c3s", "spin", "air1", "dash", "retreat", "qi"]),
+           ("cel_player_atk2_t1.png", 1, ["ref", "dashw", "air2w", "air2", "ctrw", "ctr"]),
+           ("cel_player_atk3_t1.png", 1, ["ref", "liftw", "lift", "smashw", "smash", "dive"])]
 STAGES = ["gate", "forest", "well", "hall", "cloister", "terrace"]
 FAR_H, WALL_H, FLOOR_H = 150, 34, 120
 # (wall top, floor top) as fractions of each near picture's height, read off the pictures
@@ -121,22 +125,68 @@ def shelf(items, width):
     return pos, y + row
 
 
+def sheet_crops(path, kc, n_rows, n):
+    """Key a pose sheet and cut it into n poses laid out in n_rows rows (left to right, top to bottom)."""
+    rgba = key(Image.open(path), kc)
+    crops, per = [], n // n_rows
+    bands = rows(rgba.getchannel("A"), n_rows) if n_rows > 1 else [(0, rgba.height)]
+    for r0, r1 in bands:
+        band_ = rgba.crop((0, r0, rgba.width, r1))
+        for x0, x1 in runs(band_.getchannel("A"), per):
+            sub = band_.crop((x0, 0, x1, band_.height)); bb = sub.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
+            crops.append(drop_slivers(sub.crop(bb)))
+    assert len(crops) == n, f"{path.name}: found {len(crops)} poses, expected {n}"
+    return crops
+
+
+def blob_crops(path, kc, n_rows, n):
+    """Attack sheets: swords reach across the gap into the next pose's columns, so cut by connected pieces instead of
+    columns. The n largest pieces are the bodies (each with its own blade); every smaller piece joins the body whose
+    box is nearest. Order: rows top to bottom (n_rows bands by box centre), then left to right."""
+    import numpy as np
+    from scipy import ndimage
+    rgba = key(Image.open(path), kc)
+    a = np.array(rgba.getchannel("A")) > 40
+    lab, k = ndimage.label(a, structure=np.ones((3, 3)))
+    sizes = ndimage.sum(a, lab, range(1, k + 1))
+    boxes = ndimage.find_objects(lab)
+    order = sorted(range(k), key=lambda i: -sizes[i])
+    bodies = order[:n]
+    assert all(sizes[i] > 2000 for i in bodies), f"{path.name}: fewer than {n} bodies"
+    owner = {i: i for i in bodies}
+    def gap(i, j):
+        (ys, xs), (yt, xt) = boxes[i], boxes[j]
+        dx = max(0, xs.start - xt.stop, xt.start - xs.stop); dy = max(0, ys.start - yt.stop, yt.start - ys.stop)
+        return dx * dx + dy * dy
+    for i in order[n:]:
+        if sizes[i] < 12: continue                       # dust
+        owner[i] = min(bodies, key=lambda j: gap(i, j))
+    cy = {j: (boxes[j][0].start + boxes[j][0].stop) / 2 for j in bodies}
+    ys = sorted(cy.values()); per = n // n_rows
+    row_of = {j: sum(cy[j] > ys[r * per - 1] + 1e-6 for r in range(1, n_rows)) for j in bodies}
+    bodies.sort(key=lambda j: (row_of[j], boxes[j][1].start))
+    crops = []
+    for j in bodies:
+        m = np.isin(lab, [i + 1 for i, o in owner.items() if o == j])
+        im = rgba.copy(); al = np.array(im.getchannel("A")); al[~ndimage.binary_dilation(m, iterations=2)] = 0
+        im.putalpha(Image.fromarray(al)); bb = Image.fromarray((al > 40).astype("uint8") * 255).getbbox()
+        crops.append(im.crop(bb))
+    return crops
+
+
 def characters():
     items, anchors = [], {}
-    for kind, (h, kc) in KINDS.items():
-        rgba = key(Image.open(RAW / f"cel_chr_{kind}_t2.png"), kc)
-        crops, per = [], len(POSES) // ROWS
-        for r0, r1 in rows(rgba.getchannel("A"), ROWS):
-            band_ = rgba.crop((0, r0, rgba.width, r1))
-            for x0, x1 in runs(band_.getchannel("A"), per):
-                sub = band_.crop((x0, 0, x1, band_.height)); bb = sub.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
-                crops.append(drop_slivers(sub.crop(bb)))
-        assert len(crops) == len(POSES), f"{kind}: found {len(crops)} poses"
-        s = h * RES / crops[0].height                     # one scale per character, from the idle pose
-        for pose, im in zip(POSES, crops):
+    def put(kind, names, crops, h):
+        s = h * RES / crops[0].height                     # one scale per sheet, from its idle pose (the first one)
+        for pose, im in zip(names, crops):
+            if pose == "ref": continue
             im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.Resampling.LANCZOS)
             name = f"{kind}/{pose}"
             items.append((name, im)); anchors[name] = {"x": round(feet_x(im), 3), "y": 1}
+    for kind, (h, kc) in KINDS.items():
+        put(kind, POSES, sheet_crops(RAW / f"cel_chr_{kind}_t2.png", kc, ROWS, len(POSES)), h)
+    for file, n_rows, names in ATTACKS:
+        put("player", names, blob_crops(RAW / file, "g", n_rows, len(names)), KINDS["player"][0])
     pos, H = shelf(items, 1024)
     sheet = Image.new("RGBA", (1024, H), (0, 0, 0, 0)); frames = {}
     for name, im in items:
@@ -202,7 +252,8 @@ def write_props(items):
 def main():
     OUT.mkdir(parents=True, exist_ok=True); PREVIEW.mkdir(exist_ok=True)
     print("actors", characters())
-    print("scenes", scenes())
+    import cel_flash; cel_flash.main()          # v8: white silhouettes of the foe poses for the hit flash
+    import cel_tiles; cel_tiles.main()          # scenery: seamless tiles laid out by render/terrain.js (replaced scenes())
     props(); print("props ok")
 
 

@@ -198,5 +198,164 @@
    }
   ],
   "resultHash": "ec64b0d325a8c786"
+ },
+ {
+  "schema": 1,
+  "generation": 5,
+  "game": "blade-oath",
+  "version": 9,
+  "strategyHash": "3af435fb81605ef5",
+  "n": 30,
+  "seedBase": 2026,
+  "thresholds": {
+   "alpha": 0.05,
+   "minQuestions": 30
+  },
+  "pass": true,
+  "pairs": [
+   {
+    "other": "random",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "masher",
+    "wins": 29,
+    "ties": 0,
+    "losses": 1
+   },
+   {
+    "other": "blocker",
+    "wins": 29,
+    "ties": 0,
+    "losses": 1
+   },
+   {
+    "other": "dodger",
+    "wins": 29,
+    "ties": 0,
+    "losses": 1
+   },
+   {
+    "other": "jumper",
+    "wins": 29,
+    "ties": 0,
+    "losses": 1
+   },
+   {
+    "other": "grabber",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   }
+  ],
+  "resultHash": "5d268058c0956f14"
+ },
+ {
+  "schema": 1,
+  "generation": 6,
+  "game": "blade-oath",
+  "version": 9,
+  "strategyHash": "023e2f7cd88050fc",
+  "n": 30,
+  "seedBase": 2026,
+  "thresholds": {
+   "alpha": 0.05,
+   "minQuestions": 30
+  },
+  "pass": true,
+  "pairs": [
+   {
+    "other": "random",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "masher",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "blocker",
+    "wins": 29,
+    "ties": 0,
+    "losses": 1
+   },
+   {
+    "other": "dodger",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "jumper",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "grabber",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   }
+  ],
+  "resultHash": "2c2179b52c532b9a"
+ },
+ {
+  "schema": 1,
+  "generation": 7,
+  "game": "blade-oath",
+  "version": 10,
+  "strategyHash": "7bc3ec8c0d1206fc",
+  "n": 30,
+  "seedBase": 2026,
+  "thresholds": {
+   "alpha": 0.05,
+   "minQuestions": 30
+  },
+  "pass": true,
+  "pairs": [
+   {
+    "other": "random",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "masher",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "blocker",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "dodger",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "jumper",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "other": "grabber",
+    "wins": 30,
+    "ties": 0,
+    "losses": 0
+   }
+  ],
+  "resultHash": "983514199a2be48f"
  }
 ]

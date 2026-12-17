@@ -124,6 +124,7 @@ reviewedAt: 2026-10-21
 3. 會影響結果的改動：`GAME.version` +1、更新 golden match、重新產生三份報告（skill-dominance / difficulty-curve / playtest）。
 4. 調校紀錄寫進該遊戲的 `gdd/07`：每一版改了什麼、結果數字（喵拳道場 r1 → r3、v4 → v5 的表格可以照抄格式）。
 5. 有真人試玩資料後：用真人命中率校正 `humanBots.mjs` 的參數，再重跑一次。
+6. 每次調校照 [21 §6](21_experience-review.md) 做：一次只動一個旋鈕、同種子同 bot 對照、通過與回退條件在跑之前寫好。
 
 ### 喵拳道場的調校實例
 

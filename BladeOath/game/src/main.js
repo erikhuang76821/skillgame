@@ -7,16 +7,17 @@ import { Application } from 'pixi.js';
 import { gsap } from 'gsap';
 import { Recorder, verify } from './sim/core/index.js';
 import { InputClock, TapQueue } from './sim/core/input.js';
-import { GAME, TICK_MS, SKILLS, FOES, STAGES, SHRINE_X, FLOOR_TOP, VIEW_W, CH_LEAVE, CH_NODE, CH_SLOT, encodeInput, scoreBreakdown } from './sim/sim.js';
+import { GAME, arenaGame, TICK_MS, SKILLS, FOES, STAGES, SHRINE_X, FLOOR_TOP, VIEW_W, CH_LEAVE, CH_NODE, CH_SLOT, encodeInput, scoreBreakdown, playerMove, fdir } from './sim/sim.js';
 import { FEEL } from './fx/feel.js';
 import { shake } from './fx/shake.js';
 import { hurt, flash } from './fx/overlay.js';
 import { Particles } from './fx/particles.js';
 import { WorldView } from './render/world.js';
 import { Controls } from './ui/controls.js';
-import { Hud, Panel, startPanel, shrinePanel, routePanel, endPanel, settingsRow, announce } from './ui/hud.js';
+import { Hud, Panel, startPanel, arenaPanel, arenaEndPanel, shrinePanel, routePanel, endPanel, settingsRow, announce } from './ui/hud.js';
 import { Sfx } from './audio/sfx.js';
 import { PlaytestLog } from './ui/playtestLog.js';
+import { trackFrame } from './ui/frame.js';
 
 // --- GSAP global settings (references/gsap.md §1) ---
 gsap.defaults({ duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
@@ -55,6 +56,7 @@ world.camera.addChild(particles.view);
 
 // --- HUD, controls, panels ---
 const hudEl = document.getElementById('hud');
+trackFrame();                                        // the HUD sits inside the letterboxed game frame (ui/frame.js)
 const hud = new Hud(hudEl);
 const panel = new Panel();
 const sfx = new Sfx();
@@ -134,7 +136,6 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).has('debug')) { 
 }
 
 // --- Juice: driven by sim events, never feeds back into sim ---
-let freeze = 0;
 const at = id => { const f = id >= 0 ? rec.sim.foes[id] : rec.sim.p; return world.toScreen(f.x / 256, FLOOR_TOP + (f.y - f.z) / 256 - 20); };
 function pop(text, pos, color = '#e9e4d8', size = 22) {
   const n = document.createElement('div');
@@ -143,38 +144,49 @@ function pop(text, pos, color = '#e9e4d8', size = 22) {
   fxEl.append(n);
   gsap.to(n, { y: -FEEL.popup.rise, opacity: 0, duration: FEEL.popup.dur, ease: FEEL.popup.ease, onComplete: () => n.remove() });
 }
-const stop = kind => { if (FEEL.enabled) freeze = Math.max(freeze, FEEL.hitStop[kind]); };
 const burst = (id, tint, n) => { const f = id >= 0 ? rec.sim.foes[id] : rec.sim.p; particles.burst(f.x / 256, FLOOR_TOP + (f.y - f.z) / 256 - 10, tint, n); };
 const dirAng = d => (d === undefined ? undefined : d > 0 ? 0 : 128);
 
 function playJuice(ev) {
   switch (ev.type) {
     case 'windup': if (ev.glow === 1) sfx.play('windupGold'); else if (ev.glow === 2) sfx.play('windupRed'); break;
-    case 'swing': if (ev.who === -1) sfx.play('swing', { gain: 0.7 }); break;
-    case 'hitFoe': sfx.play('slash'); shake(shakeEl, ev.force >= 120 ? 'crit' : 'light'); stop(ev.force >= 120 ? 'crit' : 'light'); burst(ev.id, 0xe9e4d8, 8); world.flashRig(ev.id); world.kick(dirAng(ev.dir), FEEL.camera.kick); if (ev.back) pop('背', at(ev.id), '#d8923a', 16); break;
-    case 'parry': sfx.play('parry'); shake(shakeEl, 'crit'); stop('crit'); burst(ev.id, FEEL.colors.parry, 22); pop('卸', at(-1), '#fff3c4', 26); break;
-    case 'block': sfx.play('block'); burst(-1, 0x9aa3a8, 6); pop('擋', at(-1), '#9aa3a8', 15); break;   // A12
+    case 'swing':
+      if (ev.who === -1) {
+        const p = rec.sim.p, m = p.mv >= 0 ? playerMove(p.mv) : null;
+        sfx.play('swing', { gain: 0.7 });
+        if (m && !m.stance) { world.slash(p, m); if (m.lunge >= 30) world.dust(p, -fdir(p.face), FEEL.dust.dodge); }
+      }
+      break;
+    case 'hitFoe':
+      sfx.play('slash', ev.heavy ? { pitch: 0.75, gain: 1.1 } : undefined); shake(shakeEl, ev.heavy ? 'crit' : 'light');
+      burst(ev.id, 0xe9e4d8, ev.heavy ? FEEL.spark.heavy : FEEL.spark.light); world.flashRig(ev.id); world.jolt(ev.id, ev.heavy);
+      world.dust(rec.sim.foes[ev.id], ev.dir, ev.heavy ? FEEL.dust.heavy : FEEL.dust.hit);
+      world.kick(dirAng(ev.dir), FEEL.camera.kick * (ev.heavy ? 2 : 1)); if (ev.back) pop('背', at(ev.id), '#d8923a', 16); break;
+    case 'guardBreak': sfx.play('execute', { pitch: 1.2, gain: 0.8 }); shake(shakeEl, 'crit'); burst(ev.id, FEEL.colors.white, FEEL.spark.guardBreak); pop('破', at(ev.id), '#f3efe4', 26); break;
+    case 'dive': shake(shakeEl, 'boss'); { const p = rec.sim.p; world.crack(p.x / 256, FLOOR_TOP + p.y / 256); particles.burst(p.x / 256, FLOOR_TOP + p.y / 256 - 2, 0x9a8f7a, 24); } break;
+    case 'parry': sfx.play('parry'); shake(shakeEl, 'crit'); world.jolt(ev.id, true); burst(ev.id, FEEL.colors.parry, 22); flash(); world.parryFx(rec.sim.p); world.flashRig(ev.id); pop(rec.sim.p.riposte ? '卸・反擊' : '卸', at(-1), '#fff3c4', 28); break;   // 劍幕's parry does not counter
+    case 'block': sfx.play('block'); burst(-1, 0x9aa3a8, 6); pop('擋・太早', at(-1), '#9aa3a8', 15); break;   // A12: guard was up before the parry window, so no counter
     case 'deflect': sfx.play('deflect'); pop('彈', at(-1), '#9aa3a8'); break;
-    case 'hurt': sfx.play('hurt'); hurt(0.8); shake(shakeEl, 'crit'); burst(-1, FEEL.colors.hurt, 12); world.flashRig(-1); world.kick(dirAng(ev.dir), FEEL.camera.kick); break;
-    case 'clash': sfx.play('parry', { pitch: 0.8 }); shake(shakeEl, 'crit'); stop('crit'); burst(ev.b, 0xfff3c4, 18); pop('拼', at(ev.b), '#fff3c4', 24); break;
-    case 'slam': sfx.play('execute', { pitch: 1.4, gain: 0.7 }); shake(shakeEl, 'boss'); stop('crit'); { const f = ev.who >= 0 ? rec.sim.foes[ev.who] : rec.sim.p; world.crack(f.x / 256, FLOOR_TOP + f.y / 256); } pop('撞壁', at(ev.who), '#d8923a', 20); break;
+    case 'hurt': sfx.play('hurt'); hurt(0.8); shake(shakeEl, 'crit'); world.jolt(-1, false); burst(-1, FEEL.colors.hurt, 12); world.flashRig(-1); world.kick(dirAng(ev.dir), FEEL.camera.kick); break;
+    case 'clash': sfx.play('parry', { pitch: 0.8 }); shake(shakeEl, 'crit'); world.jolt(ev.b, false); burst(ev.b, 0xfff3c4, 18); pop('拼', at(ev.b), '#fff3c4', 24); break;
+    case 'slam': sfx.play('execute', { pitch: 1.4, gain: 0.7 }); shake(shakeEl, 'boss'); { const f = ev.who >= 0 ? rec.sim.foes[ev.who] : rec.sim.p; world.crack(f.x / 256, FLOOR_TOP + f.y / 256); } pop('撞壁', at(ev.who), '#d8923a', 20); break;
     case 'stagger': world.flashRig(ev.who); break;
     case 'launch': sfx.play('hurt', { pitch: 0.7 }); break;
     case 'land': shake(shakeEl, 'light'); burst(-1, 0x9a8f7a, 10); break;
     case 'cancelOpen': if (FEEL.enabled && FEEL.cancelHint) world.flashRig(-1); break;
-    case 'dodge': sfx.play('dodge'); break;
+    case 'dodge': sfx.play('dodge'); world.dust(rec.sim.p, 0, FEEL.dust.dodge); break;
     case 'perfectDodge': {
       sfx.play('perfect'); pop('閃', at(-1), '#9fd6e0', 26);
       const g = world.ghost(); gsap.to(g, { alpha: 0, duration: FEEL.ghost.dur, onComplete: () => g.destroy() });
       break;
     }
-    case 'interrupt': sfx.play('interrupt'); shake(shakeEl, 'crit'); stop('crit'); burst(ev.id, FEEL.colors.gold, 26); pop('斷', at(ev.id), '#e3b34a', 30); break;
+    case 'interrupt': sfx.play('interrupt'); shake(shakeEl, 'crit'); world.jolt(ev.id, true); burst(ev.id, FEEL.colors.gold, 26); pop('斷', at(ev.id), '#e3b34a', 30); break;
     case 'broken':
       sfx.play('broken');
       if (ev.id === -1) { shake(shakeEl, 'boss'); hurt(1); pop('破防', at(-1), '#e0503c'); }
       else pop('破', at(ev.id), '#d8923a', 28);
       break;
-    case 'execute': sfx.play('execute'); shake(shakeEl, 'boss'); stop('boss'); flash(); burst(ev.id, 0xffffff, 40); pop('絕殺', at(ev.id), '#ffffff', 34); break;
+    case 'execute': sfx.play('execute'); shake(shakeEl, 'boss'); world.jolt(ev.id, true); flash(); burst(ev.id, 0xffffff, 40); pop('絕殺', at(ev.id), '#ffffff', 34); break;
     case 'escape': sfx.play('escape'); if (ev.who !== -1) pop('脫', at(ev.who), '#9aa3a8'); break;
     case 'kill': sfx.play('kill'); burst(ev.id, 0x6f6a80, 14); if (ev.xp) pop(`+${ev.xp}`, at(ev.id), '#b9c9a0', 15); break;
     case 'bossRoom': sfx.play('boss'); hud.toast(FOES[rec.sim.foes[ev.id].type].name, '#e0503c'); break;
@@ -195,18 +207,28 @@ function playJuice(ev) {
     case 'chest': sfx.play('pickup'); pop(`鍛材 +${ev.ore}`, at(-1), '#e3b34a', 16); break;
     case 'rest': sfx.play('rest'); break;
     case 'levelUp': sfx.play('levelUp'); break;
+    case 'arenaRound': sfx.play('levelUp'); hud.toast(`對戰：第 ${ev.round + 1} 輪`, '#f0a040'); break;
   }
 }
 
 // --- Match ---
-function start() {
+// Arena (gdd/05 §14): ?arena=0,0,4 opens the picker with those foe types already chosen.
+const arenaCounts = FOES.map(() => 0);
+for (const t of (new URLSearchParams(location.search).get('arena') || '').split(',')) if (FOES[+t] && t !== '') arenaCounts[+t] = Math.min(3, arenaCounts[+t] + 1);
+let game = GAME;
+function title() { mode = 'title'; game = GAME; rec = new Recorder(GAME, SEED); startPanel(panel, SEED, () => start(), prefs, togglePref, openArena); }
+function openArena() { sfx.unlock(); sfx.play('click'); arenaPanel(panel, arenaCounts, types => start(arenaGame(types)), title); }
+
+function start(g = game) {
   sfx.unlock(); sfx.play('click');
-  rec = new Recorder(GAME, SEED);
+  game = g;
+  rec = new Recorder(g, SEED);
   clock = new InputClock(performance.now(), 0, TICK_MS);
   taps = new TapQueue(clock, 8);
   pauses = 0; mode = 'play'; panel.hide();
   world.cam.init = false;
-  hud.toast('往右走；劍塚在身後可以休息', '#f0a040');   // A3: first goal
+  if (rec.sim.arena) hud.toast('對戰：第 1 輪', '#f0a040');
+  else hud.toast('往右走；劍塚在身後可以休息', '#f0a040');   // A3: first goal
 }
 function openShrine() {
   mode = 'choice'; panelAt = performance.now();
@@ -230,20 +252,23 @@ function choose(i) {
 }
 function finish() {
   mode = 'over';
+  if (rec.sim.arena) { arenaEndPanel(panel, rec.sim, () => start(), title); return; }   // practice: no upload
   const up = rec.upload(), v = verify(GAME, up), b = scoreBreakdown(rec.sim);
   playtest.add(up, { ...b, score: GAME.score(rec.sim), bossDown: rec.sim.bossDown, verified: v.valid });
   const pt = playtest.enabled ? { label: `匯出試玩紀錄（${playtest.count} 局）`, note: `試玩者：${playtest.tester}・紀錄只存在這台裝置，按匯出後把檔案交回`, onExport: () => playtest.download() } : null;
-  endPanel(panel, rec.sim, b, v.valid ? `重播驗證 ✓（題目 #${SEED}，${rec.ticks} tick）` : `重播驗證失敗：${v.reason}`, start, pt);
+  endPanel(panel, rec.sim, b, v.valid ? `重播驗證 ✓（題目 #${SEED}，${rec.ticks} tick）` : `重播驗證失敗：${v.reason}`, () => start(), pt);
 }
 function togglePause() {
-  if (mode === 'play' && pauses >= PAUSES) { hud.toast('暫停次數已用完', '#9aa3a8'); return; }   // A11
+  const arena = !!rec.sim.arena;   // practice: pauses are free and the run can be ended from here
+  if (mode === 'play' && !arena && pauses >= PAUSES) { hud.toast('暫停次數已用完', '#9aa3a8'); return; }   // A11
   if (mode === 'play') {
     mode = 'paused'; pauses++; panelAt = performance.now();
     panel.show(c => {
-      c.innerHTML = `<h1>暫停</h1><p>本局還能暫停 ${PAUSES - pauses} 次。暫停時畫面遮住。</p><h2>設定</h2>`;
+      c.innerHTML = arena ? '<h1>暫停</h1><p>對戰模式：暫停不限次數。</p><h2>設定</h2>' : `<h1>暫停</h1><p>本局還能暫停 ${PAUSES - pauses} 次。暫停時畫面遮住。</p><h2>設定</h2>`;
       c.append(settingsRow(prefs, togglePref));
       const b = document.createElement('button'); b.className = 'btn primary'; b.type = 'button'; b.textContent = '繼續（Esc）'; b.onclick = togglePause;
       const row = document.createElement('div'); row.className = 'cta'; row.append(b); c.append(row);
+      if (arena) { const q = document.createElement('button'); q.className = 'btn'; q.type = 'button'; q.textContent = '結束對戰'; q.onclick = () => { panel.el.style.background = ''; finish(); }; row.append(q); }
     });
     panel.el.style.background = '#05070a';
   } else if (mode === 'paused') {
@@ -252,8 +277,8 @@ function togglePause() {
 }
 
 // --- Loop: fixed 60 Hz sim, render at display rate ---
-rec = new Recorder(GAME, SEED);
-startPanel(panel, SEED, start, prefs, togglePref);
+title();
+if (arenaCounts.some(n => n > 0)) arenaPanel(panel, arenaCounts, types => start(arenaGame(types)), title);
 let lastFrame = performance.now();
 app.ticker.add(t => {
   const now = performance.now();
@@ -273,7 +298,7 @@ app.ticker.add(t => {
   lastFrame = now;
   const sim = rec.sim, p = sim.p;
   const dt = t.deltaMS / 1000;
-  world.update(sim, freeze > 0, dt);
+  world.update(sim, false, dt);
   hud.update(sim, GAME.score(sim));
   controls.update(sim, p.slots.map(s => (s >= 0 ? SKILLS[s].name : '')));
   const stc = STAGES[sim.stage].chest;
@@ -288,7 +313,6 @@ app.ticker.add(t => {
     for (const f of sim.foes) if (f.alive && f.on) pts.push(world.toScreen(f.x / 256, FLOOR_TOP + f.y / 256 - 12));
     hud.fadeBars(pts);
   }
-  if (freeze > 0) { freeze -= dt; return; }                 // render-only hit-stop; the sim kept stepping above
   particles.update(dt);
 });
 
