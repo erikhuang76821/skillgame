@@ -34,6 +34,8 @@ reviewedAt: 2026-10-21
 | UI | HTML/CSS 疊在 canvas 上 | — |
 | 建置 | Vite，`assetsInlineLimit: 0`、資產帶 hash | 8.3.7 |
 
+**要上架的遊戲**範圍更窄：只有 PixiJS 與 GSAP 在上架說明裡（`RULE-STORE-PACKAGE`，見 [23](23_store-submission.md)）；表中其他函式庫要先確認平台收不收。
+
 **禁止**：Unity / Cocos / Babylon / Phaser 等整套引擎；`gsap/all`、ScrollTrigger、PixiPlugin；為小功能引大套件。新依賴先估 gzip 大小並寫進 size budget。
 
 實測大小：Pixi + GSAP + 遊戲程式 ≈ 710 KB（gzip 230 KB）；KTX2 transcoder ≈ 0.9 MB；Draco wasm ≈ 280 KB；Meshopt ≈ 32 KB。

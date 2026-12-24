@@ -32,6 +32,7 @@
 
 ## 選型判斷
 
+- **上架限制先看**：要上架的遊戲只能用 `RULE-STORE-PACKAGE` 列出的函式庫；下面提到的 ogl、three、Howler 與 Spine runtime 都不在清單內，要先確認平台收不收並寫覆寫理由。
 - **2D 還是 3D**：Skill game 多數 2D 就夠。真的要 3D 時整個專案改用 ogl（或 three），不要 Pixi 上疊一個 3D canvas——兩個 WebGL context、兩份 runtime、DC 與記憶體都翻倍。
 - **ogl vs three**：ogl 小、API 接近原生 WebGL，自己寫 instancing 與 shader；three 生態完整（GLTFLoader、KTX2Loader、InstancedMesh）但 tree-shake 效果有限。要載 glTF + 壓縮貼圖又不想自己寫 loader → three。
 - **Howler vs 原生**：SFX 盡量用 Web Audio oscillator / noise 合成；只有大量錄音素材、需要 sprite 音檔、iOS 解鎖等雜事想省事時才加 Howler。

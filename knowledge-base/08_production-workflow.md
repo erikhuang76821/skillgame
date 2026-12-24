@@ -24,7 +24,9 @@ reviewedAt: 2026-10-22
 | 7 | 美術 | [06](06_art-pipeline.md)、[07](07_themes-and-liveops.md) | `codex-image`、`pokesurvivor-asset-dev`（`~/.codex/skills/`） | atlas + metadata、`art/manifest.json`（每張圖的 prompt、job、參考圖、採用與否） | 身分一致、真 alpha、validate 通過；`node shared/tools/index-build.mjs` 無錯誤 |
 | 8 | 打擊感 / UI | [05](05_juice-and-feel.md) | `FEEL`、GSAP | juice、DOM HUD、結算 | LOW 模式資訊不丟 |
 | 9 | 包體 / 效能 | [04](04_tech-stack.md) §5–6 | `npm run size`、drawCalls.js、Spector.js | size budget 實測 | ≤ 8 MB、DC ≤ 5 |
+| 9b | 上架包與上架資料 | [23](23_store-submission.md) | `npm run build:zip`、`node shared/tools/store.mjs init／listing <Game>` | `release/<Game>.zip`、`docs/store_listing.md`、`release/store/` | `RULE-STORE-PACKAGE`、`RULE-STORE-LISTING` 通過；離線雙擊能玩完一局 |
 | 10 | 交付自檢 | [04](04_tech-stack.md) §9 | — | — | 清單全勾 |
+| 10b | 玩家文字檢查 | [sepia](../.claude/skills/sepia/VENDORED.md)（repo 內固定版本） | `node shared/tools/copy-pass.mjs list <Game>` → 逐句核對文字與 sim 規則 → `sepia-review` → `sepia-refactor` | `docs/copy_pass.json` | 正式跑 N10 關卡前由 hook 檢查；文字改過就要重做 |
 | 11 | 完整度把關 | `rules.json` 的 `RULE-GAME-*`、`RULE-AF-ADAPTATION` | `npm run audit`（[shared/tools/game-audit.mjs](../shared/tools/game-audit.mjs)）；commit 時由 pre-commit hook 自動跑（`git config core.hooksPath .githooks`） | — | 必要項目全過（含報告版本、規格常數對帳、§10 答案、sim 純度）；警告項有處理或寫明理由 |
 
 ## 2. 常用指令
@@ -64,6 +66,7 @@ codex exec --skip-git-repo-check --sandbox read-only < art/prompts/<asset>.txt
 | 名稱 | 位置 | 用途 | 風險 |
 |---|---|---|---|
 | `lite-skillgame-stack` | repo `.claude/skills/` | 技術規範 + 範本 | — |
+| `sepia`、`sepia-review` 等六個 | repo `.claude/skills/` | 玩家文字去 AI 味（步驟 10b） | 外部專案的複本，不手改；換版照 [VENDORED.md](../.claude/skills/sepia/VENDORED.md) |
 | `gdd-framework` | `~/.claude/skills/` | GDD 結構 | 不在 repo，換機要另裝 |
 | `codex-image` | `~/.claude/skills/` | Codex CLI 生圖 | 同上 |
 | `pokesurvivor-asset-dev` | `~/.codex/skills/` | sprite 契約、`sprite_sheet.py` pack / validate | 不在 repo；`anim_frames.py` 寫死此路徑 |

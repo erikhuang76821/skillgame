@@ -12,10 +12,6 @@
    "sha256": "sha256:1651e23674d018991c6b1c553f8c2477c6d7316e8b64836a1ac1dd948168c216"
   },
   {
-   "path": "CubeCircuit/art/manifest.json",
-   "sha256": "sha256:f25c554cbe289c21eb215fb2134302b4f6c7fc3166b278b822d9ea29d4b6f7a8"
-  },
-  {
    "path": "LanternHold/art/manifest.json",
    "sha256": "sha256:68094969702c5b35c1ebb1d6d0ba866c3d9d3424fc4395e27a3a9fc302cde0f1"
   },
@@ -37,10 +33,9 @@
   }
  ],
  "counts": {
-  "total": 195,
+  "total": 189,
   "byGame": {
    "BladeOath": 25,
-   "CubeCircuit": 6,
    "LanternHold": 41,
    "RicoShard": 12,
    "SkyTalon": 26,
@@ -53,14 +48,14 @@
    "background": 13,
    "fx-sheet": 8,
    "key-art": 12,
-   "procedural": 56,
+   "procedural": 50,
    "reference": 7,
    "sprite-sheet": 77,
    "ui": 17
   },
   "byStatus": {
    "placeholder": 6,
-   "procedural": 55,
+   "procedural": 49,
    "raw-only": 15,
    "rejected-take": 9,
    "shipped": 104,
@@ -1897,256 +1892,6 @@
    "reusable": "沿用 cel_prompts.py 的 PROPS 描述與 cel_build.py 的切件",
    "contentHash": "sha256:dffd1f68b11ab008f5e686b09ce8d386aa6f5f36a7982ce6b7f6a1109ca3455e",
    "game": "BladeOath"
-  },
-  {
-   "id": "cubecircuit.prc.palette",
-   "kind": "procedural",
-   "status": "procedural",
-   "name": "色票：共用深色與淺色、六台卡丁車與零件、路樁警示色、三張地圖的主題色",
-   "type": "色票",
-   "files": {
-    "raw": [],
-    "prompt": [],
-    "shipped": [
-     "CubeCircuit/game/src/assets/palette.js"
-    ]
-   },
-   "recipe": "所有顏色是 0xRRGGBB 整數，直接餵 instancing 的顏色屬性。INK（深靛）取代黑、CREAM（奶油）取代白；HAZARD 橘只給路樁與地面預告；CARS[slot] 同時是小地圖點與後方預警箭頭的顏色；THEMES[地圖編號] 給天空漸層、地面兩階、路面兩階、護欄兩色與場景物件色；UI 是 HTML 層的 CSS 色。mix() 產生車身亮面與暗面",
-   "keywords": [
-    "palette",
-    "色票",
-    "voxel",
-    "賽車",
-    "racing",
-    "theme",
-    "主題",
-    "hazard",
-    "程式繪製",
-    "procedural",
-    "0 圖檔"
-   ],
-   "reusePolicy": "reusable",
-   "contentHash": "sha256:1827a955d909867f08300698b94f48a6fb1e36c74f7235740ec13bf35222d457",
-   "game": "CubeCircuit"
-  },
-  {
-   "id": "cubecircuit.prc.car",
-   "kind": "procedural",
-   "status": "procedural",
-   "name": "voxel 卡丁車（每台最多 26 塊方塊，六種塗裝，安全帽圖案區分）",
-   "type": "物件",
-   "files": {
-    "raw": [],
-    "prompt": [],
-    "shipped": [
-     "CubeCircuit/game/src/assets/voxels.js"
-    ]
-   },
-   "technical": {
-    "cubesPerCar": 26,
-    "footprintFrom": [
-     "CAR_R",
-     "CAR_SPAN"
-    ],
-    "tall": 20,
-    "decals": [
-     "beacon",
-     "stripe",
-     "band",
-     "twin",
-     "block",
-     "cross"
-    ],
-    "decalPlace": "安全帽頂（玩家為車尾安全旗）",
-    "drawCalls": "與其他方塊共用同一個 instancing 批次，Draw Call 不變；6 台 × 26 = 156 個實例（舊版 6 × 20 = 120）"
-   },
-   "recipe": "carCubes(slot, x, y, yaw, { stun, squash })：在 40 × 24 的底稿上排一台卡丁車——低平的鋼色車架、車身色的鼻錐與兩側護板、前後保險桿、四個外露的大輪胎（後輪 5.5 寬比前輪 4 寬）、轉向柱與方向盤、座椅與車身色椅背、坐在中間的駕駛（車身色偏暗的肩膀與雙臂、奶油色安全帽與深藍面罩）、車尾的灰色引擎與排氣管、兩顆尾燈、鼻錐上的奶油號碼牌；沒有車頂與車廂。再依 CAR_LEN = 2 × (CAR_SPAN + CAR_R)、CAR_WID = 2 × CAR_R 縮放：保險桿頂到全長、後輪頂到全寬，俯視外框 = sim 兩個碰撞圓的外接矩形。區分：車身色＋安全帽頂的深藍圖案（stripe、band、twin、block、cross），玩家車另有車尾青色安全旗（beacon）。安全帽一律奶油色，不戴綠色頭飾。熄火時車身與駕駛服換成 STUN。carShadow() 給落影批次一片略大的平面",
-   "keywords": [
-    "car",
-    "kart",
-    "賽車",
-    "小車",
-    "voxel",
-    "方塊",
-    "instancing",
-    "npc",
-    "誠實範圍",
-    "hitbox",
-    "程式繪製",
-    "procedural",
-    "go-kart",
-    "卡丁車",
-    "driver",
-    "駕駛",
-    "helmet",
-    "安全帽",
-    "open wheel"
-   ],
-   "reusePolicy": "reusable",
-   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
-   "game": "CubeCircuit"
-  },
-  {
-   "id": "cubecircuit.prc.bollard",
-   "kind": "procedural",
-   "status": "procedural",
-   "name": "升降路樁（四層橘與深靛、奶油頂蓋）與地面預告標記",
-   "type": "物件",
-   "files": {
-    "raw": [],
-    "prompt": [],
-    "shipped": [
-     "CubeCircuit/game/src/assets/voxels.js"
-    ]
-   },
-   "technical": {
-    "cubesPerBollard": 9,
-    "layers": 4,
-    "footprintFrom": [
-     "BOLLARD_R"
-    ],
-    "tall": 27
-   },
-   "recipe": "bollardCubes(x, y, layers)：每層是兩個邊長 BOLLARD_R × √2 的方塊，其中一個轉 45°，八角星的每個角剛好碰到碰撞圓、不超出；layers 0–4 表示升到第幾層，露出來的最上層固定是橘色（像從地面往上頂），升滿才加頂蓋。bollardMark() 是同一個八角星的平面版，放進落影批次當升起前的地面預告",
-   "keywords": [
-    "bollard",
-    "路樁",
-    "hazard",
-    "障礙",
-    "預警",
-    "telegraph",
-    "voxel",
-    "instancing",
-    "誠實範圍",
-    "程式繪製",
-    "procedural"
-   ],
-   "reusePolicy": "reusable",
-   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
-   "game": "CubeCircuit"
-  },
-  {
-   "id": "cubecircuit.prc.track",
-   "kind": "procedural",
-   "status": "procedural",
-   "name": "護欄、路面、中線虛線、起跑線、地面色塊（由 sim 的地圖資料產生）",
-   "type": "場景",
-   "files": {
-    "raw": [],
-    "prompt": [],
-    "shipped": [
-     "CubeCircuit/game/src/assets/voxels.js"
-    ]
-   },
-   "technical": {
-    "railCubes": {
-     "map1": 706,
-     "map2": 830,
-     "map3": 772
-    },
-    "rail": {
-     "h": 8,
-     "thick": 6,
-     "stripe": 32
-    }
-   },
-   "recipe": "railCubes(map)：每段護欄一個方塊，內側面貼在 sim 的護欄線段上、厚度只往外長；同色且共線的相鄰兩段合成一塊；顏色依沿賽道的距離每 RAIL.stripe 換一次，彎道裡條紋長度不變。roadQuads(map)：左右護欄點連成的四邊形（兩階深色依距離交替）、中線虛線、起跑線兩排方格。groundQuads(map)：賽道外兩階色的大方格。三者都只讀 MAPS[n]，換地圖資料不用改",
-   "keywords": [
-    "track",
-    "賽道",
-    "guardrail",
-    "護欄",
-    "road",
-    "路面",
-    "start line",
-    "起跑線",
-    "ground",
-    "地面",
-    "voxel",
-    "instancing",
-    "程式繪製",
-    "procedural"
-   ],
-   "reusePolicy": "reusable",
-   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
-   "game": "CubeCircuit"
-  },
-  {
-   "id": "cubecircuit.prc.scenery",
-   "kind": "procedural",
-   "status": "procedural",
-   "name": "三張地圖的場景物件：方糖環（方糖堆、圓樹、條紋柱、花）、雙塔彎（瞭望塔、棕櫚、木箱、小屋、旗）、階梯谷（階梯台地、石塊、柱狀植物）",
-   "type": "場景",
-   "files": {
-    "raw": [],
-    "prompt": [],
-    "shipped": [
-     "CubeCircuit/game/src/assets/voxels.js"
-    ]
-   },
-   "technical": {
-    "cubes": {
-     "map1": 558,
-     "map2": 499,
-     "map3": 551
-    },
-    "budgetDefault": 600,
-    "sightFactor": 1.5
-   },
-   "recipe": "sceneryCubes(map, budget)：先在整張圖找離護欄最遠的位置放地標（方糖堆 1、瞭望塔 2、階梯台地 2），大小縮到視線規則允許的程度；再沿賽道兩側各排兩列小物件，種類、大小、距離、朝向由位置序號的整數雜湊決定（不用 Math.random，同一張圖每次相同）。視線規則：物件邊緣離最近的護欄至少 SIGHT × 物件高度，所以不會擋到賽道",
-   "keywords": [
-    "scenery",
-    "場景",
-    "landmark",
-    "地標",
-    "tree",
-    "樹",
-    "tower",
-    "塔",
-    "mesa",
-    "台地",
-    "voxel",
-    "low poly",
-    "instancing",
-    "程式繪製",
-    "procedural",
-    "theme"
-   ],
-   "reusePolicy": "reusable",
-   "contentHash": "sha256:8f2ddd03564d1f24f30b6ffc1e77031ab51b563c91df57ac5d54982b244bce36",
-   "game": "CubeCircuit"
-  },
-  {
-   "id": "cubecircuit.prc.preview",
-   "kind": "procedural",
-   "status": "procedural",
-   "name": "美術預覽：把遊戲用的方塊資料畫成 SVG（斜俯視全圖、遊戲鏡頭 9:16、模型與碰撞圓、色票）",
-   "type": "工具",
-   "files": {
-    "raw": [],
-    "prompt": [],
-    "shipped": [
-     "CubeCircuit/game/src/assets/preview.js",
-     "CubeCircuit/game/src/assets/preview.html",
-     "CubeCircuit/art/tools/preview.mjs",
-     "CubeCircuit/art/tools/check.mjs"
-    ]
-   },
-   "reusePolicy": "reusable",
-   "recipe": "preview.js：畫家演算法的小型繪圖器，吃和遊戲相同的方塊資料，面的可見性用螢幕上的繞向判斷、明暗用和方塊 shader 相同的光向；chase() 用 render/cameraConfig.js 的鏡頭數字重現遊戲視角。art/tools/preview.mjs 把全部畫面寫成一個不需要伺服器的 HTML；art/tools/check.mjs 檢查車與路樁的外形等於 sim 的碰撞範圍、場景符合視線規則。不進遊戲包",
-   "keywords": [
-    "preview",
-    "預覽",
-    "svg",
-    "審查",
-    "review",
-    "voxel",
-    "painter",
-    "工具",
-    "tool"
-   ],
-   "contentHash": "sha256:67ba412a28f18b829473fb30939ea81192a4df620fee537d31011119038b44ec",
-   "game": "CubeCircuit"
   },
   {
    "id": "lanternhold.chr.worker",

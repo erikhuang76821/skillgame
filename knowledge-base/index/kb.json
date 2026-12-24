@@ -3,35 +3,35 @@
  "schemaVersion": 1,
  "about": "產生物，禁止手改。來源：knowledge-base/ 各頁的 front-matter 與 <!-- card: … --> 標記，詞彙 shared/index/facets.json；重建：node shared/tools/index-build.mjs。",
  "counts": {
-  "pages": 22,
-  "cards": 157,
-  "unindexed": 27,
+  "pages": 24,
+  "cards": 166,
+  "unindexed": 28,
   "byKind": {
    "gap": 4,
    "lesson": 16,
-   "method": 77,
-   "principle": 14,
+   "method": 79,
+   "principle": 15,
    "recipe": 9,
-   "research": 37
+   "research": 43
   },
   "byTopic": {
-   "art": 33,
+   "art": 39,
    "audio": 11,
-   "budget": 10,
-   "design": 27,
+   "budget": 12,
+   "design": 28,
    "difficulty": 11,
    "fairness": 20,
    "input": 8,
    "juice": 16,
    "legal": 10,
    "liveops": 2,
-   "market": 18,
+   "market": 19,
    "monetization": 1,
-   "process": 21,
+   "process": 25,
    "review": 10,
    "scoring": 4,
-   "tech": 21,
-   "theme": 4,
+   "tech": 23,
+   "theme": 5,
    "ux": 10
   }
  },
@@ -424,6 +424,42 @@
    "reviewedAt": "2026-12-02",
    "cards": 8,
    "skipped": 1
+  },
+  {
+   "id": "KB-agent-sprite-forge",
+   "path": "knowledge-base/22_agent-sprite-forge.md",
+   "title": "22 外部工具：Agent Sprite Forge（AI 生圖／影片 → 遊戲 sprite 的 skill 組）",
+   "kind": "research",
+   "facets": {
+    "topic": [
+     "art"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "cards": 6,
+   "skipped": 0
+  },
+  {
+   "id": "KB-store-submission",
+   "path": "knowledge-base/23_store-submission.md",
+   "title": "23 上架規範：什麼能上架、怎麼打包、要準備哪些資料",
+   "kind": "principle",
+   "facets": {
+    "topic": [
+     "process"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "cards": 3,
+   "skipped": 0
   },
   {
    "id": "KB-af-gate-lane-shooter",
@@ -977,7 +1013,7 @@
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
    "line": 24,
-   "end": 39,
+   "end": 41,
    "heading": [
     "2. 技術棧白名單（版本鎖確切值，不加 `^`）"
    ],
@@ -995,15 +1031,15 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "tokens": 259,
-   "hash": "sha256:fc4f88f8e279cdfe"
+   "tokens": 318,
+   "hash": "sha256:ef87c5506f6eb19c"
   },
   {
    "id": "KB-tech-stack.layering",
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
-   "line": 41,
-   "end": 60,
+   "line": 43,
+   "end": 62,
    "heading": [
     "3. 分層與迴圈契約"
    ],
@@ -1028,8 +1064,8 @@
    "id": "KB-tech-stack.determinism",
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
-   "line": 62,
-   "end": 79,
+   "line": 64,
+   "end": 81,
    "heading": [
     "4. 確定性規則（跨引擎重播一致）"
    ],
@@ -1057,8 +1093,8 @@
    "id": "KB-tech-stack.drawcalls",
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
-   "line": 81,
-   "end": 99,
+   "line": 83,
+   "end": 101,
    "heading": [
     "5. Draw Call 與資源管線"
    ],
@@ -1086,8 +1122,8 @@
    "id": "KB-tech-stack.bundle-budget",
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
-   "line": 101,
-   "end": 115,
+   "line": 103,
+   "end": 117,
    "heading": [
     "6. 包體預算範本（≤ 8 MB）"
    ],
@@ -1114,8 +1150,8 @@
    "id": "KB-tech-stack.portrait-rwd",
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
-   "line": 117,
-   "end": 129,
+   "line": 119,
+   "end": 131,
    "heading": [
     "7. 手機直版 RWD 規格（SwarmDuel 實作，可沿用）"
    ],
@@ -1140,8 +1176,8 @@
    "id": "KB-tech-stack.template",
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
-   "line": 131,
-   "end": 138,
+   "line": 133,
+   "end": 140,
    "heading": [
     "8. 範本與起手"
    ],
@@ -1166,8 +1202,8 @@
    "id": "KB-tech-stack.delivery-check",
    "page": "KB-tech-stack",
    "path": "knowledge-base/04_tech-stack.md",
-   "line": 140,
-   "end": 150,
+   "line": 142,
+   "end": 152,
    "heading": [
     "9. 交付前自檢"
    ],
@@ -1385,7 +1421,7 @@
    "page": "KB-art-pipeline",
    "path": "knowledge-base/06_art-pipeline.md",
    "line": 40,
-   "end": 49,
+   "end": 51,
    "heading": [
     "3. 踩過的坑"
    ],
@@ -1400,15 +1436,15 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-21",
-   "tokens": 167,
-   "hash": "sha256:67b6cfba07922c7e"
+   "tokens": 229,
+   "hash": "sha256:8c4f0630b84f58e1"
   },
   {
    "id": "KB-art-pipeline.other-assets",
    "page": "KB-art-pipeline",
    "path": "knowledge-base/06_art-pipeline.md",
-   "line": 51,
-   "end": 59,
+   "line": 53,
+   "end": 61,
    "heading": [
     "4. 其他資產"
    ],
@@ -1430,8 +1466,8 @@
    "id": "KB-art-pipeline.licensing",
    "page": "KB-art-pipeline",
    "path": "knowledge-base/06_art-pipeline.md",
-   "line": 61,
-   "end": 66,
+   "line": 63,
+   "end": 68,
    "heading": [
     "5. 授權"
    ],
@@ -1454,8 +1490,8 @@
    "id": "KB-art-pipeline.stock-pixabay",
    "page": "KB-art-pipeline",
    "path": "knowledge-base/06_art-pipeline.md",
-   "line": 68,
-   "end": 103,
+   "line": 70,
+   "end": 105,
    "heading": [
     "6. 外部圖庫備案：Pixabay"
    ],
@@ -1478,8 +1514,8 @@
    "id": "KB-art-pipeline.procedural-bake",
    "page": "KB-art-pipeline",
    "path": "knowledge-base/06_art-pipeline.md",
-   "line": 105,
-   "end": 119,
+   "line": 107,
+   "end": 121,
    "heading": [
     "7. 全程式繪製：開機時畫進貼圖（0 張圖檔）"
    ],
@@ -1602,7 +1638,7 @@
    "page": "KB-production-workflow",
    "path": "knowledge-base/08_production-workflow.md",
    "line": 12,
-   "end": 28,
+   "end": 30,
    "heading": [
     "1. 流程總覽"
    ],
@@ -1617,15 +1653,15 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-22",
-   "tokens": 875,
-   "hash": "sha256:4fd72b75df022c36"
+   "tokens": 1043,
+   "hash": "sha256:6fb348de3bf8519e"
   },
   {
    "id": "KB-production-workflow.commands",
    "page": "KB-production-workflow",
    "path": "knowledge-base/08_production-workflow.md",
-   "line": 30,
-   "end": 59,
+   "line": 32,
+   "end": 61,
    "heading": [
     "2. 常用指令"
    ],
@@ -1647,8 +1683,8 @@
    "id": "KB-production-workflow.tool-locations",
    "page": "KB-production-workflow",
    "path": "knowledge-base/08_production-workflow.md",
-   "line": 61,
-   "end": 76,
+   "line": 63,
+   "end": 79,
    "heading": [
     "3. Skill / 工具所在位置"
    ],
@@ -1663,15 +1699,15 @@
    },
    "rules": [],
    "reviewedAt": "2026-10-22",
-   "tokens": 610,
-   "hash": "sha256:491ac9eb1eba9be1"
+   "tokens": 668,
+   "hash": "sha256:139c191133bc8933"
   },
   {
    "id": "KB-production-workflow.bootstrap-prompt",
    "page": "KB-production-workflow",
    "path": "knowledge-base/08_production-workflow.md",
-   "line": 78,
-   "end": 81,
+   "line": 81,
+   "end": 84,
    "heading": [
     "4. 給其他 AI 的啟動提示詞"
    ],
@@ -1693,8 +1729,8 @@
    "id": "KB-production-workflow.ai-play-boundary",
    "page": "KB-production-workflow",
    "path": "knowledge-base/08_production-workflow.md",
-   "line": 83,
-   "end": 93,
+   "line": 86,
+   "end": 96,
    "heading": [
     "5. AI 代玩能當什麼證據"
    ],
@@ -1717,8 +1753,8 @@
    "id": "KB-production-workflow.waived-playtest-record",
    "page": "KB-production-workflow",
    "path": "knowledge-base/08_production-workflow.md",
-   "line": 95,
-   "end": 108,
+   "line": 98,
+   "end": 111,
    "heading": [
     "6. 略過真人試玩時，紀錄要寫什麼"
    ],
@@ -4027,6 +4063,227 @@
    "hash": "sha256:8c64553fd283e41c"
   },
   {
+   "id": "KB-agent-sprite-forge.overview",
+   "page": "KB-agent-sprite-forge",
+   "path": "knowledge-base/22_agent-sprite-forge.md",
+   "line": 13,
+   "end": 26,
+   "heading": [
+    "1. 它是什麼"
+   ],
+   "kind": "research",
+   "facets": {
+    "topic": [
+     "art",
+     "process"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "tokens": 331,
+   "hash": "sha256:8b966fe1bc6919bd"
+  },
+  {
+   "id": "KB-agent-sprite-forge.pixel-ruler",
+   "page": "KB-agent-sprite-forge",
+   "path": "knowledge-base/22_agent-sprite-forge.md",
+   "line": 28,
+   "end": 40,
+   "heading": [
+    "2. 像素角色：尺規重畫，再讀回格線"
+   ],
+   "kind": "research",
+   "facets": {
+    "topic": [
+     "art"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "tokens": 481,
+   "hash": "sha256:ce5fe8497f6a36cb"
+  },
+  {
+   "id": "KB-agent-sprite-forge.video-motion",
+   "page": "KB-agent-sprite-forge",
+   "path": "knowledge-base/22_agent-sprite-forge.md",
+   "line": 42,
+   "end": 49,
+   "heading": [
+    "3. 動作：一張原畫，每個動作一支影片"
+   ],
+   "kind": "research",
+   "facets": {
+    "topic": [
+     "art"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "tokens": 316,
+   "hash": "sha256:1c9b12e5d0610aa4"
+  },
+  {
+   "id": "KB-agent-sprite-forge.own-look",
+   "page": "KB-agent-sprite-forge",
+   "path": "knowledge-base/22_agent-sprite-forge.md",
+   "line": 51,
+   "end": 62,
+   "heading": [
+    "4. 先定畫風：抽籤，不要用第一個想法"
+   ],
+   "kind": "research",
+   "facets": {
+    "topic": [
+     "art",
+     "theme"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "tokens": 310,
+   "hash": "sha256:fa941d665f4ee180"
+  },
+  {
+   "id": "KB-agent-sprite-forge.limits",
+   "page": "KB-agent-sprite-forge",
+   "path": "knowledge-base/22_agent-sprite-forge.md",
+   "line": 64,
+   "end": 76,
+   "heading": [
+    "5. 用在本 repo 的限制"
+   ],
+   "kind": "research",
+   "facets": {
+    "topic": [
+     "art",
+     "budget",
+     "tech"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "tokens": 406,
+   "hash": "sha256:2b2489c03a465414"
+  },
+  {
+   "id": "KB-agent-sprite-forge.adoption",
+   "page": "KB-agent-sprite-forge",
+   "path": "knowledge-base/22_agent-sprite-forge.md",
+   "line": 78,
+   "end": 92,
+   "heading": [
+    "6. 採用方式與待驗證"
+   ],
+   "kind": "research",
+   "facets": {
+    "topic": [
+     "art",
+     "process"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [],
+   "reviewedAt": "2026-12-24",
+   "tokens": 273,
+   "hash": "sha256:721e9588a8002e87"
+  },
+  {
+   "id": "KB-store-submission.format",
+   "page": "KB-store-submission",
+   "path": "knowledge-base/23_store-submission.md",
+   "line": 13,
+   "end": 27,
+   "heading": [
+    "1. 題目與玩法要先符合的條件"
+   ],
+   "kind": "principle",
+   "facets": {
+    "topic": [
+     "market",
+     "design",
+     "process"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [
+    "RULE-STORE-FORMAT"
+   ],
+   "reviewedAt": "2026-12-24",
+   "tokens": 350,
+   "hash": "sha256:ef712360ac5eb55c"
+  },
+  {
+   "id": "KB-store-submission.package",
+   "page": "KB-store-submission",
+   "path": "knowledge-base/23_store-submission.md",
+   "line": 29,
+   "end": 36,
+   "heading": [
+    "2. 打包：一個 zip，裡面只有一個 index.html"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "tech",
+     "budget"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [
+    "RULE-STORE-PACKAGE"
+   ],
+   "reviewedAt": "2026-12-24",
+   "tokens": 244,
+   "hash": "sha256:c3bff53b050ed4e3"
+  },
+  {
+   "id": "KB-store-submission.listing",
+   "page": "KB-store-submission",
+   "path": "knowledge-base/23_store-submission.md",
+   "line": 38,
+   "end": 54,
+   "heading": [
+    "3. 上架資料"
+   ],
+   "kind": "method",
+   "facets": {
+    "topic": [
+     "process"
+    ],
+    "genre": [
+     "*"
+    ]
+   },
+   "rules": [
+    "RULE-STORE-LISTING"
+   ],
+   "reviewedAt": "2026-12-24",
+   "tokens": 354,
+   "hash": "sha256:9adc315c081cd6f7"
+  },
+  {
    "id": "KB-af-gate-lane-shooter.pitch",
    "page": "KB-af-gate-lane-shooter",
    "path": "knowledge-base/ad-funnel/af-gate-lane-shooter.md",
@@ -4394,6 +4651,7 @@
   "knowledge-base/decisions/2026-11-11-generality-backlog.md",
   "knowledge-base/decisions/2026-11-11-paper-pilot-pool-word.md",
   "knowledge-base/decisions/2026-11-11-paper-pilot-solitaire.md",
-  "knowledge-base/decisions/2026-11-11-skill-evidence.md"
+  "knowledge-base/decisions/2026-11-11-skill-evidence.md",
+  "knowledge-base/decisions/2026-12-04-loop-dispatch.md"
  ]
 }

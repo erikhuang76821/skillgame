@@ -2,7 +2,7 @@
 
 > 產生物，禁止手改：`node shared/tools/index-build.mjs`。規則來源 [rules.json](rules.json)，資產來源各款 `art/manifest.json` 與 `shared/recipes/`，知識卡來源各頁 front-matter，測試卡來源 `shared/tests/registry.json`；機器可讀版 [assets.json](assets.json)、[kb.json](kb.json)、[tests.json](tests.json)。
 
-## 規則（35 條）
+## 規則（38 條）
 
 | 規則 | 等級 | 把關 | 測試卡 | 為什麼 | 怎麼做 |
 |---|---|---|---|---|---|
@@ -37,12 +37,15 @@
 | `RULE-REPORT-FRESH` | must | 程式 | `TEST-AUDIT` | [16_difficulty-curve.md](../../knowledge-base/16_difficulty-curve.md) | [dominance.mjs](../../.claude/skills/lite-skillgame-stack/templates/tools/lib/dominance.mjs) |
 | `RULE-SPEC-CONSTANTS` | must | 程式 | `TEST-AUDIT` | [game-spec-template.md](../../.claude/skills/lite-skillgame-stack/references/game-spec-template.md) | [08_production-workflow.md](../../knowledge-base/08_production-workflow.md) |
 | `RULE-SPEC-FAIRNESS` | must | 程式 | `TEST-AUDIT` | [01_skill-integrity.md](../../knowledge-base/01_skill-integrity.md) | [game-spec-template.md](../../.claude/skills/lite-skillgame-stack/references/game-spec-template.md) |
+| `RULE-STORE-FORMAT` | must | 人工審查 | `TEST-STORE-FORMAT-REVIEW` | [23_store-submission.md](../../knowledge-base/23_store-submission.md) | [23_store-submission.md](../../knowledge-base/23_store-submission.md) |
+| `RULE-STORE-PACKAGE` | must | 程式 | `TEST-STORE-PACKAGE` | [23_store-submission.md](../../knowledge-base/23_store-submission.md) | [23_store-submission.md](../../knowledge-base/23_store-submission.md) |
+| `RULE-STORE-LISTING` | must | 程式 | `TEST-STORE-LISTING` | [23_store-submission.md](../../knowledge-base/23_store-submission.md) | [23_store-submission.md](../../knowledge-base/23_store-submission.md) |
 | `RULE-KB-CITED` | should | 程式 | `TEST-AUDIT` | [README.md](../../knowledge-base/README.md) | [bootstrap.md](../../.claude/skills/lite-skillgame-stack/references/bootstrap.md) |
 | `RULE-ASSET-REGISTER` | should | 程式 | `TEST-AUDIT` | [2026-10-21-kb-asset-architecture.md](../../knowledge-base/decisions/2026-10-21-kb-asset-architecture.md) | [10_asset-library.md](../../knowledge-base/10_asset-library.md) |
 | `RULE-KB-CARDS` | must | 程式 | `TEST-INDEX` | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) |
 | `RULE-KB-CARD-SIZE` | should | 程式 | `TEST-INDEX` | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) | [2026-11-10-libraries-and-loop.md](../../knowledge-base/decisions/2026-11-10-libraries-and-loop.md) |
 
-## 知識卡（157 張，22 頁；未分卡 27 頁）
+## 知識卡（166 張，24 頁；未分卡 28 頁）
 
 | 頁 | id | kind | topic | 卡片 | 略過 |
 |---|---|---|---|---|---|
@@ -67,11 +70,13 @@
 | [19_vfx-spec-templates.md](../../knowledge-base/19_vfx-spec-templates.md) | `KB-vfx-spec` | method | art | 6 | 0 |
 | [20_pixel-composer-gallery.md](../../knowledge-base/20_pixel-composer-gallery.md) | `KB-pixel-composer-gallery` | research | juice, art | 4 | 0 |
 | [21_experience-review.md](../../knowledge-base/21_experience-review.md) | `KB-experience-review` | method | process, review | 8 | 1 |
+| [22_agent-sprite-forge.md](../../knowledge-base/22_agent-sprite-forge.md) | `KB-agent-sprite-forge` | research | art | 6 | 0 |
+| [23_store-submission.md](../../knowledge-base/23_store-submission.md) | `KB-store-submission` | principle | process | 3 | 0 |
 | [af-gate-lane-shooter.md](../../knowledge-base/ad-funnel/af-gate-lane-shooter.md) | `KB-af-gate-lane-shooter` | research | design, market | 11 | 0 |
 
-## 資產（188 筆）
+## 資產（189 筆）
 
-依遊戲：BladeOath 24、LanternHold 41、RicoShard 12、SkyTalon 26、SwarmDuel 63、TwinStrike 17、shared 5　依狀態：placeholder 6、procedural 49、raw-only 15、rejected-take 9、shipped 103、template 6
+依遊戲：BladeOath 25、LanternHold 41、RicoShard 12、SkyTalon 26、SwarmDuel 63、TwinStrike 17、shared 5　依狀態：placeholder 6、procedural 49、raw-only 15、rejected-take 9、shipped 104、template 6
 
 ### BladeOath
 
@@ -94,12 +99,13 @@
 | `bladeoath.cel.mother` | sprite-sheet | shipped | 蠱母（精英）：賽璐璐 12 姿勢（待機、走路 4 格、起手、出招、格擋、閃避、受擊、跳、倒地） | [actors.png](../../BladeOath/game/src/assets/cel/actors.png) | reusable |
 | `bladeoath.cel.general` | sprite-sheet | shipped | 屍傀將（中頭目）：賽璐璐 12 姿勢（待機、走路 4 格、起手、出招、格擋、閃避、受擊、跳、倒地） | [actors.png](../../BladeOath/game/src/assets/cel/actors.png) | reusable |
 | `bladeoath.cel.fallen` | sprite-sheet | shipped | 墮仙（終頭目）：賽璐璐 12 姿勢（待機、走路 4 格、起手、出招、格擋、閃避、受擊、跳、倒地） | [actors.png](../../BladeOath/game/src/assets/cel/actors.png) | reusable |
-| `bladeoath.cel.scene.gate` | background | shipped | 山門：賽璐璐遠景＋近景地面帶（橫向卷軸） | [far_gate.png](../../BladeOath/game/src/assets/cel/far_gate.png) | reusable |
-| `bladeoath.cel.scene.forest` | background | shipped | 蠱林：賽璐璐遠景＋近景地面帶（橫向卷軸） | [far_forest.png](../../BladeOath/game/src/assets/cel/far_forest.png) | reusable |
-| `bladeoath.cel.scene.well` | background | shipped | 枯井：賽璐璐遠景＋近景地面帶（橫向卷軸） | [far_well.png](../../BladeOath/game/src/assets/cel/far_well.png) | reusable |
-| `bladeoath.cel.scene.hall` | background | shipped | 屍傀將殿：賽璐璐遠景＋近景地面帶（橫向卷軸） | [far_hall.png](../../BladeOath/game/src/assets/cel/far_hall.png) | reusable |
-| `bladeoath.cel.scene.cloister` | background | shipped | 殿後迴廊：賽璐璐遠景＋近景地面帶（橫向卷軸） | [far_cloister.png](../../BladeOath/game/src/assets/cel/far_cloister.png) | reusable |
-| `bladeoath.cel.scene.terrace` | background | shipped | 墮仙台：賽璐璐遠景＋近景地面帶（橫向卷軸） | [far_terrace.png](../../BladeOath/game/src/assets/cel/far_terrace.png) | reusable |
+| `bladeoath.cel.player.attacks` | sprite-sheet | shipped | 玩家・劍客：v7 招式幀（三段普攻、衝刺兩段、跳斬兩段、反擊、挑雲、破岳、墜星、各招式） | [actors.png](../../BladeOath/game/src/assets/cel/actors.png) | game-only |
+| `bladeoath.cel.scene.gate` | background | shipped | 山門：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開） | [far_gate.png](../../BladeOath/game/src/assets/cel/far_gate.png) | reusable |
+| `bladeoath.cel.scene.forest` | background | shipped | 蠱林：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開） | [far_forest.png](../../BladeOath/game/src/assets/cel/far_forest.png) | reusable |
+| `bladeoath.cel.scene.well` | background | shipped | 枯井：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開） | [far_well.png](../../BladeOath/game/src/assets/cel/far_well.png) | reusable |
+| `bladeoath.cel.scene.hall` | background | shipped | 屍傀將殿：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開） | [far_hall.png](../../BladeOath/game/src/assets/cel/far_hall.png) | reusable |
+| `bladeoath.cel.scene.cloister` | background | shipped | 殿後迴廊：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開） | [far_cloister.png](../../BladeOath/game/src/assets/cel/far_cloister.png) | reusable |
+| `bladeoath.cel.scene.terrace` | background | shipped | 墮仙台：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開） | [far_terrace.png](../../BladeOath/game/src/assets/cel/far_terrace.png) | reusable |
 | `bladeoath.cel.props` | sprite-sheet | shipped | 賽璐璐道具：酒罈、木箱、石燈、斷碑、肉包、丹藥、鍛材、劍塚、寶箱（關／開） | [props.png](../../BladeOath/game/src/assets/cel/props.png) | reusable |
 
 ### LanternHold

@@ -102,6 +102,7 @@ description: 輕量化 HTML5 單機 Skill Game 技術規範（包體 5～10 MB�
 ## 7. 交付前自檢
 
 - [ ] `npm run build && npm run size` 通過預算
+- [ ] `npm run build:zip` 通過（`RULE-STORE-PACKAGE`），解壓後斷網雙擊 `index.html` 能玩完一局；上架文字與圖片通過 `RULE-STORE-LISTING`（knowledge-base/23）
 - [ ] 開發計數器顯示基礎畫面 DC ≤ 5（2D）/ ≤ 9（3D），特效全開時寫明峰值
 - [ ] `sim/` 內 grep 不到 `gsap|pixi|document|Math.random|Date`
 - [ ] `npm test` 全過（core + determinism，含 golden match 與調校題目上的技巧證據）

@@ -3,8 +3,14 @@
 //
 //   node shared/tools/loop.mjs status <Game> [--json]          where the game stands (rebuilt from docs/loop/ every time)
 //   node shared/tools/loop.mjs next   <Game> [--node <id>]     the node to work on, its iteration and its context pack
-//   node shared/tools/loop.mjs gate   <Game> [--node <id>] [--dry]   run the node's gate, record the event, route
-//   node shared/tools/loop.mjs log    <Game> --node <id> (--approve <who> [--waive] | --rollback <node> | --note <text>)
+//   node shared/tools/loop.mjs gate   <Game> [--node <id>] [--dry [--no-record]]   run the node's gate, record the event, route
+//   node shared/tools/loop.mjs log    <Game> --node <id> (--approve <who> [--waive] | --rollback <node> | --request <who> --note <why> | --note <text>)
+//
+// Records kept to measure the loop itself (shared/experiments/2026-12-04-loop-mining); none changes a node's status:
+//   gate events carry inputParts ({ upstream node: its outputHash, requires }) and outputParts ({ produced path: hash });
+//   `gate --dry` that does not pass leaves a "dry" event (the attempts a recorded gate never shows);
+//   `gate` needs --changes when the node's output differs from its last recorded gate;
+//   `log --request <who> --note <why>` records a change a person asked for outside any gate.
 //
 // Source of truth (§8 item 3): <Game>/docs/loop/<date>-<node>-<n>.md, one event per file, append-only, in git. The
 // front-matter is `key: <JSON>` per line (valid YAML). <Game>/loop/state.json is a cache rewritten on every command and
@@ -35,6 +41,35 @@ const readJson = p => JSON.parse(readFileSync(p, 'utf8'));
 const idMatch = (id, pats) => pats.some(p => (p.endsWith('*') ? id.startsWith(p.slice(0, -1)) : id === p));
 
 export const loadNodes = root => readJson(join(root, NODES_FILE));
+
+export const POLICY_FILE = 'shared/loop/dispatch.json';
+export const GAME_LOOP_CONFIG = 'config/loop.json';
+/**
+ * Whose approval a passed gate waits for. { mode, blocking }: blocking null = every checkpoint and review rule waits
+ * for a person (mode "all"); otherwise only the listed nodes do, and what the other nodes would have asked is
+ * recorded on the gate event as `deferred` (review by the platform side, not by the game's author) without holding
+ * the loop — until a `clearBefore` node (release): its gate is blocked while any other node's deferred items are
+ * unsigned, and its own checkpoint waits for a person. Mode: <Game>/config/loop.json `approvals`, else dispatch.json `approvals.default`, else "all".
+ */
+export function approvalPolicy(root, game) {
+  const file = join(root, POLICY_FILE), mine = join(root, game, GAME_LOOP_CONFIG);
+  const cfg = existsSync(file) ? readJson(file).approvals ?? {} : {};
+  const mode = (existsSync(mine) ? readJson(mine).approvals : null) ?? cfg.default ?? 'all';
+  if (mode === 'all') return { mode, blocking: null };
+  const m = cfg.modes?.[mode];
+  if (!Array.isArray(m?.blocking)) throw new Error(`核准模式「${mode}」不在 ${POLICY_FILE} 的 approvals.modes`);
+  return { mode, blocking: m.blocking, humanNodes: m.humanNodes ?? [], clearBefore: m.clearBefore ?? [] };
+}
+
+/** Deferred reviews nobody has signed off yet: passed nodes whose latest gate deferred something and has no later approval. Pure. */
+export function outstandingDeferred(events, statusNodes) {
+  return Object.entries(statusNodes).flatMap(([id, s]) => {
+    const last = events.find(e => e.eventId === s.last);
+    if (s.status !== 'passed' || !last?.deferred?.length) return [];
+    const signed = events.some(e => e.type === 'approval' && e.node === id && e.at >= last.at && e.outputHash === last.outputHash && e.inputHash === last.inputHash);
+    return signed ? [] : [{ node: id, items: last.deferred }];
+  });
+}
 
 /** <Game>/game.profile.json as written, or {} when it is missing or unreadable (validation is context.mjs's job). */
 export function readProfile(root, game) {
@@ -131,8 +166,29 @@ export function nodeHashes(root, game, nodes, node, profile = readProfile(root, 
 }
 
 // ---------- events ----------
-const FIELDS = ['schema', 'eventId', 'parent', 'type', 'node', 'iteration', 'inputHash', 'outputHash', 'result', 'needsApproval',
-  'rules', 'tests', 'route', 'rollback', 'approval', 'at'];
+const FIELDS = ['schema', 'eventId', 'parent', 'type', 'node', 'iteration', 'inputHash', 'outputHash', 'inputParts', 'outputParts', 'result', 'needsApproval', 'deferred',
+  'rules', 'tests', 'route', 'rollback', 'approval', 'request', 'at'];
+
+/**
+ * What the two hashes are made of, at the granularity the node graph declares: each upstream node's outputHash (from
+ * the status already computed) plus `requires`, and one hash per produced path. Lets a replay tell which upstream
+ * change re-opened a node.
+ */
+export function hashParts(root, game, node, upstreamIds, statusNodes, profile = readProfile(root, game)) {
+  const base = join(root, game), req = list(node.requires);
+  return {
+    inputParts: { ...Object.fromEntries([...upstreamIds].sort().map(id => [id, statusNodes[id]?.outputHash ?? null])), ...(req.length ? { requires: hashPaths(base, req) } : {}) },
+    outputParts: Object.fromEntries(nodeProduces(node, profile).map(p => [p, hashPaths(base, [p])])),
+  };
+}
+
+/**
+ * Must this gate say what changed? Yes when it is a recorded gate of a node that produces something and the output is
+ * not the one its last recorded gate saw (first gate included). Re-verifying unchanged output needs nothing.
+ */
+export function changesRequired({ dry, produces, lastGate, outputHash }) {
+  return !dry && produces.length > 0 && lastGate?.outputHash !== outputHash;
+}
 export function formatEvent(ev, body = '') {
   const keys = [...FIELDS.filter(k => k in ev), ...Object.keys(ev).filter(k => !FIELDS.includes(k))];
   return `---\n${keys.map(k => `${k}: ${JSON.stringify(ev[k])}`).join('\n')}\n---\n${body}`;
@@ -298,14 +354,25 @@ export async function runGate(root, game, node, opts = {}) {
 
   const mustRules = rules.filter(r => r.level === 'must');
   const extraFail = tests.some(t => extra.some(e => e.id === t.id) && t.status === 'fail');
-  const extraBlocked = tests.some(t => list(node.gate?.tests).includes(t.id) && ['blocked', 'not-run'].includes(t.status));
+  // Outside the nodes a person gates, a node test only a person can supply (human play data) is deferred, not blocking.
+  const policy = opts.policy ?? approvalPolicy(root, game), mustClear = Boolean(policy.blocking) && (policy.clearBefore ?? []).includes(node.id);
+  const userGate = !policy.blocking || policy.blocking.includes(node.id) || mustClear;
+  // Release: everything the earlier gates deferred has to be signed off first.
+  const uncleared = !mustClear ? [] : opts.outstanding ?? outstandingDeferred(readEvents(root, game), gameStatus(root, game).nodes).filter(x => x.node !== node.id);
+  const humanLater = userGate ? [] : tests.filter(t => list(node.gate?.tests).includes(t.id) && t.cost === 'human' && t.status === 'blocked');
+  const extraBlocked = tests.some(t => list(node.gate?.tests).includes(t.id) && ['blocked', 'not-run'].includes(t.status) && !humanLater.includes(t));
   // Context errors (invalid profile, floor cards over the budget, stale index) and pending must rules mean the gate
   // cannot be trusted: blocked, whatever the tests said.
-  const result = missing.length || errors.length || mustRules.some(r => r.result === 'pending') ? 'blocked'
+  // A node whose output only a person can supply (human play data) does not hold the loop outside the gated nodes.
+  const dataLater = !userGate && (policy.humanNodes ?? []).includes(node.id) ? missing : [];
+  const result = missing.length > dataLater.length || errors.length || uncleared.length || mustRules.some(r => r.result === 'pending') ? 'blocked'
     : mustRules.some(r => r.result === 'fail') || extraFail ? 'fail'
       : mustRules.some(r => r.result === 'not-run') || extraBlocked ? 'blocked' : 'pass';
-  const needsApproval = Boolean(node.checkpoint) || rules.some(r => r.result === 'review');
-  return { result, needsApproval, rules, tests, missing, errors };
+  const asks = [...(node.checkpoint ? [{ kind: 'checkpoint', id: node.id, detail: node.checkpoint }] : []),
+    ...rules.filter(r => r.result === 'review').map(r => ({ kind: 'review', id: r.id, detail: r.detail })),
+    ...humanLater.map(t => ({ kind: 'human-test', id: t.id, detail: t.detail })),
+    ...(dataLater.length ? [{ kind: 'human-data', id: node.id, detail: `缺 ${dataLater.join('、')}` }] : [])];
+  return { result, needsApproval: userGate && asks.length > 0, deferred: userGate ? [] : asks, uncleared, rules, tests, missing, errors };
 }
 
 /**
@@ -313,7 +380,9 @@ export async function runGate(root, game, node, opts = {}) {
  * rules, the approval is the review's verdict and has to say what was reviewed (--note), like a waiver.
  */
 export function approvalError({ approve, waive, note, status, lastGate }) {
-  if (approve && !waive && status !== 'awaiting-approval') return { code: 1, msg: `目前是「${STATUS_LABEL[status]}」，沒有待核准的關卡結果（要核准略過請加 --waive 並寫 --note 理由）` };
+  const signsDeferred = status === 'passed' && lastGate?.deferred?.length > 0;   // a platform-side sign-off of what the gate deferred
+  if (signsDeferred && approve && !waive && !note) return { code: 2, msg: `簽核延後審查項目（${lastGate.deferred.map(d => d.id).join('、')}）必須附 --note 寫明審查結論` };
+  if (approve && !waive && status !== 'awaiting-approval' && !signsDeferred) return { code: 1, msg: `目前是「${STATUS_LABEL[status]}」，沒有待核准的關卡結果（要核准略過請加 --waive 並寫 --note 理由）` };
   if (waive && !note) return { code: 2, msg: '--waive 必須附 --note 寫明理由' };
   const reviewed = (lastGate?.rules ?? []).filter(r => r.result === 'review').map(r => r.id);
   if (approve && !waive && reviewed.length && !note) return { code: 2, msg: `關卡含人工審查規則（${reviewed.join('、')}），核准必須附 --note 寫明審查結論` };
@@ -325,7 +394,7 @@ export function routeFor(nodes, node, gate, fails) {
   const order = topoOrder(nodes);
   if (gate.result === 'pass') {
     const next = nodes.filter(n => n.after.includes(node.id)).map(n => n.id);
-    return { goto: next.length ? next : null, reason: gate.needsApproval ? '關卡通過，等人工核准（log --approve）' : '關卡通過' };
+    return { goto: next.length ? next : null, reason: gate.needsApproval ? '關卡通過，等人工核准（log --approve）' : gate.deferred?.length ? `關卡通過（${gate.deferred.length} 項留待平台審查，不擋流程）` : '關卡通過' };
   }
   if (fails >= node.maxIterations) return { goto: 'human', reason: `同一輸入已失敗 ${fails} 次（上限 ${node.maxIterations}）：停下來交給人，附最後三輪紀錄；不得改門檻` };
   if (gate.result === 'blocked') {
@@ -333,6 +402,8 @@ export function routeFor(nodes, node, gate, fails) {
     const reason = list(gate.errors).length ? `取用器回報錯誤，先修正：${gate.errors.join('；')}`
       : pend.length ? `game.profile.json 資料待補，無法判斷 ${pend.join('、')} 是否適用；補齊後重跑`
         : gate.missing.length ? `缺產出：${gate.missing.join('、')}` : '有測試無法執行（缺檔或未跑），補齊後重跑';
+    if (!list(gate.errors).length && !pend.length && list(gate.uncleared).length)
+      return { goto: 'human', reason: `發布前要先簽核留待平台審查的項目：${gate.uncleared.map(u => `${u.node}（${u.items.map(i => i.id).join('、')}）`).join('；')}` };
     return { goto: node.id, reason };
   }
   const failed = gate.rules.filter(r => r.result === 'fail').map(r => r.id);
@@ -387,11 +458,18 @@ export function applyMustRead(root, doc) {
 const STATUS_LABEL = { todo: '未開始', passed: '✅ 通過', waived: '✅ 核准略過', 'awaiting-approval': '✋ 等核准', failed: '❌ 未過', blocked: '⛔ 無法驗證',
   escalated: '🆘 交給人', stale: '♻ 需重驗', reopened: '↩ 被退回' };
 
-function printStatus(doc, st, game) {
+function printStatus(doc, st, game, root = null) {
+  const later = root ? outstandingDeferred(readEvents(root, game), st.nodes) : [];
+  const tail = () => {
+    if (!later.length) return;
+    console.log(`\n## 留待平台審查（不擋流程；簽核：loop.mjs log ${game} --node <id> --approve <誰> --note <結論>）\n`);
+    for (const l of later) for (const d of l.items) console.log(`- ${l.node}：${d.kind === 'checkpoint' ? '檢查點' : d.kind === 'review' ? `審查 ${d.id}` : `要人提供 ${d.id}`} — ${d.detail}`);
+  };
   console.log(`# ${game} 迴圈狀態（由 ${game}/${LOOP_DIR}/ 重建）\n`);
   console.log('| 節點 | 狀態 | 本輸入第幾輪 | 最後紀錄 |\n|---|---|---|---|');
   for (const n of doc.nodes) { const s = st.nodes[n.id]; console.log(`| ${n.id} ${n.name} | ${STATUS_LABEL[s.status]} | ${s.iteration}/${s.maxIterations} | ${s.last ?? '—'} |`); }
   console.log(`\n${st.done ? '全部節點完成。' : `目前節點：**${st.current}**${st.ready.length > 1 ? `（可並行：${st.ready.slice(1).join('、')}）` : ''}`}`);
+  tail();
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url).replace(/\\/g, '/').endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop());
@@ -416,9 +494,9 @@ async function main() {
   const notReady = node ? node.after.filter(a => !DONE.has(st.nodes[a].status)) : [];
 
   if (cmd === 'status') {
-    if (rest.includes('--json')) console.log(JSON.stringify(st, null, 1)); else printStatus(doc, st, game);
+    if (rest.includes('--json')) console.log(JSON.stringify(st, null, 1)); else printStatus(doc, st, game, root);
   } else if (cmd === 'next') {
-    printStatus(doc, st, game);
+    printStatus(doc, st, game, root);
     console.log(`\n## 下一步：${node.id} ${node.name} — 本輸入第 ${s.iteration + 1} 輪（上限 ${node.maxIterations}）\n`);
     if (notReady.length) console.log(`⚠ 上游尚未通過：${notReady.join('、')}（可以先做，但關卡結果在上游通過前只供參考）\n`);
     if (s.status === 'escalated') {
@@ -430,6 +508,12 @@ async function main() {
     const { errors, warnings, pack } = buildContext(root, game, node);
     process.stdout.write(renderPack(pack, errors, warnings));
   } else if (cmd === 'gate') {
+    const dry = rest.includes('--dry'), allEvents = readEvents(root, game);
+    const lastGate = allEvents.filter(e => e.node === node.id && e.type === 'gate').at(-1);
+    if (changesRequired({ dry, produces: nodeProduces(node, readProfile(root, game)), lastGate, outputHash: s.outputHash }) && !opt('--changes')) {
+      console.error(`${node.id} 的產出與上一次關卡紀錄不同：請加 --changes "<改了什麼>"（建議一併加 --hypothesis、--next）。只想試跑用 --dry。`);
+      process.exit(2);
+    }
     const gate = await runGate(root, game, node);
     const fails = s.fails + (gate.result === 'fail' ? 1 : 0);
     const route = routeFor(doc.nodes, node, gate, fails);
@@ -443,15 +527,16 @@ async function main() {
     if (gate.missing.length) console.log(`\n缺產出：${gate.missing.join('、')}`);
     if (notReady.length) console.log(`\n⚠ 上游尚未通過：${notReady.join('、')}`);
     console.log(`\n路由 → ${Array.isArray(route.goto) ? route.goto.join('、') : route.goto ?? '（終點）'}：${route.reason}`);
-    if (!rest.includes('--dry')) {
-      const events = readEvents(root, game);
+    if (!rest.includes('--no-record') && (!dry || gate.result !== 'pass')) {                      // a dry run that passes leaves nothing; one that does not is an attempt worth counting
+      const events = allEvents;
       const ev = writeEvent(root, game, {
-        parent: events.at(-1)?.eventId ?? null, type: 'gate', node: node.id, iteration: s.iteration + 1,
-        inputHash: s.inputHash, outputHash: s.outputHash, result: gate.result, needsApproval: gate.needsApproval,
+        parent: events.at(-1)?.eventId ?? null, type: dry ? 'dry' : 'gate', node: node.id, iteration: s.iteration + 1,
+        inputHash: s.inputHash, outputHash: s.outputHash, ...hashParts(root, game, node, upstream(doc.nodes, node.id), st.nodes),
+        result: gate.result, needsApproval: gate.needsApproval, ...(gate.deferred.length ? { deferred: gate.deferred } : {}),
         rules: gate.rules.map(r => ({ id: r.id, result: r.result })), tests: gate.tests.map(t => ({ id: t.id, status: t.status })),
-        route, rollback: gate.result === 'fail' && route.goto !== node.id && route.goto !== 'human' ? route.goto : null, approval: null, at,
+        route, rollback: !dry && gate.result === 'fail' && route.goto !== node.id && route.goto !== 'human' ? route.goto : null, approval: null, at,
       }, [
-        `# ${node.id} ${node.name} — 第 ${s.iteration + 1} 輪：${gate.result}`, '',
+        `# ${node.id} ${node.name} — ${dry ? '試跑（不計入狀態）' : `第 ${s.iteration + 1} 輪`}：${gate.result}`, '',
         '| 規則 | 結果 | 說明 |', '|---|---|---|', ...gate.rules.map(r => `| ${r.id} | ${r.result} | ${r.detail.replace(/\|/g, '\\|')} |`), '',
         '| 測試卡 | 狀態 | 說明 |', '|---|---|---|', ...gate.tests.map(t => `| ${t.id} | ${t.status} | ${t.detail.replace(/\|/g, '\\|')} |`), '',
         `路由 → ${Array.isArray(route.goto) ? route.goto.join('、') : route.goto ?? '（終點）'}：${route.reason}`, '',
@@ -461,18 +546,20 @@ async function main() {
     }
     process.exit(gate.result === 'pass' ? 0 : 1);
   } else if (cmd === 'log') {
-    const approve = opt('--approve'), rollback = opt('--rollback'), note = opt('--note');
+    const approve = opt('--approve'), rollback = opt('--rollback'), note = opt('--note'), request = opt('--request');
     if (!approve && !rollback && !note) usage();
+    if (request && (approve || rollback)) { console.error('--request 不能與 --approve / --rollback 併用'); process.exit(2); }
     if (rollback && !doc.nodes.some(n => n.id === rollback)) { console.error(`沒有節點 ${rollback}`); process.exit(2); }
     const waive = rest.includes('--waive');
     const events = readEvents(root, game);
     const refused = approvalError({ approve, waive, note, status: s.status, lastGate: events.find(e => e.eventId === s.last) });
     if (refused) { console.error(`${node.id} ${refused.msg}`); process.exit(refused.code); }
     const ev = writeEvent(root, game, {
-      parent: events.at(-1)?.eventId ?? null, type: approve ? 'approval' : rollback ? 'rollback' : 'note', node: node.id,
+      parent: events.at(-1)?.eventId ?? null, type: approve ? 'approval' : rollback ? 'rollback' : request ? 'request' : 'note', node: node.id,
       inputHash: s.inputHash, outputHash: s.outputHash, rollback: rollback ?? null,
-      approval: approve ? { by: approve, ...(waive ? { waive: true } : {}) } : null, at: new Date().toISOString(),
-    }, `# ${node.id} ${approve ? (waive ? `核准略過（${approve}）` : `核准（${approve}）`) : rollback ? `退回 ${rollback}` : '備註'}\n\n${note ?? ''}\n`);
+      approval: approve ? { by: approve, ...(waive ? { waive: true } : {}) } : null,
+      ...(request ? { request: { by: request, status: s.status } } : {}), at: new Date().toISOString(),   // status: had the node already passed when the change was asked for?
+    }, `# ${node.id} ${approve ? (waive ? `核准略過（${approve}）` : `核准（${approve}）`) : rollback ? `退回 ${rollback}` : request ? `修改要求（${request}）` : '備註'}\n\n${note ?? ''}\n`);
     st = gameStatus(root, game, doc);
     console.log(`紀錄：${game}/${LOOP_DIR}/${ev.file}；${node.id} → ${STATUS_LABEL[st.nodes[node.id].status]}`);
   }

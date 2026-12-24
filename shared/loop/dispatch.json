@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "about": "分派設定（knowledge-base/decisions/2026-12-04-loop-dispatch.md）。由 shared/tools/dispatch.mjs 讀取。這裡只有做法參數，沒有門檻；節點圖本身在 nodes.json。",
+  "fields": {
+    "executor": "誰做這個節點：subagent（同一輪回傳，預設）｜session（長時間、可獨立開分支）｜human（要人提供材料，例如真人試玩資料）。沒有產出的節點一律由主控直接跑關卡",
+    "approvals": "通過的關卡要等誰核准。all＝每個檢查點與審查規則都等人；其他模式只有 blocking 列出的節點等人（給遊戲作者確認），其餘節點原本要問人的事記在關卡事件的 deferred，留給平台方事後審查，不擋流程；humanNodes 是產出只能由人提供的節點（真人試玩資料），缺資料時同樣記為 deferred 而不是卡住；clearBefore 是發布節點：其他節點的 deferred 沒全部簽核前它的關卡無法通過，它自己的檢查點也要人核准。單一遊戲可用 <Game>/config/loop.json 的 approvals 改選模式",
+    "copyPass": "發布前的文字檢查（shared/tools/copy-pass.mjs，由 PreToolUse hook 執行）。before＝沒檢查過就不能跑正式關卡的節點；files＝玩家會看到的文字在哪些檔案（相對於 <Game>/，不存在就略過）；readOnly＝sim 裡的名稱與說明，只核對規則、不改字（改它要回 N4）",
+    "writes": "節點除了 produces 之外可以動的路徑（相對於 <Game>/）。不進 outputHash；動到上游節點的產出時，上游會自動變成「需重驗」"
+  },
+  "approvals": {
+    "default": "design-only",
+    "modes": { "design-only": { "blocking": ["N2-spec"], "humanNodes": ["N9-human"], "clearBefore": ["N10-release"] } }
+  },
+  "executor": {
+    "default": "subagent",
+    "nodes": { "N6-art": "session", "N9-human": "human" }
+  },
+  "copyPass": {
+    "before": "N10-release",
+    "files": ["game/index.html", "game/src/main.js", "game/src/ui/", "game/src/i18n/", "docs/store_listing.md", "release/store/listing.md"],
+    "readOnly": ["game/src/sim/", "game/src/meta/"]
+  },
+  "writes": {
+    "N2-spec": ["gdd/"],
+    "N3-scaffold": ["game/"],
+    "N4-sim": ["game/src/sim/", "game/test/", "game/tools/"],
+    "N7-feel": ["game/src/fx/", "game/src/audio/", "game/src/render/", "game/src/main.js", "game/index.html", "game/src/i18n/", "docs/store_listing.md", "release/store/"]
+  }
+}

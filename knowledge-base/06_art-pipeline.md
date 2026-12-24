@@ -48,6 +48,8 @@ reviewedAt: 2026-10-21
 | 斜後方向（up_right）容易轉成正背面 | prompt 明寫「看得到背 + 右側、右手臂」 |
 | 配件（圍巾）換邊 | prompt 寫「與附圖 3 同側」 |
 
+小角色臉部仍糊、或動作之間身分走樣時，另有一套外部做法可試：[22 §2–§3](22_agent-sprite-forge.md)（尺規重畫、每個動作一支影片；本 repo 未實測）。
+
 ## 4. 其他資產
 <!-- card: KB-art-pipeline.other-assets -->
 

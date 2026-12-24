@@ -29,6 +29,43 @@
       "note": "CDN 引用目前只警告"
     },
     {
+      "id": "TEST-STORE-PACKAGE",
+      "kind": "script",
+      "implements": ["RULE-STORE-PACKAGE"],
+      "facets": { "topic": ["budget"] },
+      "run": "npm run build:zip",
+      "cwd": "<Game>/game",
+      "source": "shared/tools/store.mjs",
+      "needs": ["game/package.json"],
+      "cost": "medium",
+      "fresh": null,
+      "note": "範本的 build:zip。只認得常見的外部載入寫法；離線開啟由 TEST-STORE-FORMAT-REVIEW 人工確認。沒有這個指令的舊遊戲會失敗"
+    },
+    {
+      "id": "TEST-STORE-LISTING",
+      "kind": "script",
+      "implements": ["RULE-STORE-LISTING"],
+      "facets": { "topic": ["process"] },
+      "run": "node shared/tools/store.mjs listing <Game>",
+      "cwd": ".",
+      "source": "shared/tools/store.mjs",
+      "needs": [],
+      "cost": "cheap",
+      "fresh": null,
+      "note": "字數、圖示與封面。名稱是否撞名、文字是否和規則相符不在這裡檢查（前者人工查，後者是發布前的文字檢查）"
+    },
+    {
+      "id": "TEST-STORE-FORMAT-REVIEW",
+      "kind": "review",
+      "implements": ["RULE-STORE-FORMAT"],
+      "facets": { "topic": ["process", "legal"] },
+      "cwd": "<Game>",
+      "source": null,
+      "needs": ["gdd/05_game_spec.md"],
+      "cost": "human",
+      "fresh": null
+    },
+    {
       "id": "TEST-SKILL-DOMINANCE",
       "kind": "script",
       "implements": ["RULE-SKILL-DOMINANCE"],

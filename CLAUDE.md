@@ -13,6 +13,7 @@
 寫任何遊戲程式（渲染、動畫、GSAP、特效、Spine、資源載入、選型）前先載入 repo skill **`lite-skillgame-stack`**（`.claude/skills/lite-skillgame-stack/`）。硬規則摘要（數值以 rules.json 為準）：
 
 - 包體：`RULE-BUNDLE-SIZE`（目標 8 MB、硬上限 10 MB），`npm run build && npm run size` 必過
+- 上架：`RULE-STORE-*`（單檔離線 zip、只用 PixiJS＋GSAP、觸控、單一方向、上架文字與圖片），`npm run build:zip` 必過；做法見 [`23_store-submission.md`](knowledge-base/23_store-submission.md)
 - Draw Call：`RULE-DRAWCALL-2D`（≤ 5）、`RULE-DRAWCALL-3D`（≤ 9）；UI 一律 HTML/CSS 疊在 canvas 上
 - 技術棧白名單：PixiJS 8 / GSAP 3 / spine-pixi-v8 / Web Audio（Howler、ogl、three 視需要），版本鎖確切值，不引入整套引擎
 - 模擬層確定性：`RULE-SIM-PURITY`（`sim/` 禁 DOM / Pixi / GSAP / `Math.random` / `Date`）；打擊感只在 render / UI 層，由 sim 事件驅動
