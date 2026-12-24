@@ -450,6 +450,60 @@
       "reviewedAt": "2026-10-21"
     },
     {
+      "id": "RULE-STORE-FORMAT",
+      "category": "process",
+      "level": "must",
+      "scope": { "selector": { "kind": "game-design" } },
+      "constraints": [{ "name": "format", "check": "技巧決定勝負（骰子、抽卡、轉盤、刮刮樂不能決定結果）；沒有金錢或獎品；手機觸控可玩完整局；直式或橫式擇一；單機離線（無線上對戰、聊天、排行榜、雲端存檔）；不連外部網站；檔案裡沒有密碼或金鑰", "overridePolicy": "forbid" }],
+      "measurement": "逐條對照 gdd/05、gdd/10 與單檔版本；離線雙擊 index.html 玩完一局、主控台沒有錯誤",
+      "enforcement": { "type": "review", "checklist": "對照上架規範逐條寫結論：技巧決定勝負、無金錢獎品、觸控可玩、單一方向、單機離線、無密碼金鑰；並記下離線開啟單檔版本的結果" },
+      "whyRef": "knowledge-base/23_store-submission.md §1",
+      "howRef": "knowledge-base/23_store-submission.md §1",
+      "source": "使用者提供的上架說明（2026-11-18）",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "RULE-STORE-PACKAGE",
+      "category": "tech",
+      "level": "must",
+      "scope": { "selector": { "kind": "game-build" } },
+      "constraints": [
+        { "name": "entry", "value": "index.html", "unit": "path", "check": "zip 裡只有這一個檔案，程式、樣式、圖、音效、字型都在裡面，不從外部載入", "overridePolicy": "forbid" },
+        { "name": "suggested", "op": "<=", "value": 5242880, "unit": "byte", "check": "建議值，超過只提醒；zip 的硬上限是 RULE-BUNDLE-SIZE 的 hard", "overridePolicy": "with-reason" },
+        { "name": "dependencies", "value": ["pixi.js", "gsap"], "unit": "package", "check": "package.json 的 dependencies 只能是這些", "overridePolicy": "with-reason" }
+      ],
+      "measurement": "npm run build:zip：把 dist-zip/ 收成一個 index.html 並壓成 release/<Game>.zip；有檔案沒包進去、從外部載入、用了清單外的函式庫或 zip 超過硬上限就失敗",
+      "enforcement": { "type": "script", "ref": "shared/tools/store.mjs（pack）" },
+      "whyRef": "knowledge-base/23_store-submission.md §2",
+      "howRef": "knowledge-base/23_store-submission.md §2",
+      "source": "使用者提供的上架說明（2026-11-18）",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "RULE-STORE-LISTING",
+      "category": "process",
+      "level": "must",
+      "scope": { "selector": { "kind": "game-folder" } },
+      "constraints": [
+        { "name": "concept", "op": "<=", "value": 30, "unit": "char", "check": "設計理念", "overridePolicy": "forbid" },
+        { "name": "name", "op": "<=", "value": 30, "unit": "char", "check": "遊戲名稱；不與大廳作品或 Google Play App 同名（人工查）", "overridePolicy": "forbid" },
+        { "name": "short", "op": "<=", "value": 80, "unit": "char", "check": "簡短說明", "overridePolicy": "forbid" },
+        { "name": "howToMin", "op": ">=", "value": 20, "unit": "char", "check": "玩法說明：怎麼玩、怎麼操作、怎樣算贏或結束", "overridePolicy": "forbid" },
+        { "name": "howToMax", "op": "<=", "value": 1000, "unit": "char", "check": "玩法說明", "overridePolicy": "forbid" },
+        { "name": "iconMin", "op": ">=", "value": 192, "unit": "px", "check": "遊戲圖示：正方形 PNG 或 JPG 的邊長", "overridePolicy": "forbid" },
+        { "name": "iconBytes", "op": "<=", "value": 1048576, "unit": "byte", "check": "遊戲圖示", "overridePolicy": "forbid" },
+        { "name": "coverMinWidth", "op": ">=", "value": 640, "unit": "px", "check": "封面圖：橫式 PNG 或 JPG", "overridePolicy": "forbid" },
+        { "name": "coverMinHeight", "op": ">=", "value": 300, "unit": "px", "check": "封面圖", "overridePolicy": "forbid" },
+        { "name": "coverBytes", "op": "<=", "value": 5242880, "unit": "byte", "check": "封面圖", "overridePolicy": "forbid" }
+      ],
+      "measurement": "node shared/tools/store.mjs listing <Game>：docs/store_listing.md 四個欄位的字數，release/store/ 的 icon*、cover* 尺寸與大小",
+      "enforcement": { "type": "script", "ref": "shared/tools/store.mjs（listing）" },
+      "whyRef": "knowledge-base/23_store-submission.md §3",
+      "howRef": "knowledge-base/23_store-submission.md §3",
+      "source": "使用者提供的上架說明（2026-11-18）與大廳展示資料表單（2026-11-24）",
+      "reviewedAt": "2026-12-24"
+    },
+    {
       "id": "RULE-KB-CITED",
       "category": "process",
       "level": "should",

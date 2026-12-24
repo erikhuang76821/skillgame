@@ -15,6 +15,7 @@ const PX = 256;
 const COMBO0 = playerMove(0);
 // direction codes (core DX / DY): 0 down (toward the camera), 1 down-right, 2 right, 3 up-right, 4 up, 5 up-left, 6 left, 7 down-left
 const RIGHT = 2, LEFT = 6, UP = 4, DOWN = 0;
+const sgn = v => (v > 0 ? 1 : v < 0 ? -1 : 0);
 const horiz = dx => (dx >= 0 ? RIGHT : LEFT);
 /** Closest of the 8 directions toward (dx, dy); depth counts double (it is walked at half speed). */
 const dirToward = (dx, dy) => {
@@ -43,17 +44,33 @@ const threatens = (f, p) => {
 
 // ---------------------------------------------------------------- walking the stage (shared)
 /** Walk right; step round a solid prop ahead on this line; break a jar when hurt (fixed drops are on screen). */
+/**
+ * dirToward (tx, ty), except that a solid prop in the way (ahead along the walk, closer than the target, on the walker's
+ * line) is passed diagonally on the side toward the target's depth, or the other side at the floor band's edge.
+ * (2026-12-07: going straight for a jar behind a stele pinned the expert there for 5 minutes, batch 5 seed 56475519.)
+ */
+function walkTo(sim, tx, ty, skip = null) {
+  const p = sim.p, dx = tx - p.x, dy = ty - p.y, s = sgn(dx);
+  const block = s && sim.props.find(pr => pr !== skip && pr.hp !== 0 && (pr.x - p.x) * s > 0
+    && Math.abs(pr.x - p.x) <= 40 * PX && Math.abs(pr.x - p.x) < Math.abs(dx)
+    && Math.abs(pr.y - p.y) < ((PROPS[pr.kind].d >> 1) + 8) * PX);
+  if (!block) return dirToward(dx, dy);
+  let down = ty > block.y;
+  if (down && block.y + 30 * PX >= DEPTH * PX) down = false; else if (!down && block.y - 30 * PX <= 0) down = true;
+  return s > 0 ? (down ? 1 : 3) : (down ? 7 : 5);
+}
+
 function walkInput(sim, mem, wantFood) {
   const p = sim.p;
   if (mem.rested !== sim.stage && Math.abs(p.x - SHRINE_X * PX) <= 30 * PX) { mem.rested = sim.stage; return encodeInput(-1, ACT_INTERACT); }
   if (wantFood) {
     const food = sim.items.find(it => it.kind === 0 && onScreen(sim, it));
-    if (food) return encodeInput(dirToward(food.x - p.x, food.y - p.y));
+    if (food) return encodeInput(walkTo(sim, food.x, food.y));
     const jar = sim.props.find(pr => pr.kind === 0 && pr.hp > 0 && onScreen(sim, pr));
     if (jar) {
       const dx = jar.x - p.x, dy = jar.y - p.y;
       if (Math.abs(dy) <= 4 * PX && Math.abs(dx) <= 24 * PX) return encodeInput(horiz(dx), ACT_ATTACK);
-      return encodeInput(dirToward(dx - (dx > 0 ? 18 : -18) * PX, dy));
+      return encodeInput(walkTo(sim, jar.x - (dx > 0 ? 18 : -18) * PX, jar.y, jar));
     }
   }
   const ahead = sim.props.find(pr => pr.hp !== 0 && pr.x > p.x && pr.x - p.x <= 40 * PX
@@ -181,6 +198,11 @@ export function fighterPolicy({ reaction = 0, timing = (sim, salt, k) => err(sim
       if (!open.includes(t)) return 0;                                               // guarding big foe: wait for its swing
       const ready = p.slots.findIndex(s => s >= 0 && !SKILLS[s].stance && p.cd[2 + p.slots.indexOf(s)] === 0 && p.qi >= SKILLS[s].qi && SKILLS[s].dmg >= 10);
       if (ready >= 0 && (t.st === S.BROKEN || t.kind > 0)) return encodeInput(horiz(t.x - p.x), ACT_SKILL1 + ready);
+      // Inside its own string it presses attack with the stick at rest, and taps toward the target once hit 2 is out:
+      // the tap turns the third hit into the 破岳 branch (§5.2, heavier posture).
+      if (p.st === S.WINDUP || p.st === S.ACTIVE || p.st === S.RECOVER) {
+        return encodeInput(p.mv === 1 && p.st === S.RECOVER ? horiz(t.x - p.x) : -1, ACT_ATTACK);
+      }
       return encodeInput(horiz(t.x - p.x), ACT_ATTACK);
     },
   };
@@ -242,7 +264,7 @@ export const STRATEGIES = {
   expert: {
     role: 'strong',
     sees: '畫面內敵人的位置、面向、起手光色與已起手幾 tick（招式幀資料已背熟）、自己的資源與冷卻、關卡的障礙物與補給',
-    limits: `卸勁、完美閃避與跳躍的時機誤差 ±2 tick；不讀畫面外的敵人；走蠱林路線；格擋中的小兵改用抓投；固定配點 ${EXPERT_NODES.map(n => NODES[n]).join('、')}`,
+    limits: `卸勁、完美閃避與跳躍的時機誤差 ±2 tick；不讀畫面外的敵人；走蠱林路線；格擋中的小兵改用抓投；連段第二擊後點前接破岳；固定配點 ${EXPERT_NODES.map(n => NODES[n]).join('、')}`,
     policy: perMatch(expertPolicy),
   },
   random: {

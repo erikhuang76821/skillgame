@@ -22,6 +22,7 @@
           { "topic": ["market", "legal"], "kind": ["research", "principle", "method"] },
           { "topic": ["fairness"], "kind": ["principle"] }
         ],
+        "rules": { "id": ["RULE-STORE-FORMAT"] },
         "assets": { "reusePolicy": ["reusable"] }
       },
       "budget": { "kbTokens": 6000 },
@@ -55,7 +56,7 @@
           { "topic": ["design", "scoring", "fairness"], "kind": ["recipe", "method", "principle", "lesson"], "genre": ["$profile.genre"] },
           { "topic": ["input"], "kind": ["method"] }
         ],
-        "rules": { "id": ["RULE-GAME-DOCS", "RULE-SPEC-*"] }
+        "rules": { "id": ["RULE-GAME-DOCS", "RULE-SPEC-*", "RULE-STORE-FORMAT"] }
       },
       "budget": { "kbTokens": 14000 },
       "produces": ["gdd/05_game_spec.md", "gdd/10_tech_constraints.md", "gdd/11_risks_open.md"],
@@ -95,8 +96,8 @@
     {
       "id": "N5-tune", "name": "技巧證據與難度曲線",
       "after": ["N4-sim"],
-      "pull": { "kb": { "topic": ["difficulty"], "genre": ["$profile.genre"], "kind": ["method", "principle", "lesson"] } },
-      "budget": { "kbTokens": 6000 },
+      "pull": { "kb": [{ "topic": ["difficulty"], "genre": ["$profile.genre"], "kind": ["method", "principle", "lesson"] }, { "topic": ["review"], "kind": ["method"] }] },
+      "budget": { "kbTokens": 11000 },
       "requires": ["game/src/sim/", "game/tools/"],
       "produces": ["docs/skill_evidence_report.md", "docs/skill_evidence_ledger.json"],
       "producesWhen": { "scriptedProgression": ["docs/playtest_report.md", "gdd/07_difficulty_curve.md"] },
@@ -129,8 +130,8 @@
     {
       "id": "N7-feel", "name": "手感、音效、UI",
       "after": ["N4-sim"],
-      "pull": { "kb": { "topic": ["juice", "audio", "ux"], "genre": ["$profile.genre"], "artStyle": ["$profile.artStyle"], "kind": ["method", "lesson", "research"] } },
-      "budget": { "kbTokens": 6000 },
+      "pull": { "kb": [{ "topic": ["juice", "audio", "ux"], "genre": ["$profile.genre"], "artStyle": ["$profile.artStyle"], "kind": ["method", "lesson", "research"] }, { "topic": ["review"], "kind": ["method"] }], "rules": { "id": ["RULE-STORE-PACKAGE", "RULE-STORE-LISTING"] } },
+      "budget": { "kbTokens": 11000 },
       "produces": ["game/src/fx/feel.js", "game/src/audio/sfx.js", "game/src/ui/"],
       "gate": { "must": ["RULE-FX-FILTER", "RULE-TEMPLATE-LEFTOVER"] },
       "onFail": [],
@@ -138,16 +139,17 @@
       "checkpoint": null
     },
     {
-      "id": "N8-budget", "name": "包體與 Draw Call",
+      "id": "N8-budget", "name": "包體、Draw Call 與上架格式",
       "after": ["N6-art", "N7-feel"],
       "pull": { "kb": { "topic": ["tech", "budget"], "renderer": ["$profile.renderer"], "kind": ["principle", "method"] } },
       "budget": { "kbTokens": 6000 },
       "produces": [],
-      "gate": { "must": ["RULE-BUNDLE-SIZE", "RULE-NO-RUNTIME-CDN", "RULE-DRAWCALL-*"] },
+      "gate": { "must": ["RULE-BUNDLE-SIZE", "RULE-NO-RUNTIME-CDN", "RULE-DRAWCALL-*", "RULE-STORE-*"] },
       "onFail": [
         { "rule": "RULE-BUNDLE-SIZE", "goto": "N6-art", "hint": "圖太大：壓縮或改程式繪製" },
         { "rule": "RULE-NO-RUNTIME-CDN", "goto": "N4-sim", "hint": "改成打包進來" },
-        { "rule": "RULE-DRAWCALL-*", "goto": "N7-feel", "hint": "合批、減少特效圖層" }
+        { "rule": "RULE-DRAWCALL-*", "goto": "N7-feel", "hint": "合批、減少特效圖層" },
+        { "rule": "RULE-STORE-*", "goto": "N7-feel", "hint": "資源改放 src/assets/ 讓它包進單檔；補齊上架文字、圖示、封面" }
       ],
       "maxIterations": 5,
       "checkpoint": null
@@ -155,8 +157,8 @@
     {
       "id": "N9-human", "name": "人工試玩（對照 bot）",
       "after": ["N5-tune", "N8-budget"],
-      "pull": { "kb": { "topic": ["difficulty", "fairness"], "kind": ["method", "lesson"] } },
-      "budget": { "kbTokens": 4000 },
+      "pull": { "kb": [{ "topic": ["difficulty", "fairness"], "kind": ["method", "lesson"] }, { "topic": ["review"], "kind": ["method"] }] },
+      "budget": { "kbTokens": 9000 },
       "produces": ["playtest-data/"],
       "gate": { "must": [], "tests": ["TEST-HUMAN-PLAYTEST"] },
       "onFail": [{ "when": "真人與 bot 不一致", "goto": "N5-tune", "hint": "先校正 humanBots，再回調校" }],
@@ -168,7 +170,7 @@
       "after": ["N9-human"],
       "requires": ["game/src/", "game/tools/"],
       "pull": { "rules": { "id": ["*"] } },
-      "budget": { "kbTokens": 6000 },
+      "budget": { "kbTokens": 7000 },
       "produces": [],
       "gate": { "must": ["*"], "tests": ["TEST-UNIT"] },
       "onFail": [],

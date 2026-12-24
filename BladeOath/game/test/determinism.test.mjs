@@ -20,10 +20,10 @@ test('same seed + same inputs => identical result', () => {
   assert.deepEqual(playMatch(GAME, 1234, STRONG).result(), playMatch(GAME, 1234, STRONG).result());
 });
 
-const GOLDEN = { ticks: 18764, score: 12600, hash: 3640265960 };
+const GOLDEN = { ticks: 16012, score: 11920, hash: 800207723 };
 test('golden match (cross-engine determinism; update only when GAME.version is bumped)', () => {
   assert.deepEqual(playMatch(GAME, 1234, STRONG).result(),
-    { game: 'blade-oath', version: 6, seed: 1234, ticks: GOLDEN.ticks, score: GOLDEN.score, hash: GOLDEN.hash });
+    { game: 'blade-oath', version: 10, seed: 1234, ticks: GOLDEN.ticks, score: GOLDEN.score, hash: GOLDEN.hash });
 });
 
 test('uploaded match verifies; tampered score, version or mound choices do not', () => {

@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildContext, fitsProfile } from './context.mjs';
 import { loadVocabulary } from './kb-index.mjs';
-import { applyMustRead, approvalError, checkNodes, classifyRun, deriveStatus, formatEvent, hashPaths, loadNodes, mustReadTable, nodeHashes, nodeProduces, parseEvent, planGate, routeFor, runGate, topoOrder } from './loop.mjs';
+import { applyMustRead, approvalError, approvalPolicy, changesRequired, checkNodes, hashParts, outstandingDeferred, classifyRun, deriveStatus, formatEvent, hashPaths, loadNodes, mustReadTable, nodeHashes, nodeProduces, parseEvent, planGate, routeFor, runGate, topoOrder } from './loop.mjs';
 import { findRoot, loadRules } from './rules.mjs';
 
 const root = findRoot(fileURLToPath(import.meta.url));
@@ -124,7 +124,7 @@ test('gate: cheap tests all run, medium stops at the first failure, review needs
   const ran = [];
   const runner = x => { ran.push(x.id); return { ok: !['C1', 'M1'].includes(x.id), detail: 'boom' }; };
   const node = { id: 'N5-tune', produces: [], gate: { must: ['R-*'] }, checkpoint: null };
-  const g = await runGate(root, 'GateLane', node, { pack, runner, registry: [] });
+  const g = await runGate(root, 'GateLane', node, { pack, runner, registry: [], policy: { mode: 'all', blocking: null } });
   assert.deepEqual(ran, ['C1', 'C2', 'M1']);                 // M2 is not run after M1 failed
   assert.deepEqual(planGate(pack.tests).map(x => x.id).slice(0, 2), ['C1', 'C2']);
   const r = Object.fromEntries(g.rules.map(x => [x.id, x.result]));
@@ -163,7 +163,7 @@ test('bootstrap §0 must-read table is generated and current', () => {
 });
 
 test('CLI gate --dry runs TEST-AUDIT to completion (no import-cycle deadlock under top-level await)', () => {
-  const r = spawnSync(process.execPath, [join(root, 'shared', 'tools', 'loop.mjs'), 'gate', 'TwinStrike', '--node', 'N2-spec', '--dry'], { cwd: root, encoding: 'utf8', timeout: 60000 });
+  const r = spawnSync(process.execPath, [join(root, 'shared', 'tools', 'loop.mjs'), 'gate', 'TwinStrike', '--node', 'N2-spec', '--dry', '--no-record'], { cwd: root, encoding: 'utf8', timeout: 60000 });
   assert.doesNotMatch(r.stderr, /unsettled top-level await/);
   assert.match(r.stdout, /TEST-AUDIT | cheap | ran/);
 });
@@ -290,7 +290,7 @@ test('gate: a review card missing its material cannot be reviewed, so it blocks 
   const review = runnable => ({ id: 'V', kind: 'review', cost: 'human', implements: ['R-V'], run: null, cwd: '.', runnable, missing: runnable ? [] : ['docs/report.md'] });
   const node = { id: 'N5-tune', produces: [], gate: { must: ['R-V'] }, checkpoint: null };
   const pack = runnable => ({ rules: [{ id: 'R-V', level: 'must', gate: true }], tests: [review(runnable)] });
-  const ready = await runGate(root, 'GateLane', node, { pack: pack(true), runner: () => assert.fail('review cards never run'), registry: [] });
+  const ready = await runGate(root, 'GateLane', node, { pack: pack(true), runner: () => assert.fail('review cards never run'), registry: [], policy: { mode: 'all', blocking: null } });
   assert.deepEqual([ready.result, ready.rules[0].result, ready.needsApproval], ['pass', 'review', true]);
   const g = await runGate(root, 'GateLane', node, { pack: pack(false), runner: () => assert.fail('review cards never run'), registry: [] });
   assert.deepEqual([g.result, g.rules[0].result, g.needsApproval], ['blocked', 'not-run', false]);
@@ -333,4 +333,100 @@ test('N5 approval expires when the measured code changes, not only the strategie
     writeFileSync(join(tmp, 'G', 'game', 'src', 'sim', 'core', 'rng.js'), 'export const r = 2;\n');
     assert.equal(deriveStatus(nodes, events, hashes()).nodes[n5.id].status, 'stale');
   } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('records for measuring the loop: dry runs and change requests never move a node; changes are required only when the output moved', () => {
+  const cur = H();
+  const passed = deriveStatus(nodes, [gate('N0-kickoff', 'pass')], cur).nodes['N0-kickoff'];
+  const noisy = deriveStatus(nodes, [gate('N0-kickoff', 'pass'),
+    { ...gate('N0-kickoff', 'fail', { at: 2 }), type: 'dry' },
+    { type: 'request', node: 'N0-kickoff', inputHash: 'i', outputHash: 'o', request: { by: 'pm', status: 'pass' }, eventId: 'r', at: 't3' }], cur).nodes['N0-kickoff'];
+  assert.equal(noisy.status, passed.status);
+  assert.equal(noisy.fails, passed.fails);
+
+  const produces = ['gdd/'];
+  assert.equal(changesRequired({ dry: false, produces, lastGate: undefined, outputHash: 'a' }), true, 'first gate');
+  assert.equal(changesRequired({ dry: false, produces, lastGate: { outputHash: 'a' }, outputHash: 'b' }), true, 'output moved');
+  assert.equal(changesRequired({ dry: false, produces, lastGate: { outputHash: 'a' }, outputHash: 'a' }), false, 're-verification');
+  assert.equal(changesRequired({ dry: true, produces, lastGate: undefined, outputHash: 'a' }), false, 'dry run');
+  assert.equal(changesRequired({ dry: false, produces: [], lastGate: undefined, outputHash: 'a' }), false, 'node that writes nothing');
+});
+
+test('hashParts: one entry per upstream node and per produced path; a part changes exactly when its path does', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'loop-parts-'));
+  try {
+    mkdirSync(join(dir, 'G', 'a'), { recursive: true }); mkdirSync(join(dir, 'G', 'b'));
+    writeFileSync(join(dir, 'G', 'a', 'x.txt'), '1'); writeFileSync(join(dir, 'G', 'b', 'y.txt'), '1'); writeFileSync(join(dir, 'G', 'req.md'), '1');
+    const node = { id: 'N', produces: ['a/', 'b/'], requires: ['req.md'] }, st = { U1: { outputHash: 'u1' }, U2: { outputHash: 'u2' } };
+    const p1 = hashParts(dir, 'G', node, new Set(['U2', 'U1']), st, {});
+    assert.deepEqual(Object.keys(p1.inputParts), ['U1', 'U2', 'requires']);
+    assert.equal(p1.inputParts.U1, 'u1');
+    assert.deepEqual(Object.keys(p1.outputParts), ['a/', 'b/']);
+    writeFileSync(join(dir, 'G', 'b', 'y.txt'), '2');
+    const p2 = hashParts(dir, 'G', node, new Set(['U1', 'U2']), st, {});
+    assert.equal(p2.outputParts['a/'], p1.outputParts['a/']);
+    assert.notEqual(p2.outputParts['b/'], p1.outputParts['b/']);
+    const ev = { schema: 1, eventId: 'e', type: 'dry', node: 'N', ...p2, result: 'fail', request: { by: 'pm', status: 'pass' }, at: 't' };
+    assert.deepEqual(parseEvent(formatEvent(ev, '# b\n')), ev);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('approvals: only the listed nodes wait for a person; what the others would have asked is deferred, recorded and signable', async () => {
+  const pack = { rules: [{ id: 'R-REV', level: 'must', gate: true }], tests: [{ id: 'T-REV', kind: 'review', cost: 'human', implements: ['R-REV'], runnable: true, missing: [] }] };
+  const registry = [{ id: 'T-HUMAN', kind: 'human-playtest', cost: 'human', needs: ['no-such-data/'], cwd: '<Game>' }];
+  const node = id => ({ id, produces: [], gate: { must: ['R-REV'], tests: ['T-HUMAN'] }, checkpoint: '檢查點', after: [] });
+  const run = (id, policy) => runGate(root, 'GateLane', node(id), { pack, registry, runner: () => assert.fail('nothing runnable here'), policy });
+  const designOnly = { mode: 'design-only', blocking: ['N2-spec'] };
+
+  const all = await run('N6-art', { mode: 'all', blocking: null });
+  assert.equal(all.result, 'blocked', 'without human data the node waits for it');
+  const other = await run('N6-art', designOnly);
+  assert.equal(other.result, 'pass');
+  assert.equal(other.needsApproval, false);
+  assert.deepEqual(other.deferred.map(d => d.kind), ['checkpoint', 'review', 'human-test']);
+  assert.match(routeFor(nodes, nodes.find(n => n.id === 'N6-art'), other, 0).reason, /3 項留待平台審查/);
+  const design = await run('N2-spec', designOnly);
+  assert.equal(design.result, 'blocked', 'the gated node keeps every requirement');
+  assert.deepEqual(design.deferred, []);
+
+  const n9 = { id: 'N9-human', produces: ['no-such-data/'], gate: { must: [] }, checkpoint: null, after: [] }, bare = { rules: [], tests: [] };
+  assert.equal((await runGate(root, 'GateLane', n9, { pack: bare, registry: [], policy: designOnly })).result, 'blocked', 'missing output blocks unless the node is human-supplied');
+  const late = await runGate(root, 'GateLane', n9, { pack: bare, registry: [], policy: { ...designOnly, humanNodes: ['N9-human'] } });
+  assert.equal(late.result, 'pass');
+  assert.deepEqual(late.deferred.map(d => d.kind), ['human-data']);
+
+  const rel = { id: 'N10-release', produces: [], gate: { must: [] }, checkpoint: '上線核准', after: [] }, relPolicy = { ...designOnly, clearBefore: ['N10-release'] };
+  const held = await runGate(root, 'GateLane', rel, { pack: bare, registry: [], policy: relPolicy, outstanding: [{ node: 'N6-art', items: other.deferred }] });
+  assert.equal(held.result, 'blocked', 'release waits for every deferred review');
+  assert.match(routeFor(nodes, nodes.find(n => n.id === 'N10-release'), held, 0).reason, /N6-art（N6-art、R-REV、T-HUMAN）/);
+  assert.equal(routeFor(nodes, nodes.find(n => n.id === 'N10-release'), held, 0).goto, 'human');
+  const clear = await runGate(root, 'GateLane', rel, { pack: bare, registry: [], policy: relPolicy, outstanding: [] });
+  assert.equal(clear.result, 'pass');
+  assert.equal(clear.needsApproval, true, 'the release checkpoint itself is signed by a person');
+  assert.deepEqual(clear.deferred, []);
+
+  const ev = { type: 'gate', node: 'N6-art', result: 'pass', needsApproval: false, deferred: other.deferred, inputHash: 'i', outputHash: 'o', eventId: 'g1', at: 't1' };
+  const st = deriveStatus(nodes, [ev], H());
+  assert.equal(st.nodes['N6-art'].status, 'passed', 'deferred items do not hold the loop');
+  assert.deepEqual(outstandingDeferred([ev], st.nodes).map(x => x.node), ['N6-art']);
+  const base = { approve: 'platform', waive: false, status: 'passed', lastGate: ev };
+  assert.equal(approvalError({ ...base, note: null }).code, 2, 'signing off needs the verdict');
+  assert.equal(approvalError({ ...base, note: '審過，無禁忌' }), null);
+  assert.equal(approvalError({ ...base, note: 'x', lastGate: { ...ev, deferred: undefined } }).code, 1, 'nothing to sign on a plain pass');
+  const signed = { type: 'approval', node: 'N6-art', inputHash: 'i', outputHash: 'o', approval: { by: 'platform' }, eventId: 'a1', at: 't2' };
+  assert.deepEqual(outstandingDeferred([ev, signed], st.nodes), []);
+});
+
+test('approvals: the mode comes from the game, then the shared default, then "all"; an unknown mode is an error', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'loop-policy-'));
+  try {
+    assert.deepEqual(approvalPolicy(dir, 'G'), { mode: 'all', blocking: null });
+    mkdirSync(join(dir, 'shared', 'loop'), { recursive: true }); mkdirSync(join(dir, 'G', 'config'), { recursive: true });
+    writeFileSync(join(dir, 'shared', 'loop', 'dispatch.json'), JSON.stringify({ approvals: { default: 'design-only', modes: { 'design-only': { blocking: ['N2-spec'] } } } }));
+    assert.deepEqual(approvalPolicy(dir, 'G'), { mode: 'design-only', blocking: ['N2-spec'], humanNodes: [], clearBefore: [] });
+    writeFileSync(join(dir, 'G', 'config', 'loop.json'), JSON.stringify({ approvals: 'all' }));
+    assert.deepEqual(approvalPolicy(dir, 'G'), { mode: 'all', blocking: null });
+    writeFileSync(join(dir, 'G', 'config', 'loop.json'), JSON.stringify({ approvals: 'nope' }));
+    assert.throws(() => approvalPolicy(dir, 'G'), /nope/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -11,8 +11,10 @@ import {
 } from '../sim/sim.js';
 import { FEEL } from '../fx/feel.js';
 import { Rig, poseOf } from './rig.js';
-import { stageStrips } from './scenery.js';
+import { stageTiles } from './scenery.js';
+import { layoutRow } from './terrain.js';
 import { CelActor } from './cel.js';
+import { StrikeFx } from '../fx/strike.js';
 
 const PX = 256, FAR = 0.45;                          // far layer scrolls at 45 % of the camera
 export const FOE_COLOR = [0xa89a7c, 0x8fb069, 0x6f9a8e, 0x9b7a6a, 0x7fbf6a, 0xb86a5a, 0xb48fd8];
@@ -104,7 +106,10 @@ export class WorldView {
     this.near = new Container(); this.near.y = FLOOR_TOP - 34;
     this.tele = new Graphics();                     // telegraphs, trails, cracks: one Graphics redrawn each frame
     this.actors = new Container({ sortableChildren: true });
-    this.camera.addChild(this.far, this.near, this.tele, this.actors);
+    this.strike = new StrikeFx();                   // v8 slash crescents, dust, parry ring: above the fighters
+    this.camera.addChild(this.far, this.near, this.tele, this.actors, this.strike.g);
+    this.afters = [];                                // v8 afterimages: { s, t } sprite copies of the player's pose
+    this.frame = 0;
     this.bars = [0, 1, 2, 3].map(() => sprite(this.tex.px, { ax: 0, ay: 0, tint: 0x000000 }));
     this.root.addChild(this.camera, ...this.bars);
     app.stage.addChild(this.root);
@@ -151,7 +156,25 @@ export class WorldView {
 
   /** Render-only camera kick toward a direction (sim angle units: 0 right, 128 left). */
   kick(ang, px) { if (!FEEL.enabled || ang === undefined) return; this.cam.kx += Math.cos((ang / 256) * Math.PI * 2) * px; }
-  flashRig(id) { const r = id === -1 ? this.player : this.rigs.get(id); if (r) r.flash = FEEL.rig.flash; }
+  /** The body struck by the last blow shakes in place while the sim's hit-stop holds the world. */
+  jolt(id, heavy) { if (FEEL.enabled) { this.joltId = id; this.joltPx = heavy ? FEEL.jolt.heavyPx : FEEL.jolt.px; } }
+  flashRig(id) { const r = id === -1 ? this.player : this.rigs.get(id); if (r) r.flash = id === -1 ? FEEL.rig.flash : FEEL.hitFlash; }
+  /** v8: the player's crescent for move `m` (sim move), drawn from the chest along the facing. */
+  slash(p, m) { const P0 = WorldView.at(p); this.strike.slash(P0.x, P0.y - 18, fdir(p.face), m.name, m.len + (m.lunge > 20 ? 10 : 0)); }
+  /** v8: grey puffs at an entity's feet. */
+  dust(e, dir, n) { this.strike.dust(e.x / PX, FLOOR_TOP + e.y / PX, dir, n); }
+  /** v8: parry ring at the player's guard and a line across the view. */
+  parryFx(p) { const P0 = WorldView.at(p); this.strike.parry(P0.x + fdir(p.face) * 8, P0.y - 20, this.cam.x - 8, this.cam.x + VIEW_W + 8); }
+  /** v8: a jade copy of the player's current pose that fades out (same atlas texture: batches with the actors). */
+  afterimage() {
+    const src = this.player.sp;
+    if (!src || !FEEL.enabled) return;
+    const s = new Sprite(src.texture); s.anchor.copyFrom(src.anchor);
+    s.scale.copyFrom(src.scale); s.rotation = src.rotation;
+    s.position.set(this.player.c.x + src.x, this.player.c.y + src.y);
+    s.tint = FEEL.colors.player; s.alpha = FEEL.after.alpha; s.zIndex = this.player.c.zIndex - 0.5;
+    this.actors.addChild(s); this.afters.push({ s, t: 0 });
+  }
   crack(x, y) { this.cracks.push({ x, y, t: 0 }); }
 
   rigFor(f) {
@@ -170,7 +193,7 @@ export class WorldView {
     if (!t) { t = { far: bakeFar(this.app.renderer, st), near: bakeNear(this.app.renderer, st) }; this.stageTex.set(st.id, t); }
     this.strips(t.far, t.near, st);
     const want = sim.stage;
-    stageStrips(st.id).then(art => { if (art && this.stage === want) this.strips(art.far, art.near, st, art.res); });
+    stageTiles(st.id).then(art => { if (art && this.stage === want) this.tiles(art, st); });
     for (const s of this.propSprites) s.destroy();
     this.propSprites = sim.props.map(pr => {
       const s = sprite(this.propArt?.[PROP_TEX[pr.kind]] ?? this.tex[PROP_TEX[pr.kind]], { ay: 1 });
@@ -188,19 +211,44 @@ export class WorldView {
     this.cam.init = false;
   }
 
-  /** Fill a layer with copies of `tex` (mirrored every other one) across the length it scrolls over. */
-  fill(layer, tex, length, tint = 0xffffff, res = 1) {
+  /** Fill a layer with copies of `tex` across the length it scrolls over (mirrored every other one unless the tile wraps). */
+  fill(layer, tex, length, tint = 0xffffff, res = 1, mirror = true) {
     layer.removeChildren().forEach(c => c.destroy());
     const w = tex.width / res;
     for (let i = 0, x = 0; x < length; i++, x += w) {
       const s = new Sprite(tex); s.tint = tint; s.scale.set(1 / res);
-      if (i & 1) { s.scale.x = -1 / res; s.x = x + w; } else s.x = x;
+      if (mirror && i & 1) { s.scale.x = -1 / res; s.x = x + w; } else s.x = x;
       layer.addChild(s);
+    }
+  }
+  /**
+   * Cel scenery: the far tile repeats (it is periodic, no mirroring); the near layer is laid out tile by tile by
+   * render/terrain.js — a wall row and a floor row, each from the stage's edge-matched variants.
+   */
+  tiles(art, st) {
+    this.fill(this.far, art.far, Math.ceil(st.len * FAR) + VIEW_W + 8, 0xffffff, art.farRes, false);
+    this.near.removeChildren().forEach(c => c.destroy());
+    const rows = [['wall', art.wall, art.wallW, 0], ['floor', art.floor, art.floorW, 34]];
+    for (const [name, texs, widths, y] of rows) {
+      const start = name === 'floor' ? -Math.round(widths[0] / 2) : 0;      // stagger the joints of the two rows
+      for (const { i, x } of layoutRow(st.id, name, widths, st.len, start)) {
+        const s = new Sprite(texs[i]); s.scale.set(1 / art.res); s.position.set(x, y);
+        this.near.addChild(s);
+      }
     }
   }
   strips(far, near, st, res = 1) {
     this.fill(this.far, far, Math.ceil(st.len * FAR) + VIEW_W + 8, 0xffffff, res);
     this.fill(this.near, near, st.len, res > 1 ? 0xffffff : NEAR_TINT[st.id] ?? 0xffffff, res);
+  }
+
+  /** The ring under the player: on the ground (shrinks a little with height), jade, a notch toward the facing side. */
+  playerMarker(g, p, x, t) {
+    const M = FEEL.marker, C = FEEL.colors.player, y = FLOOR_TOP + p.y / PX;
+    const k = 1 - Math.min(0.35, (p.z || 0) / PX / 120), rx = M.rx * k, ry = M.ry * k, d = fdir(p.face);
+    const a = FEEL.enabled ? 0.85 + 0.15 * Math.sin(t * 0.1) : 1;
+    g.ellipse(x, y, rx, ry).fill({ color: C, alpha: M.fill * a }).stroke({ width: M.width, color: C, alpha: 0.9 * a });
+    g.poly([x + d * (rx + M.notch), y, x + d * (rx - 1), y - 2.5, x + d * (rx - 1), y + 2.5]).fill({ color: C, alpha: a });
   }
 
   /** Floor outline of move `m` for entity e (world px): the stretch along its facing, DEPTH_HIT thick each side. */
@@ -250,6 +298,11 @@ export class WorldView {
     this.cam.kx *= 0.8;
     this.camera.position.set(Math.round(this.ox - this.cam.x + this.cam.kx), Math.round(this.oy));
     this.far.x = Math.round(this.cam.x * (1 - FAR));
+    this.strike.update(dt, sim.stop > 0 || freeze);
+    for (let i = this.afters.length - 1; i >= 0; i--) {
+      const a = this.afters[i]; a.t += dt;
+      if (a.t >= FEEL.after.dur) { a.s.destroy(); this.afters.splice(i, 1); } else a.s.alpha = FEEL.after.alpha * (1 - a.t / FEEL.after.dur);
+    }
     if (freeze) return;
 
     const g = this.tele; g.clear();
@@ -261,12 +314,26 @@ export class WorldView {
     const P0 = WorldView.at(p);
     this.player.update(p, P0.x, FLOOR_TOP + p.y / PX, (p.z || 0) / PX, poseOf(p, true), dt);
     this.player.c.zIndex = p.y / PX;
+    const shiver = sim.stop > 0 ? (sim.tick & 1 ? 1 : -1) * (this.joltPx || 0) : 0;
+    if (this.joltId === -1) this.player.c.x += shiver;
     this.player.c.alpha = p.iframe > 0 && p.st === S.DODGE ? 0.55 : 1;
+    if (FEEL.marker.on && p.st !== S.DOWN) this.playerMarker(g, p, P0.x, t);
+    // Snap glide: short speed lines trailing the feet while the swing closes in (render only; sim's p.snap drives it).
+    if (p.st === S.WINDUP && p.snap > 0 && FEEL.enabled) {
+      const d = -fdir(p.face), fy = FLOOR_TOP + p.y / PX - (p.z || 0) / PX;
+      for (const [dy, len, a] of [[-26, 14, 0.5], [-16, 20, 0.7], [-6, 12, 0.45]])
+        g.moveTo(P0.x + d * 6, fy + dy).lineTo(P0.x + d * (6 + len), fy + dy).stroke({ width: 1.5, color: FEEL.colors.white, alpha: a });
+    }
     if (p.st === S.ACTIVE && p.mv >= 0) {
       const m = playerMove(p.mv);
-      if (!m.stance) this.drawShape(g, m, p, 0xffffff, 0.1);
+      if (!m.stance) this.drawShape(g, m, p, FEEL.colors.player, 0.08);
       this.trail(-1, this.player.tip, true);
     } else this.trail(-1, null, false);
+    // afterimages while the body glides fast: dodge, snap glide, long lunges
+    const lunging = p.st === S.ACTIVE && p.mv >= 0 && playerMove(p.mv).lunge >= 30;
+    if ((p.st === S.DODGE && p.stT <= 14) || (p.st === S.WINDUP && p.snap > 0) || lunging) {
+      if (this.frame++ % FEEL.after.every === 0) this.afterimage();
+    } else this.frame = 0;
 
     // foes
     const seen = new Set(), left = sim.cam - 40 * PX, right = sim.cam + (VIEW_W + 40) * PX;
@@ -276,6 +343,7 @@ export class WorldView {
       const x = f.x / PX, y = FLOOR_TOP + f.y / PX;
       r.update(f, x, y, (f.z || 0) / PX, poseOf(f, false), dt);
       r.c.zIndex = f.y / PX;
+      if (this.joltId === f.id) r.c.x += shiver;
       const m = foeMove(f), top = y - (f.z || 0) / PX;
       r.glow.alpha = 0;
       if (m && f.st === S.WINDUP) {
@@ -296,11 +364,12 @@ export class WorldView {
     }
     for (const [id, r] of this.rigs) if (!seen.has(id)) { r.c.visible = false; this.trails.delete(id); }
 
-    // trails
-    for (const [, pts] of this.trails) {
+    // trails: the player's in jade (gdd/02 玩家特效色), the foes' in their glow colour's white
+    for (const [id, pts] of this.trails) {
+      const col = id === -1 ? FEEL.colors.slash : 0xffffff;
       for (let i = 1; i < pts.length; i++) {
         const a = i / pts.length;
-        g.moveTo(pts[i - 1].x, pts[i - 1].y).lineTo(pts[i].x, pts[i].y).stroke({ width: 1 + 2.5 * a, color: 0xffffff, alpha: 0.7 * a });
+        g.moveTo(pts[i - 1].x, pts[i - 1].y).lineTo(pts[i].x, pts[i].y).stroke({ width: 1 + 2.5 * a, color: col, alpha: 0.7 * a });
       }
     }
     // cracks

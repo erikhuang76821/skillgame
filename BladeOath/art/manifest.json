@@ -716,7 +716,7 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.soldier",
@@ -779,7 +779,7 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.bug",
@@ -842,7 +842,7 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.caster",
@@ -905,7 +905,7 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.brute",
@@ -968,7 +968,7 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.mother",
@@ -1031,7 +1031,7 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.general",
@@ -1094,7 +1094,7 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.fallen",
@@ -1157,14 +1157,91 @@
         "pose-sheet"
       ],
       "reusable": "換角色時改 cel_prompts.py 的 CHARS 描述重生；12 姿勢順序與 render/cel.js 的 POSES／celPose 對應",
-      "contentHash": "sha256:f51459a84d05f1f8dadbfe8c39b259115a2f0ec2091d30868575a2a2f3e4f529"
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
+    },
+    {
+      "id": "bladeoath.cel.player.attacks",
+      "kind": "sprite-sheet",
+      "status": "shipped",
+      "reusePolicy": "game-only",
+      "name": "玩家・劍客：v7 招式幀（三段普攻、衝刺兩段、跳斬兩段、反擊、挑雲、破岳、墜星、各招式）",
+      "files": {
+        "raw": [
+          "art/raw/cel_player_atk_t1.png",
+          "art/raw/cel_player_atk2_t1.png",
+          "art/raw/cel_player_atk3_t1.png"
+        ],
+        "prompt": [
+          "art/prompts/cel_player_atk.txt",
+          "art/prompts/cel_player_atk2.txt",
+          "art/prompts/cel_player_atk3.txt"
+        ],
+        "shipped": [
+          "game/src/assets/cel/actors.png",
+          "game/src/assets/cel/actors.json"
+        ]
+      },
+      "technical": {
+        "atlas": "cel-actors",
+        "format": "png-256-rgba",
+        "textureResolution": 2,
+        "scaleMode": "linear",
+        "frames": [
+          "player/c1w",
+          "player/c1s",
+          "player/c2w",
+          "player/c2s",
+          "player/c3w",
+          "player/c3s",
+          "player/spin",
+          "player/air1",
+          "player/dash",
+          "player/retreat",
+          "player/qi",
+          "player/dashw",
+          "player/air2w",
+          "player/air2",
+          "player/ctrw",
+          "player/ctr",
+          "player/liftw",
+          "player/lift",
+          "player/smashw",
+          "player/smash",
+          "player/dive"
+        ],
+        "heightPx": 40,
+        "anchors": "腳底中央（底部五分之一的不透明像素重心）",
+        "slicing": "每張第一格是待機參考（只用來定縮放，不存）；依連通塊切件：最大的 n 塊是身體，其他碎塊歸最近的身體（劍身會伸進隔壁欄，不能用欄切）"
+      },
+      "provenance": {
+        "generator": "picanywhere (gpt-image-2)",
+        "job": "job_20261127-113604_307；job_20261127-113741_308；job_20261127-115856_310",
+        "pipeline": "art/tools/cel_build.py（ATTACKS、blob_crops）",
+        "log": "art/raw/LOG.md"
+      },
+      "style": [
+        "cel-shaded",
+        "cartoon",
+        "ink-indigo",
+        "dark-xianxia",
+        "side-scroller",
+        "bold-outline"
+      ],
+      "tags": [
+        "player",
+        "attack",
+        "combo",
+        "pose-sheet"
+      ],
+      "reusable": "招式對應在 render/cel.js 的 BASIC_FRAMES／SKILL_FRAMES；換招式時補一張同角色的 6 格表並在 ATTACKS 加一列",
+      "contentHash": "sha256:ac662450b899f297238d9cd7d5cc2a3dccfb6caa819a9f30a30147d944b8762c"
     },
     {
       "id": "bladeoath.cel.scene.gate",
       "kind": "background",
       "status": "shipped",
       "reusePolicy": "reusable",
-      "name": "山門：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+      "name": "山門：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
       "files": {
         "raw": [
           "art/raw/cel_far_gate_t1.png",
@@ -1176,22 +1253,26 @@
         ],
         "shipped": [
           "game/src/assets/cel/far_gate.png",
-          "game/src/assets/cel/near_gate.png"
+          "game/src/assets/cel/tiles_gate.png",
+          "game/src/assets/cel/tiles.json"
         ]
       },
       "technical": {
-        "format": "png8-128",
-        "textureResolution": 2,
-        "layers": {
-          "far": "150 px 高、視差 0.45",
-          "near": "154 px 高（牆 34＋地面 120）"
+        "format": "png8-96",
+        "textureResolution": {
+          "far": 1,
+          "near": 2
         },
-        "tiling": "mirror"
+        "layers": {
+          "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+          "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+        },
+        "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
       },
       "provenance": {
         "generator": "picanywhere (gpt-image-2) / Codex CLI",
         "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-        "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+        "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
         "log": "art/raw/LOG.md"
       },
       "style": [
@@ -1210,15 +1291,15 @@
         "background",
         "山門"
       ],
-      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-      "contentHash": "sha256:122cf035bb16bc13c24ff83f481b255b945d13a24c0efc0bde76c14c237e5c23"
+      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+      "contentHash": "sha256:ed7bcdaa11a27fdfdcfc0b7569926eee4d5e4e37a67e150aab1e157cc3acdd4f"
     },
     {
       "id": "bladeoath.cel.scene.forest",
       "kind": "background",
       "status": "shipped",
       "reusePolicy": "reusable",
-      "name": "蠱林：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+      "name": "蠱林：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
       "files": {
         "raw": [
           "art/raw/cel_far_forest_t1.png",
@@ -1230,22 +1311,26 @@
         ],
         "shipped": [
           "game/src/assets/cel/far_forest.png",
-          "game/src/assets/cel/near_forest.png"
+          "game/src/assets/cel/tiles_forest.png",
+          "game/src/assets/cel/tiles.json"
         ]
       },
       "technical": {
-        "format": "png8-128",
-        "textureResolution": 2,
-        "layers": {
-          "far": "150 px 高、視差 0.45",
-          "near": "154 px 高（牆 34＋地面 120）"
+        "format": "png8-96",
+        "textureResolution": {
+          "far": 1,
+          "near": 2
         },
-        "tiling": "mirror"
+        "layers": {
+          "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+          "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+        },
+        "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
       },
       "provenance": {
         "generator": "picanywhere (gpt-image-2) / Codex CLI",
         "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-        "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+        "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
         "log": "art/raw/LOG.md"
       },
       "style": [
@@ -1264,15 +1349,15 @@
         "background",
         "蠱林"
       ],
-      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-      "contentHash": "sha256:36253fb22f61a0b54508ff6513d6b07276d1e1528ce2297a0c1e4b104d23f384"
+      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+      "contentHash": "sha256:5baaa98a5d7ea4cc122eb99bf933ff6505a8fa77d8e8f63b709bda5f895a3840"
     },
     {
       "id": "bladeoath.cel.scene.well",
       "kind": "background",
       "status": "shipped",
       "reusePolicy": "reusable",
-      "name": "枯井：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+      "name": "枯井：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
       "files": {
         "raw": [
           "art/raw/cel_far_well_t1.png",
@@ -1284,22 +1369,26 @@
         ],
         "shipped": [
           "game/src/assets/cel/far_well.png",
-          "game/src/assets/cel/near_well.png"
+          "game/src/assets/cel/tiles_well.png",
+          "game/src/assets/cel/tiles.json"
         ]
       },
       "technical": {
-        "format": "png8-128",
-        "textureResolution": 2,
-        "layers": {
-          "far": "150 px 高、視差 0.45",
-          "near": "154 px 高（牆 34＋地面 120）"
+        "format": "png8-96",
+        "textureResolution": {
+          "far": 1,
+          "near": 2
         },
-        "tiling": "mirror"
+        "layers": {
+          "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+          "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+        },
+        "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
       },
       "provenance": {
         "generator": "picanywhere (gpt-image-2) / Codex CLI",
         "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-        "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+        "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
         "log": "art/raw/LOG.md"
       },
       "style": [
@@ -1318,15 +1407,15 @@
         "background",
         "枯井"
       ],
-      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-      "contentHash": "sha256:13c44e7c3ed4670648f9f0ae616cf1b95ea4eb8da92d1ffa809b19ff7fc69a0f"
+      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+      "contentHash": "sha256:fb85d0591aef27129e169175966e5e6bfb131ac605a0d76a86a9cc8c8c77b3f3"
     },
     {
       "id": "bladeoath.cel.scene.hall",
       "kind": "background",
       "status": "shipped",
       "reusePolicy": "reusable",
-      "name": "屍傀將殿：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+      "name": "屍傀將殿：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
       "files": {
         "raw": [
           "art/raw/cel_far_hall_t1.png",
@@ -1338,22 +1427,26 @@
         ],
         "shipped": [
           "game/src/assets/cel/far_hall.png",
-          "game/src/assets/cel/near_hall.png"
+          "game/src/assets/cel/tiles_hall.png",
+          "game/src/assets/cel/tiles.json"
         ]
       },
       "technical": {
-        "format": "png8-128",
-        "textureResolution": 2,
-        "layers": {
-          "far": "150 px 高、視差 0.45",
-          "near": "154 px 高（牆 34＋地面 120）"
+        "format": "png8-96",
+        "textureResolution": {
+          "far": 1,
+          "near": 2
         },
-        "tiling": "mirror"
+        "layers": {
+          "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+          "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+        },
+        "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
       },
       "provenance": {
         "generator": "picanywhere (gpt-image-2) / Codex CLI",
         "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-        "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+        "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
         "log": "art/raw/LOG.md"
       },
       "style": [
@@ -1372,15 +1465,15 @@
         "background",
         "屍傀將殿"
       ],
-      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-      "contentHash": "sha256:febec2b231d92398220a2491a2a530276ccc15dac2d0d3cd0aa7ff1ea817de8c"
+      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+      "contentHash": "sha256:32f4dffcc22bcce941faccefb0afd902b5f88e14be18bb10f89ca6c0fd68790f"
     },
     {
       "id": "bladeoath.cel.scene.cloister",
       "kind": "background",
       "status": "shipped",
       "reusePolicy": "reusable",
-      "name": "殿後迴廊：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+      "name": "殿後迴廊：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
       "files": {
         "raw": [
           "art/raw/cel_far_cloister_t1.png",
@@ -1392,22 +1485,26 @@
         ],
         "shipped": [
           "game/src/assets/cel/far_cloister.png",
-          "game/src/assets/cel/near_cloister.png"
+          "game/src/assets/cel/tiles_cloister.png",
+          "game/src/assets/cel/tiles.json"
         ]
       },
       "technical": {
-        "format": "png8-128",
-        "textureResolution": 2,
-        "layers": {
-          "far": "150 px 高、視差 0.45",
-          "near": "154 px 高（牆 34＋地面 120）"
+        "format": "png8-96",
+        "textureResolution": {
+          "far": 1,
+          "near": 2
         },
-        "tiling": "mirror"
+        "layers": {
+          "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+          "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+        },
+        "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
       },
       "provenance": {
         "generator": "picanywhere (gpt-image-2) / Codex CLI",
         "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-        "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+        "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
         "log": "art/raw/LOG.md"
       },
       "style": [
@@ -1426,15 +1523,15 @@
         "background",
         "殿後迴廊"
       ],
-      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-      "contentHash": "sha256:637136485610cde8039f93fe565f784893653471aaa2a881a6a4a710c6ed251a"
+      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+      "contentHash": "sha256:625a3efab12b19d009b791b6425d5b44850edcee34300ed0e9ebebbddacd3d87"
     },
     {
       "id": "bladeoath.cel.scene.terrace",
       "kind": "background",
       "status": "shipped",
       "reusePolicy": "reusable",
-      "name": "墮仙台：賽璐璐遠景＋近景地面帶（橫向卷軸）",
+      "name": "墮仙台：賽璐璐遠景＋近景拼接圖塊（橫向卷軸，程式展開）",
       "files": {
         "raw": [
           "art/raw/cel_far_terrace_t1.png",
@@ -1446,22 +1543,26 @@
         ],
         "shipped": [
           "game/src/assets/cel/far_terrace.png",
-          "game/src/assets/cel/near_terrace.png"
+          "game/src/assets/cel/tiles_terrace.png",
+          "game/src/assets/cel/tiles.json"
         ]
       },
       "technical": {
-        "format": "png8-128",
-        "textureResolution": 2,
-        "layers": {
-          "far": "150 px 高、視差 0.45",
-          "near": "154 px 高（牆 34＋地面 120）"
+        "format": "png8-96",
+        "textureResolution": {
+          "far": 1,
+          "near": 2
         },
-        "tiling": "mirror"
+        "layers": {
+          "far": "150 px 高、視差 0.45、首尾相接的週期圖塊",
+          "near": "牆 34＋地面 120，各 3 種邊緣相同的圖塊"
+        },
+        "tiling": "edge-matched tiles laid out by render/terrain.js (hash order, no repeat back to back, floor joints staggered)"
       },
       "provenance": {
         "generator": "picanywhere (gpt-image-2) / Codex CLI",
         "job": "job_20261127-084803_658（角色 12 姿勢 t2）；job_20261126-174921_609（場景、道具；角色 t1 已被 t2 取代）；job_20261126-175315_611（劍塚、寶箱）；cel_near_gate 由 Codex CLI 生成",
-        "pipeline": "art/tools/cel_build.py（去背與去溢色 → 先切上下兩列、再以每欄密度找 6 個身體中心切件 → 依待機高度統一縮放、腳底中央錨點 → 2 倍解析度打包 → 256 色含半透明）",
+        "pipeline": "art/tools/cel_tiles.py（遠景首尾淡接成週期圖；近景找與共用邊緣相似的位置下刀，每塊頭尾 16 px 與同一組邊緣帶沿最小差異的曲折切線接合（image quilting），任意順序都接得上、不會沿直線撕開；邊緣外擴 2 px 並讓相鄰圖塊重疊 1 texel 防取樣縫）",
         "log": "art/raw/LOG.md"
       },
       "style": [
@@ -1480,8 +1581,8 @@
         "background",
         "墮仙台"
       ],
-      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界",
-      "contentHash": "sha256:38cc2b293feb84dc24e27487e64bf7eca15881cc1acaba354e702eab505442c8"
+      "reusable": "改 cel_prompts.py 的 SCENES 描述重生；NEAR_CUT 依新圖重量牆與地面的分界；圖塊數與寬度在 cel_tiles.py 調",
+      "contentHash": "sha256:0d5a5fc25c84f51e6184f88f692428c0f11e55cb1e1555902653eebf126b19fc"
     },
     {
       "id": "bladeoath.cel.props",

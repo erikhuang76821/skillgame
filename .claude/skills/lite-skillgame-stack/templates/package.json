@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:zip": "vite build --mode zip && node ../../shared/tools/store.mjs pack",
     "preview": "vite preview",
     "size": "node scripts/size-check.mjs",
     "test": "node --test test/*.test.mjs",
@@ -19,6 +20,6 @@
     "pixi.js": "8.22.0"
   },
   "devDependencies": {
-    "vite": "8.3.2"
+    "vite": "8.3.7"
   }
 }

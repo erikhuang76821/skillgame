@@ -21,38 +21,49 @@
     .pop { position: absolute; transform: translate(-50%, -100%); font-size: 22px; font-weight: 900; letter-spacing: 2px;
       text-shadow: 0 2px 0 #000, 0 0 8px rgba(0,0,0,.6); white-space: nowrap; }
 
-    #hud { position: fixed; inset: 0; pointer-events: none;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    /* The HUD lives inside the letterboxed game frame (ui/frame.js sets --fx/--fy/--fw/--fh and the scales --ui, --pad-s),
+       so bars, score and buttons sit on the picture at any aspect ratio. Margins follow an 8 px rhythm scaled by --ui and
+       still clear a phone's notch when the frame touches the screen edge. */
+    #hud { position: fixed; left: var(--fx, 0px); top: var(--fy, 0px); width: var(--fw, 100vw); height: var(--fh, 100vh);
+      pointer-events: none; --m: calc(10px * var(--ui, 1));
+      --mt: max(var(--m), calc(env(safe-area-inset-top, 0px) - var(--fy, 0px) + 4px));
+      --mb: max(var(--m), calc(env(safe-area-inset-bottom, 0px) - var(--fy, 0px) + 4px));
+      --ml: max(var(--m), calc(env(safe-area-inset-left, 0px) - var(--fx, 0px) + 4px));
+      --mr: max(var(--m), calc(env(safe-area-inset-right, 0px) - var(--fx, 0px) + 4px)); }
     #hud button, #hud .stick-zone { pointer-events: auto; }
-    .bars { position: absolute; top: 10px; left: 12px; width: min(32vw, 280px); display: grid; gap: 4px; }
-    .bars .row { display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 4px; }
-    .bars .row b { font-size: 13px; line-height: 1; text-shadow: 0 1px 0 #000; }
-    .bar { height: 9px; background: rgba(0,0,0,.55); border: 1px solid var(--line); position: relative; }
+    /* Status plate: a soft dark backing keeps the bars readable over bright scenery (contrast), fading out to the right. */
+    .bars { position: absolute; top: var(--mt); left: var(--ml); width: min(34%, calc(280px * var(--ui, 1))); display: grid;
+      gap: calc(4px * var(--ui, 1)); padding: calc(6px * var(--ui, 1)) calc(10px * var(--ui, 1)) calc(6px * var(--ui, 1)) calc(8px * var(--ui, 1));
+      background: linear-gradient(90deg, rgba(8, 10, 14, .66), rgba(8, 10, 14, .4) 75%, rgba(8, 10, 14, 0)); border-radius: 6px; }
+    .bars .row { display: grid; grid-template-columns: calc(16px * var(--ui, 1)) 1fr; align-items: center; gap: calc(4px * var(--ui, 1)); }
+    .bars .row b { font-size: calc(13px * var(--ui, 1)); line-height: 1; text-shadow: 0 1px 0 #000; }
+    .bar { height: calc(9px * var(--ui, 1)); background: rgba(0,0,0,.55); border: 1px solid var(--line); position: relative; }
     .bar > i { position: absolute; inset: 0 auto 0 0; display: block; transition: width .08s linear; }
     .bar.hp > i { background: var(--hp); } .bar.sta > i { background: var(--sta); }
     .bar.pos > i { background: var(--pos); } .bar.qi > i { background: var(--qi); }
-    .bar.hp { height: 13px; }
+    .bar.hp { height: calc(13px * var(--ui, 1)); }
     .bar.pos.warn { animation: warn .5s steps(2) infinite; }   /* posture nearly full: about to be broken */
     @keyframes warn { 50% { border-color: var(--pos); box-shadow: 0 0 6px var(--pos); } }
     @media (prefers-reduced-motion: reduce) { .bar.pos.warn { animation: none; border-color: var(--pos); } }
-    .meta { font-size: 13px; color: var(--dim); text-shadow: 0 1px 0 #000; }
-    .score { position: absolute; top: 8px; right: 14px; font-size: 22px; text-shadow: 0 2px 0 #000; text-align: right; }
-    .score small { display: block; font-size: 13px; color: var(--dim); }
-    .boss { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: min(44vw, 420px); text-align: center; }
+    .meta { font-size: calc(12.5px * var(--ui, 1)); color: #b4bcc1; text-shadow: 0 1px 0 #000; }
+    .score { position: absolute; top: var(--mt); right: var(--mr); font-size: calc(24px * var(--ui, 1)); line-height: 1.1;
+      text-shadow: 0 2px 0 #000, 0 0 6px rgba(0,0,0,.6); text-align: right; font-variant-numeric: tabular-nums; }
+    .score small { display: block; font-size: calc(13px * var(--ui, 1)); color: #b4bcc1; font-variant-numeric: tabular-nums; }
+    .boss { position: absolute; top: var(--mt); left: 50%; transform: translateX(-50%); width: min(44%, calc(420px * var(--ui, 1))); text-align: center; }
     .boss .name { font-size: 14px; text-shadow: 0 1px 0 #000; }
     .boss .bar.hp { height: 10px; } .boss .bar.pos { height: 5px; }
-    .dc { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font: 11px/1 ui-monospace, monospace; opacity: .6; }
-    .toast { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-size: 26px; font-weight: 900;
-      letter-spacing: 6px; text-shadow: 0 2px 0 #000, 0 0 12px rgba(0,0,0,.8); opacity: 0; }
+    .dc { position: absolute; bottom: var(--mb); left: 50%; transform: translateX(-50%); font: 11px/1 ui-monospace, monospace; opacity: .6; }
+    .toast { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-size: calc(26px * var(--ui, 1)); font-weight: 900;
+      letter-spacing: 6px; text-shadow: 0 2px 0 #000, 0 0 12px rgba(0,0,0,.8); opacity: 0; white-space: nowrap; }
 
     /* Virtual controls: the same buttons for touch, mouse and keyboard (pressed state mirrors the keys). */
-    .stick-zone { position: absolute; left: 0; bottom: 0; width: 42vw; height: 62vh; }
+    .stick-zone { position: absolute; left: 0; bottom: 0; width: 42%; height: 62%; }   /* left part of the frame */
     .stick { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%;
       border: 2px solid rgba(233,228,216,.25); background: rgba(0,0,0,.18); display: none; }
     .stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
       background: rgba(233,228,216,.35); }
-    .pad { position: absolute; right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom));
-      width: 250px; height: 240px; pointer-events: none; }
+    .pad { position: absolute; right: var(--mr); bottom: var(--mb); width: 250px; height: 240px; pointer-events: none;
+      transform: scale(var(--pad-s, 1)); transform-origin: right bottom; transition: transform .2s ease-out, opacity .2s ease-out; }
     .pad button { pointer-events: auto; }
     .pad button { position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line);
       background: rgba(18, 22, 28, .78); color: var(--ink); font: 800 13px/1.05 inherit; padding: 0; cursor: pointer;
@@ -79,14 +90,14 @@
     .pad .s2 { width: 54px; height: 54px; right: 183px; bottom: 85px; }
     .pad .s3 { width: 54px; height: 54px; right: 143px; bottom: 153px; font-size: 12px; }
     .pad .s4 { width: 54px; height: 54px; right: 73px; bottom: 178px; font-size: 12px; }
-    .pad .escape { width: 44px; height: 44px; right: 18px; bottom: 208px; font-size: 12px; }
+    .pad .escape { width: 54px; height: 54px; right: 18px; bottom: 208px; font-size: 12px; }   /* x 0.82 on a phone = 44 px */
     .pad .interact { right: 268px; bottom: 128px; width: 64px; height: 44px; border-radius: 10px; display: none; border-color: var(--gold); }
     /* 斷 skills carry a corner badge; when a gold read is on and the skill is ready it rings gold (UX review #3). */
     .pad button .brk { display: none; position: absolute; top: 3px; right: 8px; font: 900 10px/1 inherit; color: var(--gold); z-index: 2; }
     .pad button.is-brk .brk { display: block; }
     .pad button.brk-ready { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(227, 179, 74, .35); opacity: 1 !important; }
     /* Keyboard players: the pad shrinks into the corner and fades (cooldowns stay readable, the fight is not covered). */
-    .pad.kb { transform: scale(.6); transform-origin: right bottom; opacity: .7; }
+    .pad.kb { transform: scale(calc(var(--pad-s, 1) * .6)); opacity: .7; }
     @media (pointer: coarse) {
       .pad button kbd { display: none; }                        /* key hints only where there is a keyboard (UX #8) */
       .pad button { opacity: var(--pad-idle, .45); transition: opacity .15s; }
@@ -94,8 +105,8 @@
     }
     @media (pointer: coarse) { .card .cta .hint { display: none; } }   /* no keyboard: no Enter / Esc hints (A8) */
     /* Pause for touch (A2): top right under the score, >= 44 px. */
-    #hud .pause { position: absolute; top: 58px; right: 12px; width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--line);
-      background: rgba(18, 22, 28, .7); color: var(--ink); font: 800 12px/1 inherit; padding: 0; cursor: pointer; }
+    #hud .pause { position: absolute; top: calc(var(--mt) + 54px * var(--ui, 1)); right: var(--mr); width: max(44px, calc(44px * var(--ui, 1))); height: max(44px, calc(44px * var(--ui, 1))); border-radius: 10px; border: 2px solid var(--line);
+      background: rgba(18, 22, 28, .7); color: var(--ink); font: 800 calc(12px * var(--ui, 1))/1 inherit; padding: 0; cursor: pointer; }
     #hud .pause[hidden] { display: none; }
     .bars { transition: opacity .15s; } .bars.under { opacity: .3; }   /* a fight under the bars shows through (A4) */
     /* Wayfinding (A3, A5): name tags over landmarks on screen, edge arrows for ones off screen. */
@@ -126,6 +137,11 @@
     .btn.node { text-align: left; }
     .btn:hover:not(:disabled) { border-color: var(--ink); } .btn:disabled { opacity: .35; cursor: default; }
     .btn.primary { background: #6b3b22; border-color: var(--gold); } .btn.on { border-color: var(--gold); color: var(--gold); }
+    .arena-list { display: grid; gap: 4px; margin: 8px 0; }
+    .arena-row { display: grid; grid-template-columns: 1fr 44px 2.5em 44px; align-items: center; gap: 6px; }
+    .arena-row .name small { display: block; opacity: .7; font-size: 12px; }
+    .arena-row .n { text-align: center; font-variant-numeric: tabular-nums; font-size: 18px; }
+    .arena-row .btn { min-height: 44px; padding: 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
     .glow-w { color: #f3efe4; } .glow-g { color: var(--gold); } .glow-r { color: var(--red); }
     /* Wind-up glyphs over a foe's head: the shape says what the colour says (UX #1). */
